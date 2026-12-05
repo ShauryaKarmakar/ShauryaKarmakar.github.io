@@ -1,0 +1,7 @@
+# Freebuff app state and attachments — not part of the published site
+.freebuff/
+.cloud-attachments/
+
+# OS clutter
+.DS_Store
+Thumbs.db
