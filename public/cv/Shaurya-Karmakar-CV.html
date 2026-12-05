@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaurya Karmakar — Curriculum Vitae</title>
+<meta name="description" content="Curriculum vitae of Shaurya Karmakar, first-year Immersive Software Engineering student at the University of Limerick.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Shaurya Karmakar">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a14'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%235189ff' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+
+  :root {
+    --ink: #12161f;
+    --muted: #5a6273;
+    --rule: #d6dae2;
+    --accent: #123a7a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { font-size: 10pt; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 0 0 4mm; }
+
+  /* ── header ── */
+  .head { border-bottom: 1.6pt solid var(--ink); padding-bottom: 3.5mm; }
+
+  .head h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+
+  .head .role {
+    margin: 1.2mm 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .head .meta {
+    margin: 2.4mm 0 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .head .meta .sep { color: var(--rule); padding: 0 1.5mm; }
+
+  /* ── sections ── */
+  section { margin-top: 4.6mm; break-inside: auto; }
+
+  h2 {
+    margin: 0 0 2.4mm;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 0.5pt solid var(--rule);
+    padding-bottom: 1.1mm;
+  }
+
+  p { margin: 0 0 2mm; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── skills ── */
+  dl.skills { margin: 0; }
+
+  dl.skills > div {
+    display: grid;
+    grid-template-columns: 42mm 1fr;
+    gap: 4mm;
+    padding: 0.9mm 0;
+  }
+
+  dl.skills dt { font-weight: 600; font-size: 0.88rem; }
+  dl.skills dd { margin: 0; font-size: 0.92rem; }
+
+  /* ── entries ── */
+  .entry { margin-bottom: 3.2mm; break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+
+  .entry__title { font-weight: 700; font-size: 0.98rem; }
+  .entry__title .stack { font-weight: 400; color: var(--muted); }
+
+  .entry__when {
+    flex: 0 0 auto;
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .entry__sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.4mm 0 1.2mm;
+  }
+
+  ul { margin: 0; padding-left: 4.6mm; }
+  li { margin-bottom: 0.8mm; font-size: 0.93rem; }
+  li:last-child { margin-bottom: 0; }
+  li::marker { color: var(--muted); }
+
+  .tight li { margin-bottom: 0.5mm; }
+
+  .contact-line { font-size: 0.93rem; }
+
+  @media screen {
+    body { background: #eef0f4; padding: 10mm 4mm; }
+    .sheet {
+      background: #fff;
+      padding: 13mm 14mm;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 40px rgba(12,22,40,.12);
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    body { padding: 0; }
+    .sheet { padding: 8mm 6mm; box-shadow: none; }
+    dl.skills > div { grid-template-columns: 1fr; gap: 0.4mm; }
+    .entry__top { flex-direction: column; gap: 0.4mm; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .sheet { max-width: none; padding: 0; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <h1>Shaurya Karmakar</h1>
+    <p class="role">Immersive Software Engineering · University of Limerick</p>
+    <p class="meta">
+      Limerick, Ireland<span class="sep">|</span><a href="mailto:shauryakarmakar@gmail.com">shauryakarmakar@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/shaurya-karmakar/">linkedin.com/in/shaurya-karmakar</a><span class="sep">|</span><a href="https://github.com/ShauryaKarmakar">github.com/ShauryaKarmakar</a><span class="sep">|</span><a href="https://shauryakarmakar.github.io/">shauryakarmakar.github.io</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>First-year Immersive Software Engineering student with hands-on experience developing sensor-based prototypes, embedded control applications and computer vision systems. Interested in designing software that interprets physical-world data and produces practical, testable outcomes.</p>
+  </section>
+
+  <section>
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <div><dt>Programming</dt><dd>Python; Arduino C/C++ (microcontroller programming)</dd></div>
+      <div><dt>Computer vision &amp; ML</dt><dd>OpenCV, YOLOv5s, PyTorch, Dlib; image annotation and transfer learning</dd></div>
+      <div><dt>Embedded hardware</dt><dd>Raspberry Pi, Arduino Uno, ESP32; DHT22, FSR402, MPU6050, relay-controlled actuators</dd></div>
+      <div><dt>Development tools</dt><dd>Arduino IDE, Node-RED, LabelImg, GitHub</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Selected engineering projects</h2>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">Neurosole — Smart Footwear Prototype <span class="stack">| ESP32, Arduino IDE, Node-RED</span></span>
+        <span class="entry__when">2025</span>
+      </div>
+      <ul>
+        <li><strong>Wearable sensor integration:</strong> integrated FSR pressure sensors, temperature/humidity sensors and an MPU6050 accelerometer with an ESP32 to monitor foot pressure and movement; conducted preliminary testing with six volunteers.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">Drowsy Driver Alert System <span class="stack">| Raspberry Pi 4, Python, OpenCV, YOLOv5s</span></span>
+        <span class="entry__when">2023–2025</span>
+      </div>
+      <ul>
+        <li><strong>Computer vision and edge AI:</strong> fine-tuned a YOLOv5s model using 100 manually annotated Awake/Drowsy images; developed a camera-based detection prototype with audible alerts through external speakers.</li>
+        <li><strong>Alternative detection approach:</strong> explored an eye-state detection approach using Dlib facial landmarks and threshold-based classification; demonstrated the prototype at the INSPIRE–MANAK state-level exhibition in Chandigarh (2025).</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">RBR-1 Agricultural Rover <span class="stack">| LiDAR, GPS, SLAM-based navigation</span></span>
+        <span class="entry__when">2024–2025</span>
+      </div>
+      <ul>
+        <li><strong>Robotics and research:</strong> contributed to software integration for a four-member autonomous agricultural rover project involving LiDAR, GPS and SLAM-based navigation; co-authored a research article published in the <em>International Journal of Advanced Research</em> (October 2025).</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">Waste Bin Dehydrator <span class="stack">| Arduino Uno, DHT22, LCD, relays</span></span>
+        <span class="entry__when">2022–2023</span>
+      </div>
+      <ul>
+        <li><strong>Embedded control:</strong> independently built and programmed a chamber with sensor monitoring and relay-switched heating and ventilation; completed a six-hour organic-waste drying trial.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Research, awards &amp; funding</h2>
+    <ul>
+      <li><strong>Published research:</strong> “RBR-1: Design and Development of a Multi-purpose Autonomous Rover”, <em>International Journal of Advanced Research</em> (2025). DOI: <a href="https://doi.org/10.21474/IJAR01/21903">10.21474/IJAR01/21903</a>.</li>
+      <li><strong>INSPIRE–MANAK:</strong> ₹10,000 awarded for the original Drowsy Driver Alert System idea (2023); state-level project exhibition in August 2025.</li>
+      <li><strong>Emergent Ventures:</strong> US$4,000 prototype funding for Neurosole (Mercatus Center, George Mason University).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">University of Limerick, Ireland</span>
+        <span class="entry__when">September 2026 – Present</span>
+      </div>
+      <p class="entry__sub">BSc Immersive Software Engineering</p>
+    </article>
+
+    <article class="entry">
+      <div class="entry__top">
+        <span class="entry__title">Vivek High School, Chandigarh</span>
+        <span class="entry__when">2024 – 2026</span>
+      </div>
+      <ul class="tight">
+        <li>CBSE Class XII: 95.2% (2026)</li>
+        <li>CBSE Class X: 93.4% (2024)</li>
+        <li>AP Computer Science Principles: 5/5 (2025)</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Leadership &amp; community</h2>
+    <ul>
+      <li><strong>Student mentor, Atal Innovation Mission:</strong> mentored 100+ school students across three summer boot camps; delivered online teaching sessions on the Business Model Canvas and revenue models; assisted mentor coordination.</li>
+      <li><strong>Community contribution:</strong> designed a product catalogue for student-made products at Umeed Asha Kiran, Chandigarh.</li>
+      <li><strong>Early entrepreneurship:</strong> co-founded My Eventii, an augmented-reality invitation concept; recognised among the ATL Tinkerpreneur Top 100 teams (2020–21).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Additional development courses</h2>
+    <ul class="tight">
+      <li>Harvard CS50x — Introduction to Computer Science</li>
+      <li>Harvard CS50p — Introduction to Programming with Python</li>
+      <li>IIT Delhi — Arduino &amp; Robotics Winter Camp</li>
+      <li>NCC Air Wing “A” Certificate</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>
