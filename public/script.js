@@ -353,7 +353,7 @@
     links[(link.getAttribute("href") || "").slice(1)] = link;
   });
 
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".chapter, .cv"));
   if (!sections.length) return;
 
   var railObserver = new IntersectionObserver(function (entries) {
