@@ -10,85 +10,60 @@
   // requestAnimationFrame is throttled.
   var topbar = document.querySelector(".topbar");
 
-  // ── The route: a 3D deck of four builds ─────────────────────
+  // ── The route: a 3D gallery of twelve cards ─────────────────
+  // Cards sit in normal flow, so they can never be cropped by a stage. Each
+  // visible card turns a few degrees as it passes the middle of the screen.
   var route = document.querySelector(".route");
-  var routeTrack = route ? route.querySelector(".route__track") : null;
   var routePanels = route ? Array.prototype.slice.call(route.querySelectorAll(".route__panel")) : [];
-  var routeNum = route ? route.querySelector(".route__hud-num") : null;
-  var routePlace = route ? route.querySelector(".route__hud-place") : null;
-  var routeScene = route ? route.querySelector(".route__scene") : null;
   var route3D = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
 
-  // The deck is a rail: panels keep their real size at the front, so the
-  // type stays at reading size, and neighbours recede along the sides.
-  var routeStep = 0;
-
   function measureRoute() {
-    if (!routePanels.length) return;
-    routeStep = routePanels[0].offsetWidth * 0.92;
+    updateRoute();
   }
 
   function updateRoute() {
-    if (!routeTrack || !routePanels.length) return;
+    if (!routePanels.length) return;
 
-    // Phones and reduced-motion readers get the stacked list; strip 3D state.
     if (!route3D.matches) {
       routePanels.forEach(function (panel) {
         panel.style.transform = "";
         panel.style.opacity = "";
-        panel.style.filter = "";
-        panel.style.zIndex = "";
-        panel.removeAttribute("inert");
-        panel.removeAttribute("aria-hidden");
       });
       return;
     }
 
-    var rect = routeTrack.getBoundingClientRect();
-    var scrollable = routeTrack.offsetHeight - window.innerHeight;
-    var progress = scrollable > 0 ? -rect.top / scrollable : 0;
-    progress = Math.min(1, Math.max(0, progress));
+    var viewport = window.innerHeight;
 
-    var position = progress * (routePanels.length - 1);
-
-    if (route) route.style.setProperty("--journey", progress.toFixed(3));
-
-    var step = routeStep || 780;
-
-    routePanels.forEach(function (panel, i) {
-      var delta = i - position;
-      var distance = Math.abs(delta);
-      var angle = Math.max(-34, Math.min(34, -delta * 15));
-
-      panel.style.transform =
-        "translate(-50%, -50%) " +
-        "translate3d(" + (delta * step).toFixed(1) + "px, 0, " + (-Math.min(distance, 3) * 220).toFixed(0) + "px) " +
-        "rotateY(" + angle.toFixed(2) + "deg)";
-      panel.style.opacity = Math.max(0, 1 - distance * 0.5).toFixed(3);
-      panel.style.filter = distance > 1.15
-        ? "blur(" + Math.min(2, (distance - 1.15) * 1.8).toFixed(1) + "px)"
-        : "";
-      panel.style.zIndex = String(200 - Math.round(distance * 10));
-
-      // Only the panel in front should be reachable by keyboard or AT.
-      if (distance >= 0.55) {
-        panel.setAttribute("inert", "");
-        panel.setAttribute("aria-hidden", "true");
-      } else {
-        panel.removeAttribute("inert");
-        panel.removeAttribute("aria-hidden");
-      }
+    // Read every rect before writing any style, so scrolling never thrashes.
+    var rects = routePanels.map(function (panel) {
+      return panel.getBoundingClientRect();
     });
 
-    var nearest = Math.max(0, Math.min(routePanels.length - 1, Math.round(position)));
-    var station = Math.min(4, Math.floor(nearest / 3) + 1);
-    if (routeNum) routeNum.textContent = "0" + station;
-    if (routePlace) {
-      routePlace.textContent = routePanels[nearest].getAttribute("data-place") || routePlace.textContent;
-    }
-  }
+    rects.forEach(function (rect, i) {
+      var panel = routePanels[i];
 
-  if (route3D.addEventListener) route3D.addEventListener("change", updateRoute);
+      // Cards well off screen keep no inline transform at all.
+      if (rect.bottom < -60 || rect.top > viewport + 60) {
+        if (panel.style.transform) {
+          panel.style.transform = "";
+          panel.style.opacity = "";
+        }
+        return;
+      }
+
+      var centre = rect.top + rect.height / 2;
+      var offset = (centre - viewport / 2) / viewport;
+      var clamped = Math.max(-1, Math.min(1, offset * 1.5));
+      var tilt = clamped * 7;
+      var lift = clamped * -16;
+      var depth = -Math.abs(clamped) * 60;
+
+      panel.style.transform =
+        "perspective(1500px) rotateX(" + tilt.toFixed(2) + "deg) " +
+        "translate3d(0, " + lift.toFixed(1) + "px, " + depth.toFixed(0) + "px)";
+      panel.style.opacity = (1 - Math.min(0.22, Math.abs(offset) * 0.28)).toFixed(3);
+    });
+  }
 
   function updateProgress() {
     var max = root.scrollHeight - window.innerHeight;

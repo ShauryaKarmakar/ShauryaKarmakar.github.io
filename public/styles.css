@@ -2958,3 +2958,48 @@ body.is-deep .to-top {
     max-height: 280px;
   }
 }
+
+/* ============================================================
+   The route, version 3 — an in-flow 3D gallery
+   No pinned stage: cards are normal blocks, so nothing clips,
+   and only the visible card is transformed while scrolling.
+   ============================================================ */
+
+.route__skip-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin: clamp(14px, 1.8vw, 20px) 0 0;
+}
+
+.route__track { height: auto; }
+
+.route__scene {
+  position: static;
+  display: grid;
+  gap: clamp(26px, 5vh, 54px);
+  height: auto;
+  perspective: none;
+  padding-block: clamp(16px, 2.4vw, 28px) 0;
+}
+
+.route__scene::before { display: none; }
+
+.route__panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: min(940px, 100%);
+  margin: 0 auto;
+  transform: none;
+  transform-origin: 50% 50%;
+  will-change: auto;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  backface-visibility: visible;
+}
+
+.route__hud,
+.route__hint { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .route__panel { transform: none !important; opacity: 1 !important; }
+}
