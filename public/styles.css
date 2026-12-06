@@ -3156,3 +3156,58 @@ body.is-deep .to-top {
 .index__year {
   letter-spacing: 0.13em;
 }
+
+/* ============================================================
+   Work page: reading size for the case studies
+   The evidence column is 750px wide, so 13-14px was too small.
+   ============================================================ */
+
+.project__meta { font-size: 12px; }
+
+.project__sub {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.project .chips li {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.project__body .lede {
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.45;
+}
+
+.project__body .body,
+.project .points > li,
+.project .callout p,
+.project .note,
+.project .evidence__row p {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.65;
+}
+
+.project .block h4 { font-size: 11.5px; }
+
+.project .points > li { padding-left: 44px; }
+.project .points > li::before { font-size: 11px; }
+
+.project .facts dt { font-size: 11px; }
+.project .facts dd { font-size: 16.5px; line-height: 1.6; }
+
+.project .callout__label { font-size: 11px; }
+.project .callout p { font-size: 17px; line-height: 1.65; }
+
+.project .note { font-size: 16px; }
+.project .evidence__key { font-size: 11px; }
+.project .evidence__row p { font-size: 17px; }
+
+.project .figures dt { font-size: 10.5px; }
+.project .figures dd { font-size: clamp(32px, 3.4vw, 44px); }
+
+.project table { font-size: 16px; line-height: 1.6; }
+.project .spec th[scope="row"] { font-size: 10.5px; }
+.project .spec thead th { font-size: 10.5px; }
+.project .spec td,
+.project .spec th[scope="row"] { padding-block: 16px; }
