@@ -2164,3 +2164,62 @@ section[id] {
   .speaker::after,
   .callout::after { display: none; }
 }
+
+/* ============================================================
+   Project photographs
+   ============================================================ */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  align-items: start;
+}
+
+.shots--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 460px;
+}
+
+.shot {
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out);
+}
+
+.shot:hover {
+  border-color: var(--rule-strong);
+  background: var(--paper-3);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.shot:hover img { transform: scale(1.022); }
+
+.shot figcaption {
+  margin: 10px 2px 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots--single { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img { transition: none; }
+  .shot:hover img { transform: none; }
+}
