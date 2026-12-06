@@ -3211,3 +3211,59 @@ body.is-deep .to-top {
 .project .spec thead th { font-size: 10.5px; }
 .project .spec td,
 .project .spec th[scope="row"] { padding-block: 16px; }
+
+/* ── The sticky fact panel, at a readable size ───────────────
+   Its index, meta, description, stack tags and recognition note
+   were 9.5–15.5px; raise them and let the panel scroll inside
+   itself when it is taller than the viewport. */
+
+.project__aside {
+  top: 88px;
+  max-height: calc(100vh - 124px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(241, 245, 253, 0.22) transparent;
+}
+
+.project__aside::-webkit-scrollbar { width: 6px; }
+.project__aside::-webkit-scrollbar-thumb {
+  background: rgba(241, 245, 253, 0.22);
+  border-radius: 999px;
+}
+
+.project__index { font-size: 14px; }
+
+.project__meta {
+  font-size: 13.5px;
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+}
+
+.project__sub {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.project .chips li {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+.project .award__label { font-size: 11px; }
+.project .award p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.project .diagram figcaption { font-size: 12.5px; }
+
+@media (max-width: 940px) {
+  .project__aside {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
