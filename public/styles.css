@@ -3051,3 +3051,54 @@ body.is-deep .to-top {
 @media (prefers-reduced-motion: reduce) {
   .route__panel { transform: none !important; opacity: 1 !important; }
 }
+
+/* ============================================================
+   Case studies — editorial layout, after the reference sites
+   Wide body, sticky facts column, reading-size type.
+   ============================================================ */
+
+.project {
+  gap: clamp(26px, 4vw, 60px);
+  padding-block: clamp(52px, 6.5vw, 96px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.project__aside {
+  top: 96px;
+  gap: 18px;
+}
+
+.project__index {
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.18em;
+}
+
+.project__title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.02;
+}
+
+.project__meta { font-size: 10.5px; line-height: 1.75; }
+
+.project__body .lede {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 60ch;
+}
+
+.project .figures { margin-top: clamp(18px, 2.4vw, 30px); }
+.project .figures > div { padding: 18px 18px 20px; }
+.project .figures dd { font-size: clamp(28px, 3vw, 40px); }
+
+.project .shots {
+  gap: 16px;
+  margin-block: clamp(22px, 3vw, 40px);
+}
+
+.project .shot { padding: 8px; }
+.project .shot img { height: auto; }
+
+.project .block { margin-top: clamp(26px, 3.2vw, 44px); }
+
+.project .callout { margin-top: clamp(22px, 3vw, 36px); }

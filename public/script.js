@@ -10,61 +10,6 @@
   // requestAnimationFrame is throttled.
   var topbar = document.querySelector(".topbar");
 
-  // ── The route: a 3D gallery of twelve cards ─────────────────
-  // Cards sit in normal flow, so they can never be cropped by a stage. Each
-  // visible card turns a few degrees as it passes the middle of the screen.
-  var route = document.querySelector(".route");
-  var routePanels = route ? Array.prototype.slice.call(route.querySelectorAll(".route__panel")) : [];
-  var route3D = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
-
-  function measureRoute() {
-    updateRoute();
-  }
-
-  function updateRoute() {
-    if (!routePanels.length) return;
-
-    if (!route3D.matches) {
-      routePanels.forEach(function (panel) {
-        panel.style.transform = "";
-        panel.style.opacity = "";
-      });
-      return;
-    }
-
-    var viewport = window.innerHeight;
-
-    // Read every rect before writing any style, so scrolling never thrashes.
-    var rects = routePanels.map(function (panel) {
-      return panel.getBoundingClientRect();
-    });
-
-    rects.forEach(function (rect, i) {
-      var panel = routePanels[i];
-
-      // Cards well off screen keep no inline transform at all.
-      if (rect.bottom < -60 || rect.top > viewport + 60) {
-        if (panel.style.transform) {
-          panel.style.transform = "";
-          panel.style.opacity = "";
-        }
-        return;
-      }
-
-      var centre = rect.top + rect.height / 2;
-      var offset = (centre - viewport / 2) / viewport;
-      var clamped = Math.max(-1, Math.min(1, offset * 1.5));
-      var tilt = clamped * 7;
-      var lift = clamped * -16;
-      var depth = -Math.abs(clamped) * 60;
-
-      panel.style.transform =
-        "perspective(1500px) rotateX(" + tilt.toFixed(2) + "deg) " +
-        "translate3d(0, " + lift.toFixed(1) + "px, " + depth.toFixed(0) + "px)";
-      panel.style.opacity = (1 - Math.min(0.22, Math.abs(offset) * 0.28)).toFixed(3);
-    });
-  }
-
   function updateProgress() {
     var max = root.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
@@ -73,16 +18,11 @@
     if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 6);
     document.body.classList.toggle("is-deep", window.scrollY > 600);
     if (toTop) toTop.tabIndex = window.scrollY > 600 ? 0 : -1;
-    updateRoute();
   }
 
   window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", function () {
-    measureRoute();
-    updateProgress();
-  }, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
 
-  measureRoute();
   updateProgress();
 
   // ── Page transition veil ────────────────────────────────────
