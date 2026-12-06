@@ -3389,12 +3389,22 @@ main.journey { padding: 0; }
 .chapter {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   min-height: clamp(520px, 86svh, 820px);
-  padding: clamp(64px, 9vh, 116px) var(--pad);
   border-bottom: 1px solid var(--rule);
   overflow: hidden;
   scroll-margin-top: 70px;
+}
+
+.chapter__hit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: clamp(64px, 9vh, 116px) var(--pad);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .chapter__ghost {
@@ -3486,10 +3496,21 @@ main.journey { padding: 0; }
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.chapter__link:hover,
-.chapter__link:focus-visible {
+.chapter__hit:hover .chapter__title,
+.chapter__hit:focus-visible .chapter__title { color: var(--accent); }
+
+.chapter__hit:hover .chapter__link,
+.chapter__hit:focus-visible .chapter__link {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+.chapter__hit:hover .chapter__ghost,
+.chapter__hit:focus-visible .chapter__ghost { color: rgba(241, 245, 253, 0.06); }
+
+.chapter__hit:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
 }
 
 /* ── Section rail ─────────────────────────────────────────── */
@@ -3546,7 +3567,9 @@ main.journey { padding: 0; }
 
   .overture__chips { justify-content: flex-start; }
 
-  .chapter { min-height: 74svh; padding-block: clamp(56px, 8vh, 88px); }
+  .chapter { min-height: 74svh; }
+
+  .chapter__hit { padding-block: clamp(56px, 8vh, 88px); }
 
   .chapter__title { max-width: 14ch; }
 
