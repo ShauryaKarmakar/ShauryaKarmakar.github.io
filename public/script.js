@@ -197,6 +197,60 @@
       .forEach(function (diagram) { diagramObserver.observe(diagram); });
   }
 
+  // ── Photograph lightbox ─────────────────────────────────────
+  var lightbox = document.getElementById("lightbox");
+
+  if (lightbox && typeof lightbox.showModal === "function") {
+    var lightboxImg = lightbox.querySelector(".lightbox__img");
+    var lightboxCaption = lightbox.querySelector(".lightbox__caption");
+    var lightboxOpener = null;
+
+    var openLightbox = function (button) {
+      var image = button.querySelector("img");
+      if (!image) return;
+
+      var shot = button.closest(".shot");
+      var caption = shot ? shot.querySelector("figcaption") : null;
+
+      lightboxImg.src = image.currentSrc || image.src;
+      lightboxImg.alt = image.alt;
+      lightboxCaption.textContent = caption ? caption.textContent.trim() : "";
+
+      // The thumbnail is already decoded, so its intrinsic size is known:
+      // double it, but never past the viewport, the 1180px frame or 78vh tall.
+      var sourceWidth = image.naturalWidth || 1200;
+      var sourceHeight = image.naturalHeight || sourceWidth * 0.7;
+      var target = Math.min(sourceWidth * 2, window.innerWidth * 0.92, 1180);
+      target = Math.min(target, (window.innerHeight * 0.78) * (sourceWidth / sourceHeight));
+      lightboxImg.style.width = Math.round(target) + "px";
+
+      lightboxOpener = button;
+      document.documentElement.classList.add("is-locked");
+      if (!lightbox.open) lightbox.showModal();
+    };
+
+    Array.prototype.slice.call(document.querySelectorAll(".shot__open")).forEach(function (button) {
+      button.addEventListener("click", function () { openLightbox(button); });
+    });
+
+    lightbox.addEventListener("click", function (event) {
+      // Clicks on the backdrop land on the dialog element itself.
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.querySelector(".lightbox__close").addEventListener("click", function () {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-locked");
+      if (lightboxOpener) {
+        lightboxOpener.focus();
+        lightboxOpener = null;
+      }
+    });
+  }
+
   // ── Active nav link ─────────────────────────────────────────
   var links = Array.prototype.slice.call(document.querySelectorAll(".topbar__nav a"));
   var targets = links

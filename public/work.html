@@ -213,8 +213,10 @@
 
         <div class="shots shots--single reveal">
           <figure class="shot">
-            <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
-                 alt="The prototype on a desk: a single-board computer wired to a USB webcam and a pair of external speakers, with a monitor showing the detection view behind them.">
+            <button class="shot__open" type="button" aria-label="Enlarge: camera, board and external speaker setup">
+              <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
+                   alt="The prototype on a desk: a single-board computer wired to a USB webcam and a pair of external speakers, with a monitor showing the detection view behind them.">
+            </button>
             <figcaption>The camera, board and external speaker set up for a live detection demo.</figcaption>
           </figure>
         </div>
@@ -338,13 +340,17 @@
 
         <div class="shots reveal">
           <figure class="shot">
-            <img src="images/projects/neurosole-top.webp" width="347" height="244" loading="lazy" decoding="async"
-                 alt="Top view of the Neurosole shoe, with the pressure sensor, in-shoe temperature and humidity sensor, gyro sensor and Li-ion battery labelled.">
+            <button class="shot__open" type="button" aria-label="Enlarge: top view of the Neurosole sensors">
+              <img src="images/projects/neurosole-top.webp" width="347" height="244" loading="lazy" decoding="async"
+                   alt="Top view of the Neurosole shoe, with the pressure sensor, in-shoe temperature and humidity sensor, gyro sensor and Li-ion battery labelled.">
+            </button>
             <figcaption>Top view: the pressure, temperature and humidity, and gyro sensors fitted to the shoe.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/projects/neurosole-side.webp" width="372" height="187" loading="lazy" decoding="async"
-                 alt="Side view of the prototype, showing the ESP32 and charging module mounted in a clear housing on the shoe.">
+            <button class="shot__open" type="button" aria-label="Enlarge: side view of the ESP32 and charging module">
+              <img src="images/projects/neurosole-side.webp" width="372" height="187" loading="lazy" decoding="async"
+                   alt="Side view of the prototype, showing the ESP32 and charging module mounted in a clear housing on the shoe.">
+            </button>
             <figcaption>Side view: the ESP32 and charging module mounted to the shoe.</figcaption>
           </figure>
         </div>
@@ -520,13 +526,17 @@
 
         <div class="shots reveal">
           <figure class="shot">
-            <img src="images/projects/dehydrator-concept.webp" width="480" height="279" loading="lazy" decoding="async"
-                 alt="Concept drawing of the dehydrator: an insulated double-walled container with a fan and air inlet, an inner chamber holding waste, a heating element, temperature and humidity sensor, Arduino, breadboard, relay, switch and power supply.">
+            <button class="shot__open" type="button" aria-label="Enlarge: dehydrator concept drawing">
+              <img src="images/projects/dehydrator-concept.webp" width="480" height="279" loading="lazy" decoding="async"
+                   alt="Concept drawing of the dehydrator: an insulated double-walled container with a fan and air inlet, an inner chamber holding waste, a heating element, temperature and humidity sensor, Arduino, breadboard, relay, switch and power supply.">
+            </button>
             <figcaption>The concept, as drawn for the project: insulated chamber, airflow, heating, sensing and control.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="images/projects/dehydrator-build.webp" width="1400" height="1050" loading="lazy" decoding="async"
-                 alt="The built prototype on a wooden desk: a steel bin labelled Waste Bin Dehydrator, with a breadboard, an Arduino, a 16 by 2 LCD and bundles of wiring beside it.">
+            <button class="shot__open" type="button" aria-label="Enlarge: waste bin dehydrator prototype">
+              <img src="images/projects/dehydrator-build.webp" width="1400" height="1050" loading="lazy" decoding="async"
+                   alt="The built prototype on a wooden desk: a steel bin labelled Waste Bin Dehydrator, with a breadboard, an Arduino, a 16 by 2 LCD and bundles of wiring beside it.">
+            </button>
             <figcaption>The build running: Arduino and breadboard wiring, 16×2 LCD and the steel drying chamber.</figcaption>
           </figure>
         </div>
@@ -846,6 +856,14 @@
   </div>
   <a class="footer__top" href="#main">Back to top ↑</a>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged project photograph">
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" alt="">
+    <figcaption class="lightbox__caption"></figcaption>
+  </figure>
+  <button class="lightbox__close" type="button" aria-label="Close enlarged photograph">✕</button>
+</dialog>
 
 <script src="script.js"></script>
 </body>
