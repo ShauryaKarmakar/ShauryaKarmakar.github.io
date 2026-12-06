@@ -2428,26 +2428,38 @@ body.is-deep .to-top {
 }
 
 /* ============================================================
-   The route — a journey of numbered stops
+   The route — a 3D journey through four builds
    ============================================================ */
 
 .route {
-  --rail-x: clamp(7px, 1vw, 9px);
-  --stop-pad: clamp(30px, 5vw, 72px);
   max-width: var(--max);
   margin: 0 auto;
-  padding-block: clamp(34px, 4.6vw, 62px) clamp(14px, 2vw, 22px);
+  padding-block: clamp(34px, 4.6vw, 62px) 0;
 }
 
-/* Sticky departure board: where you are on the route */
-.route__board {
+/* The tall track gives the pinned deck something to scroll through */
+.route__track {
+  position: relative;
+  height: 420vh;
+  margin-top: clamp(18px, 2.4vw, 28px);
+}
+
+.route__pin {
   position: sticky;
   top: 70px;
-  z-index: 5;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  height: calc(100vh - 70px);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+/* HUD: which station the deck is holding */
+.route__hud {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: clamp(20px, 2.6vw, 30px) 0 0;
   padding: 9px 14px;
   font-family: var(--mono);
   font-size: 9.5px;
@@ -2460,158 +2472,142 @@ body.is-deep .to-top {
   backdrop-filter: blur(10px);
 }
 
-.route__board-place {
+.route__hud-place {
   color: var(--ink);
   font-size: 10.5px;
   letter-spacing: 0.18em;
 }
 
-.route__board-stop {
+.route__hud-count {
   margin-left: auto;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-.route__board-num { color: var(--accent); }
+.route__hud-num { color: var(--accent); }
 
-.route__board-track {
+.route__hud-track {
   position: relative;
-  flex: 0 0 84px;
+  flex: 0 0 110px;
   height: 1px;
   background: var(--rule-strong);
 }
 
-.route__board-fill {
+.route__hud-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: calc(var(--route, 0) * 100%);
+  width: calc(var(--journey, 0) * 100%);
   background: var(--accent);
 }
 
-@media (max-width: 760px) {
-  .route__board { position: static; }
-  .route__board-kicker { display: none; }
-}
-
-/* The rail the stops hang from */
-.stops {
+/* The 3D stage */
+.route__scene {
   position: relative;
-  display: grid;
-  gap: clamp(34px, 5vw, 62px);
-  margin: clamp(26px, 3.4vw, 42px) 0 0;
-  padding: 0 0 0 var(--stop-pad);
-  list-style: none;
+  height: 100%;
+  perspective: 1500px;
+  perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
 }
 
-.stops::before,
-.stops::after {
+/* A faint floor grid, rolled back in space */
+.route__scene::before {
   content: "";
   position: absolute;
-  top: 4px;
-  left: var(--rail-x);
-  width: 1px;
+  left: -10%;
+  right: -10%;
+  bottom: 4%;
+  height: 52%;
+  background-image:
+    linear-gradient(to right, rgba(81, 137, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 137, 255, 0.14) 1px, transparent 1px);
+  background-size: 68px 68px;
+  transform: rotateX(74deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(58% 78% at 50% 100%, #000, transparent 72%);
+  mask-image: radial-gradient(58% 78% at 50% 100%, #000, transparent 72%);
+  opacity: 0.6;
   pointer-events: none;
 }
 
-.stops::before {
-  bottom: 4px;
-  background: var(--rule);
-}
-
-.stops::after {
-  height: calc((100% - 8px) * var(--route, 0) * var(--route-end, 1));
-  background: linear-gradient(180deg, var(--accent), rgba(81, 137, 255, 0.25));
-}
-
-.stop {
-  position: relative;
-  display: grid;
-  grid-template-columns: clamp(72px, 9vw, 130px) minmax(150px, 210px) minmax(0, 1fr);
-  grid-template-areas: "num meta body";
-  gap: clamp(14px, 2.4vw, 30px);
-  align-items: start;
-}
-
-.stop__dot {
+.route__panel {
   position: absolute;
-  top: 12px;
-  left: calc(var(--rail-x) - var(--stop-pad));
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--rule-strong);
-  transform: translateX(-50%);
-  transition:
-    background-color 0.4s var(--ease-out),
-    border-color 0.4s var(--ease-out),
-    box-shadow 0.4s var(--ease-out);
-}
-
-.stop.is-active .stop__dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(81, 137, 255, 0.14);
-}
-
-.stop__num {
-  grid-area: num;
+  top: 50%;
+  left: 50%;
+  width: min(720px, 100%);
   margin: 0;
+  padding: clamp(24px, 3.2vw, 44px) clamp(22px, 3.4vw, 48px);
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 55%;
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: linear-gradient(152deg, rgba(22, 34, 57, 0.94), rgba(8, 13, 24, 0.97));
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.route__panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(22px, 3.4vw, 48px);
+  right: clamp(22px, 3.4vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 72%);
+  opacity: 0.8;
+}
+
+.route__panel-num {
+  position: absolute;
+  top: clamp(14px, 1.8vw, 22px);
+  right: clamp(18px, 2.2vw, 28px);
   font-family: var(--serif);
-  font-size: clamp(54px, 8vw, 104px);
+  font-size: clamp(62px, 9vw, 118px);
   line-height: 0.78;
   letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(241, 245, 253, 0.26);
-  transition: color 0.5s var(--ease-out), -webkit-text-stroke-color 0.5s var(--ease-out);
+  color: rgba(241, 245, 253, 0.07);
+  pointer-events: none;
 }
 
-.stop.is-active .stop__num {
-  color: rgba(81, 137, 255, 0.14);
-  -webkit-text-stroke-color: var(--accent);
-}
-
-.stop__meta { grid-area: meta; }
-
-.stop__place {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(21px, 2.5vw, 29px);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.stop__year {
-  display: block;
-  margin-top: 9px;
+.route__panel-kicker {
+  margin: 0;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--accent);
 }
 
-.stop__body { grid-area: body; }
-
-.stop__body h3 {
-  margin: 0 0 10px;
+.route__panel-title {
+  position: relative;
+  margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(24px, 2.7vw, 33px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.stop__body p { max-width: 58ch; margin: 0; color: var(--ink-2); }
+.route__panel-text {
+  position: relative;
+  margin: 0;
+  max-width: 54ch;
+  color: var(--ink-2);
+}
 
-.stop__link {
+.route__panel-link {
+  position: relative;
   display: inline-grid;
   grid-template-columns: auto auto auto;
   align-items: baseline;
   gap: 3px 12px;
-  margin-top: 16px;
+  justify-self: start;
+  margin-top: 4px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--rule-strong);
   font-size: 13px;
@@ -2619,11 +2615,9 @@ body.is-deep .to-top {
   transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
-.stop__link:hover { border-color: var(--accent); color: var(--accent); }
+.route__panel-link:hover { border-color: var(--accent); color: var(--accent); }
 
-.stop__link-label { font-weight: 500; }
-
-.stop__link-meta {
+.route__panel-meta {
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.12em;
@@ -2631,24 +2625,65 @@ body.is-deep .to-top {
   color: var(--ink-3);
 }
 
-.stop__arrow { transition: transform 0.35s var(--ease-out); }
+.route__arrow { transition: transform 0.35s var(--ease-out); }
 
-.stop__link:hover .stop__arrow { transform: translateX(4px); }
+.route__panel-link:hover .route__arrow { transform: translateX(4px); }
 
-@media (max-width: 820px) {
-  .stop {
-    grid-template-columns: clamp(56px, 13vw, 84px) minmax(0, 1fr);
-    grid-template-areas:
-      "num meta"
-      "num body";
-    row-gap: 14px;
+.route__hint {
+  margin: 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.route__hint span {
+  display: inline-block;
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+/* Phones and reduced-motion readers get a plain stacked route */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .route__track { height: auto; }
+
+  .route__pin {
+    position: static;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 
-  .stop__num { font-size: clamp(46px, 13vw, 72px); }
+  .route__scene {
+    height: auto;
+    perspective: none;
+    display: grid;
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  .route__scene::before { display: none; }
+
+  .route__panel {
+    position: static;
+    width: 100%;
+    max-width: none;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none;
+  }
+
+  .route__hud,
+  .route__hint { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stop__dot,
-  .stop__num,
-  .stop__arrow { transition: none; }
+  .route__hint span { animation: none; }
+  .route__arrow { transition: none; }
 }

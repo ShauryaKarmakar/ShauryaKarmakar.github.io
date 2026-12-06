@@ -10,47 +10,69 @@
   // requestAnimationFrame is throttled.
   var topbar = document.querySelector(".topbar");
 
-  // ── The route: rail fill, active stop, departure board ──────
+  // ── The route: a 3D deck of four builds ─────────────────────
   var route = document.querySelector(".route");
-  var routeStops = route ? Array.prototype.slice.call(route.querySelectorAll(".stop")) : [];
-  var routeNum = route ? route.querySelector(".route__board-num") : null;
-  var routePlace = route ? route.querySelector(".route__board-place") : null;
+  var routeTrack = route ? route.querySelector(".route__track") : null;
+  var routePanels = route ? Array.prototype.slice.call(route.querySelectorAll(".route__panel")) : [];
+  var routeNum = route ? route.querySelector(".route__hud-num") : null;
+  var routePlace = route ? route.querySelector(".route__hud-place") : null;
+  var route3D = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
 
   function updateRoute() {
-    if (!route || !routeStops.length) return;
+    if (!routeTrack || !routePanels.length) return;
 
-    // Distance travelled is measured between the first and last stop, so the
-    // rail only fills as you pass each one rather than at the section edges.
-    var anchor = window.innerHeight * 0.55;
-    var firstTop = routeStops[0].getBoundingClientRect().top;
-    var lastTop = routeStops[routeStops.length - 1].getBoundingClientRect().top;
-    var span = lastTop - firstTop;
-    var progress = span > 0 ? (anchor - firstTop) / span : 1;
-    route.style.setProperty("--route", Math.min(1, Math.max(0, progress)).toFixed(3));
-
-    // Stop the accent line at the last station rather than the list's edge.
-    var list = route.querySelector(".stops");
-    if (list) {
-      var listRect = list.getBoundingClientRect();
-      var lastDot = routeStops[routeStops.length - 1].getBoundingClientRect().top + 12 - listRect.top;
-      var ratio = listRect.height > 0 ? lastDot / listRect.height : 1;
-      route.style.setProperty("--route-end", Math.min(1, Math.max(0, ratio)).toFixed(3));
+    // Phones and reduced-motion readers get the stacked list; strip 3D state.
+    if (!route3D.matches) {
+      routePanels.forEach(function (panel) {
+        panel.style.transform = "";
+        panel.style.opacity = "";
+        panel.style.zIndex = "";
+        panel.removeAttribute("inert");
+        panel.removeAttribute("aria-hidden");
+      });
+      return;
     }
 
-    var active = 0;
-    routeStops.forEach(function (stop, i) {
-      if (stop.getBoundingClientRect().top < window.innerHeight * 0.6) active = i;
+    var rect = routeTrack.getBoundingClientRect();
+    var scrollable = routeTrack.offsetHeight - window.innerHeight;
+    var progress = scrollable > 0 ? -rect.top / scrollable : 0;
+    progress = Math.min(1, Math.max(0, progress));
+
+    var position = progress * (routePanels.length - 1);
+
+    if (route) route.style.setProperty("--journey", progress.toFixed(3));
+
+    routePanels.forEach(function (panel, i) {
+      var delta = i - position;
+      var distance = Math.abs(delta);
+      var depth = Math.min(distance, 2.4);
+
+      panel.style.transform =
+        "translate(-50%, -50%) " +
+        "translate3d(0, " + (delta * 52).toFixed(1) + "px, " + (-depth * 480).toFixed(0) + "px) " +
+        "rotateX(" + (delta * -6).toFixed(2) + "deg) " +
+        "rotateY(" + (delta * 9).toFixed(2) + "deg)";
+      panel.style.opacity = Math.max(0, 1 - distance * 0.92).toFixed(3);
+      panel.style.zIndex = String(100 - Math.round(distance * 10));
+
+      // Only the panel in front should be reachable by keyboard or AT.
+      if (distance >= 0.55) {
+        panel.setAttribute("inert", "");
+        panel.setAttribute("aria-hidden", "true");
+      } else {
+        panel.removeAttribute("inert");
+        panel.removeAttribute("aria-hidden");
+      }
     });
 
-    if (routeNum) routeNum.textContent = "0" + (active + 1);
+    var nearest = Math.round(position);
+    if (routeNum) routeNum.textContent = "0" + (nearest + 1);
     if (routePlace) {
-      routePlace.textContent = routeStops[active].getAttribute("data-place") || routePlace.textContent;
+      routePlace.textContent = routePanels[nearest].getAttribute("data-place") || routePlace.textContent;
     }
-
-    routeStops.forEach(function (stop, i) {
-      stop.classList.toggle("is-active", i === active);
-    });
   }
+
+  if (route3D.addEventListener) route3D.addEventListener("change", updateRoute);
 
   function updateProgress() {
     var max = root.scrollHeight - window.innerHeight;

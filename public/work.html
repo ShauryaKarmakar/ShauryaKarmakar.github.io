@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}.route__track{height:auto}.route__pin{position:static;height:auto}.route__scene{height:auto;perspective:none;display:grid;gap:18px}.route__panel{position:static;transform:none;opacity:1}.route__hud,.route__hint{display:none}</style></noscript>
 </head>
 <body>
 
@@ -96,93 +96,74 @@
   </section>
 
   <!-- ───────────────────────── ROUTE ───────────────────────── -->
-  <section class="route" id="route" aria-label="The route from Delhi to Limerick">
+  <section class="route" id="route" aria-label="The journey from Delhi to Limerick">
     <div class="section-head">
       <span class="section-head__num">The route</span>
       <h2>Delhi to Limerick, in four builds</h2>
-      <p class="section-head__note">Not a plan so much as a sequence: a bootcamp in Delhi, a move to Chandigarh, three prototypes, then software engineering at UL. Each stop links to the full write-up.</p>
+      <p class="section-head__note">Four stations, one per build. As you scroll, each panel comes forward out of the dark, holds while you read it, and slips back as the next one arrives. Every panel links to the full write-up.</p>
     </div>
 
-    <div class="route__board" aria-hidden="true">
-      <span class="route__board-kicker">Now arriving</span>
-      <span class="route__board-place">Delhi</span>
-      <span class="route__board-stop"><span class="route__board-num">01</span> / 04</span>
-      <span class="route__board-track"><span class="route__board-fill"></span></span>
+    <div class="route__track">
+      <div class="route__pin">
+        <div class="route__hud" aria-hidden="true">
+          <span class="route__hud-place">Delhi</span>
+          <span class="route__hud-count"><span class="route__hud-num">01</span> / 04</span>
+          <span class="route__hud-track"><span class="route__hud-fill"></span></span>
+        </div>
+
+        <div class="route__scene">
+          <article class="route__panel" data-place="Delhi">
+            <span class="route__panel-num" aria-hidden="true">01</span>
+            <p class="route__panel-kicker">Delhi · 2022–23 · Class IX</p>
+            <h3 class="route__panel-title">A bootcamp, an Arduino Uno</h3>
+            <p class="route__panel-text">My first contact with hardware was a bootcamp in Delhi, wiring an Arduino Uno on a breadboard. The same school year produced my first full Arduino build: a chamber that dries kitchen waste before it rots.</p>
+            <a class="route__panel-link" href="#p3">
+              <span>Waste Bin Dehydrator</span>
+              <span class="route__panel-meta">Arduino · 2022–23</span>
+              <span class="route__arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="route__panel" data-place="Chandigarh">
+            <span class="route__panel-num" aria-hidden="true">02</span>
+            <p class="route__panel-kicker">Chandigarh · 2023 · Class X</p>
+            <h3 class="route__panel-title">A new city, and a camera</h3>
+            <p class="route__panel-text">We moved to Chandigarh for Class X. There I built the drowsy-driver alert system: a USB camera and a Raspberry Pi, with two independent ways of deciding whether a driver's eyes were closing, and an external speaker to wake them.</p>
+            <a class="route__panel-link" href="#p1">
+              <span>Drowsy Driver Alert System</span>
+              <span class="route__panel-meta">Raspberry Pi · 2023–2025</span>
+              <span class="route__arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="route__panel" data-place="Chandigarh">
+            <span class="route__panel-num" aria-hidden="true">03</span>
+            <p class="route__panel-kicker">Chandigarh · 2025</p>
+            <h3 class="route__panel-title">The shoe that measures</h3>
+            <p class="route__panel-text">Neurosole put four pressure sensors, two temperature and humidity sensors and a gyroscope into one ESP32, streamed fourteen channels to a Node-RED dashboard, and was tested with six volunteers — then funded by a US$4,000 Emergent Ventures grant.</p>
+            <a class="route__panel-link" href="#p2">
+              <span>Neurosole</span>
+              <span class="route__panel-meta">ESP32 · 2025</span>
+              <span class="route__arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="route__panel" data-place="Limerick">
+            <span class="route__panel-num" aria-hidden="true">04</span>
+            <p class="route__panel-kicker">Limerick · 2026 · UL, ISE</p>
+            <h3 class="route__panel-title">Software, at scale</h3>
+            <p class="route__panel-text">I moved to Limerick to study Immersive Software Engineering at the University of Limerick. UniBudget was the first build here: an Astro app with PostgreSQL, AWS infrastructure, a gated release pipeline and rollback drills — and the first project where the evidence is code anyone can read.</p>
+            <a class="route__panel-link" href="#p4">
+              <span>UniBudget</span>
+              <span class="route__panel-meta">Astro · AWS · 2026</span>
+              <span class="route__arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="route__hint" aria-hidden="true">Scroll to travel <span>↓</span></p>
+      </div>
     </div>
-
-    <ol class="stops">
-      <li class="stop reveal" data-place="Delhi">
-        <span class="stop__dot" aria-hidden="true"></span>
-        <p class="stop__num">01</p>
-        <div class="stop__meta">
-          <span class="stop__place">Delhi</span>
-          <span class="stop__year">2022–23 · Class IX</span>
-        </div>
-        <div class="stop__body">
-          <h3>A bootcamp, an Arduino Uno</h3>
-          <p class="body">My first contact with hardware was a bootcamp in Delhi, wiring an Arduino Uno on a breadboard. The same school year produced my first full Arduino build: a chamber that dries kitchen waste before it rots.</p>
-          <a class="stop__link" href="#p3">
-            <span class="stop__link-label">Waste Bin Dehydrator</span>
-            <span class="stop__link-meta">Arduino · 2022–23</span>
-            <span class="stop__arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </li>
-
-      <li class="stop reveal" data-place="Chandigarh">
-        <span class="stop__dot" aria-hidden="true"></span>
-        <p class="stop__num">02</p>
-        <div class="stop__meta">
-          <span class="stop__place">Chandigarh</span>
-          <span class="stop__year">2023 · Class X</span>
-        </div>
-        <div class="stop__body">
-          <h3>A new city, and a camera</h3>
-          <p class="body">We moved to Chandigarh for Class X. There I built the drowsy-driver alert system: a USB camera and a Raspberry Pi, with two independent ways of deciding whether a driver's eyes were closing, and an external speaker to wake them.</p>
-          <a class="stop__link" href="#p1">
-            <span class="stop__link-label">Drowsy Driver Alert System</span>
-            <span class="stop__link-meta">Raspberry Pi · 2023–2025</span>
-            <span class="stop__arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </li>
-
-      <li class="stop reveal" data-place="Chandigarh">
-        <span class="stop__dot" aria-hidden="true"></span>
-        <p class="stop__num">03</p>
-        <div class="stop__meta">
-          <span class="stop__place">Chandigarh</span>
-          <span class="stop__year">2025</span>
-        </div>
-        <div class="stop__body">
-          <h3>The shoe that measures</h3>
-          <p class="body">Neurosole put four pressure sensors, two temperature and humidity sensors and a gyroscope into one ESP32, streamed fourteen channels to a Node-RED dashboard, and was tested with six volunteers — then funded by a US$4,000 Emergent Ventures grant.</p>
-          <a class="stop__link" href="#p2">
-            <span class="stop__link-label">Neurosole</span>
-            <span class="stop__link-meta">ESP32 · 2025</span>
-            <span class="stop__arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </li>
-
-      <li class="stop reveal" data-place="Limerick">
-        <span class="stop__dot" aria-hidden="true"></span>
-        <p class="stop__num">04</p>
-        <div class="stop__meta">
-          <span class="stop__place">Limerick</span>
-          <span class="stop__year">2026 · UL, ISE</span>
-        </div>
-        <div class="stop__body">
-          <h3>Software, at scale</h3>
-          <p class="body">I moved to Limerick to study Immersive Software Engineering at the University of Limerick. UniBudget was the first build here: an Astro app with PostgreSQL, AWS infrastructure, a gated release pipeline and rollback drills — and the first project where the evidence is code anyone can read.</p>
-          <a class="stop__link" href="#p4">
-            <span class="stop__link-label">UniBudget</span>
-            <span class="stop__link-meta">Astro · AWS · 2026</span>
-            <span class="stop__arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </li>
-    </ol>
   </section>
 
   <!-- ───────────────────────── THROUGHLINE ───────────────────────── -->
