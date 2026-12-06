@@ -19,33 +19,13 @@
   var routeScene = route ? route.querySelector(".route__scene") : null;
   var route3D = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
 
-  // The deck is a ring: each panel sits on the turntable at its own angle,
-  // so scrolling turns the whole model and neighbours stay on the edge.
-  var ROUTE_STEP = 46;    // degrees between neighbouring panels
-  var ROUTE_RADIUS = 400; // px from the ring's centre to each panel
-  var routeFit = 1;
+  // The deck is a rail: panels keep their real size at the front, so the
+  // type stays at reading size, and neighbours recede along the sides.
+  var routeStep = 0;
 
-  // A short window would clip the tall detail panels, so scale the whole deck
-  // to the stage rather than cropping the last line of a write-up.
   function measureRoute() {
-    if (!routeScene || !routePanels.length) return;
-
-    var sceneHeight = routeScene.clientHeight;
-    if (!route3D.matches || sceneHeight < 200) {
-      routeFit = 1;
-      return;
-    }
-
-    var perspective = parseFloat(window.getComputedStyle(routeScene).perspective) || 0;
-    var front = perspective > ROUTE_RADIUS ? perspective / (perspective - ROUTE_RADIUS) : 1;
-    var tallest = 0;
-
-    routePanels.forEach(function (panel) {
-      tallest = Math.max(tallest, panel.offsetHeight * front);
-    });
-
-    var room = sceneHeight - 20;
-    routeFit = tallest > room ? Math.max(0.6, room / tallest) : 1;
+    if (!routePanels.length) return;
+    routeStep = routePanels[0].offsetWidth * 0.92;
   }
 
   function updateRoute() {
@@ -73,21 +53,22 @@
 
     if (route) route.style.setProperty("--journey", progress.toFixed(3));
 
+    var step = routeStep || 780;
+
     routePanels.forEach(function (panel, i) {
       var delta = i - position;
       var distance = Math.abs(delta);
+      var angle = Math.max(-34, Math.min(34, -delta * 15));
 
       panel.style.transform =
         "translate(-50%, -50%) " +
-        "rotateY(" + (delta * ROUTE_STEP).toFixed(2) + "deg) " +
-        "translateZ(" + ROUTE_RADIUS + "px) " +
-        "rotateX(" + (-3 - Math.min(distance, 2) * 2).toFixed(2) + "deg) " +
-        "scale(" + routeFit.toFixed(3) + ")";
-      panel.style.opacity = Math.max(0, 1 - distance * 0.33).toFixed(3);
-      panel.style.filter = distance > 1
-        ? "blur(" + Math.min(2, (distance - 1) * 1.4).toFixed(1) + "px)"
+        "translate3d(" + (delta * step).toFixed(1) + "px, 0, " + (-Math.min(distance, 3) * 220).toFixed(0) + "px) " +
+        "rotateY(" + angle.toFixed(2) + "deg)";
+      panel.style.opacity = Math.max(0, 1 - distance * 0.5).toFixed(3);
+      panel.style.filter = distance > 1.15
+        ? "blur(" + Math.min(2, (distance - 1.15) * 1.8).toFixed(1) + "px)"
         : "";
-      panel.style.zIndex = String(100 - Math.round(distance * 10));
+      panel.style.zIndex = String(200 - Math.round(distance * 10));
 
       // Only the panel in front should be reachable by keyboard or AT.
       if (distance >= 0.55) {
@@ -99,8 +80,9 @@
       }
     });
 
-    var nearest = Math.round(position);
-    if (routeNum) routeNum.textContent = "0" + (nearest + 1);
+    var nearest = Math.max(0, Math.min(routePanels.length - 1, Math.round(position)));
+    var station = Math.min(4, Math.floor(nearest / 3) + 1);
+    if (routeNum) routeNum.textContent = "0" + station;
     if (routePlace) {
       routePlace.textContent = routePanels[nearest].getAttribute("data-place") || routePlace.textContent;
     }

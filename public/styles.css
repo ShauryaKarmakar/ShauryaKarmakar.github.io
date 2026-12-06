@@ -2802,3 +2802,159 @@ body.is-deep .to-top {
   .route__hint span { animation: none; }
   .route__skip span { transition: none; }
 }
+
+/* ============================================================
+   The route, version 2 — a 3D rail of twelve panels
+   Three panels per station, each at natural reading size.
+   ============================================================ */
+
+/* Twelve panels need a longer track: about 5.5 screens */
+.route__track { height: 560vh; }
+
+.route__scene {
+  perspective: 2000px;
+  perspective-origin: 50% 50%;
+}
+
+.route__panel {
+  width: min(940px, 86%);
+  padding: clamp(20px, 2.4vw, 32px) clamp(22px, 2.6vw, 34px);
+  gap: 10px;
+  align-content: start;
+}
+
+.route__panel-num {
+  top: 10px;
+  right: 16px;
+  font-size: clamp(38px, 4vw, 58px);
+  color: rgba(241, 245, 253, 0.055);
+}
+
+.route__panel-title { font-size: clamp(23px, 2.7vw, 33px); }
+
+/* Body: text on its own, or text beside a photograph */
+.route__panel-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 26px;
+  align-items: start;
+}
+
+.route__panel-body--media {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+}
+
+.route__panel-body--cols {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 32px;
+}
+
+.route__panel-copy {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.route__panel-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.route__panel-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route__panel-list li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.route__panel-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.route__panel-list strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.route__panel-col h4 {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.route__panel-media {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  align-content: start;
+}
+
+.route__panel-media img {
+  width: 100%;
+  height: clamp(170px, 23vh, 236px);
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.route__panel-media figcaption {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.route__panel-next { font-size: 8.5px; }
+
+/* Short windows: tighten the card instead of shrinking the whole deck */
+@media (min-width: 861px) and (max-height: 780px) and (prefers-reduced-motion: no-preference) {
+  .route__panel {
+    padding: 16px 20px;
+    gap: 7px;
+  }
+
+  .route__panel-title { font-size: clamp(20px, 2.2vw, 26px); }
+  .route__panel-copy p,
+  .route__panel-list li { font-size: 12px; }
+  .route__panel-media img { height: 138px; }
+  .route__panel-media figcaption { font-size: 8px; }
+}
+
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .route__scene { perspective: none; }
+  .route__panel { width: 100%; }
+
+  .route__panel-body,
+  .route__panel-body--media,
+  .route__panel-body--cols { grid-template-columns: 1fr; }
+
+  .route__panel-media img {
+    height: auto;
+    max-height: 280px;
+  }
+}
