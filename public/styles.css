@@ -2046,3 +2046,121 @@ section[id] {
   .speaker:hover,
   .callout:hover { transform: none; }
 }
+
+/* ============================================================
+   Motion II — ambient glow, word reveals, drawn diagrams
+   ============================================================ */
+
+/* ── Hero: a soft light that follows the pointer ──────────── */
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    340px 340px at var(--mx, 50%) var(--my, 40%),
+    rgba(81, 137, 255, 0.18),
+    transparent 68%
+  );
+}
+
+.hero:hover::after { opacity: 1; }
+
+/* The engineering grid breathes very slowly behind the masthead */
+.hero::before {
+  animation: grid-breathe 14s ease-in-out infinite;
+}
+
+@keyframes grid-breathe {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+/* ── Section headings: words rise out of a mask ───────────── */
+
+.words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.words .w__i {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform 0.85s var(--ease-out);
+  transition-delay: calc(var(--wi, 0) * 45ms);
+}
+
+.section-head.is-in .words .w__i { transform: none; }
+
+/* ── Section head: accent hairline draws across ───────────── */
+
+.section-head { position: relative; }
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(81, 137, 255, 0) 72%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.15s var(--ease-out) 0.08s;
+  pointer-events: none;
+}
+
+.section-head.is-in::after { transform: scaleX(1); }
+
+/* ── Cards: a light sweep passes over on hover ────────────── */
+
+.value,
+.speaker,
+.callout {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.value::after,
+.speaker::after,
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(129, 170, 255, 0.14) 50%,
+    transparent 62%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.95s var(--ease-out);
+}
+
+.value:hover::after,
+.speaker:hover::after,
+.callout:hover::after { transform: translateX(70%); }
+
+/* ── Diagrams: connector paths draw themselves in ─────────── */
+
+.diagram .d-line path { will-change: stroke-dashoffset; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+  .hero::after { display: none; }
+  .words .w__i { transform: none; transition: none; }
+  .section-head::after { transform: scaleX(1); transition: none; }
+  .value::after,
+  .speaker::after,
+  .callout::after { display: none; }
+}

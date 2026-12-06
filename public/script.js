@@ -127,6 +127,76 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
+  // ── Hero: a soft glow that follows the pointer ──────────────
+  var hero = document.querySelector(".hero");
+
+  if (hero && !reduce && window.matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", function (event) {
+      var box = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (event.clientX - box.left) + "px");
+      hero.style.setProperty("--my", (event.clientY - box.top) + "px");
+    }, { passive: true });
+  }
+
+  // ── Section headings: words rise out of a mask ──────────────
+  if (!reduce) {
+    Array.prototype.slice.call(document.querySelectorAll(".section-head h2")).forEach(function (heading) {
+      if (heading.children.length) return;
+
+      var words = heading.textContent.trim().split(/\s+/);
+      if (words.length < 2) return;
+
+      heading.textContent = "";
+      heading.classList.add("words");
+
+      words.forEach(function (word, i) {
+        var mask = document.createElement("span");
+        mask.className = "w";
+
+        var inner = document.createElement("span");
+        inner.className = "w__i";
+        inner.textContent = word;
+        inner.style.setProperty("--wi", Math.min(i, 12));
+
+        mask.appendChild(inner);
+        heading.appendChild(mask);
+        if (i < words.length - 1) heading.appendChild(document.createTextNode(" "));
+      });
+    });
+  }
+
+  // ── System diagrams: connectors draw themselves in ──────────
+  if (!reduce && "IntersectionObserver" in window) {
+    var drawDiagram = function (diagram) {
+      var paths = Array.prototype.slice.call(diagram.querySelectorAll(".d-line path"));
+      paths.forEach(function (path, i) {
+        if (typeof path.getTotalLength !== "function") return;
+        var length = path.getTotalLength();
+        if (!length) return;
+
+        path.style.strokeDasharray = length + " " + length;
+        path.style.strokeDashoffset = length;
+        // Commit the start state before handing over to the transition.
+        void path.getBoundingClientRect();
+        path.style.transition =
+          "stroke-dashoffset 1.1s cubic-bezier(0.22, 0.7, 0.2, 1) " + (i * 0.12) + "s";
+        path.style.strokeDashoffset = "0";
+      });
+      diagram.classList.add("is-drawn");
+    };
+
+    var diagramObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        drawDiagram(entry.target);
+        diagramObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    Array.prototype.slice.call(document.querySelectorAll(".diagram"))
+      .forEach(function (diagram) { diagramObserver.observe(diagram); });
+  }
+
   // ── Active nav link ─────────────────────────────────────────
   var links = Array.prototype.slice.call(document.querySelectorAll(".topbar__nav a"));
   var targets = links
