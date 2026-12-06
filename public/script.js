@@ -16,6 +16,8 @@
     root.style.setProperty("--progress", p.toFixed(4));
 
     if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 6);
+    document.body.classList.toggle("is-deep", window.scrollY > 600);
+    if (toTop) toTop.tabIndex = window.scrollY > 600 ? 0 : -1;
   }
 
   window.addEventListener("scroll", updateProgress, { passive: true });
@@ -127,15 +129,56 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  // ── Hero: a soft glow that follows the pointer ──────────────
-  var hero = document.querySelector(".hero");
+  // ── Pointer light ───────────────────────────────────────────
+  // Lives on the viewport and eases toward the cursor, so it reads as a
+  // soft light in the room rather than a box that ends at a panel edge.
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    var targetX = window.innerWidth / 2;
+    var targetY = window.innerHeight * 0.32;
+    var lightX = targetX;
+    var lightY = targetY;
+    var following = false;
+    var lit = false;
 
-  if (hero && !reduce && window.matchMedia("(hover: hover)").matches) {
-    hero.addEventListener("pointermove", function (event) {
-      var box = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", (event.clientX - box.left) + "px");
-      hero.style.setProperty("--my", (event.clientY - box.top) + "px");
+    var follow = function () {
+      lightX += (targetX - lightX) * 0.14;
+      lightY += (targetY - lightY) * 0.14;
+      root.style.setProperty("--px", Math.round(lightX) + "px");
+      root.style.setProperty("--py", Math.round(lightY) + "px");
+
+      if (Math.abs(targetX - lightX) > 0.5 || Math.abs(targetY - lightY) > 0.5) {
+        window.requestAnimationFrame(follow);
+      } else {
+        following = false;
+      }
+    };
+
+    window.addEventListener("pointermove", function (event) {
+      targetX = event.clientX;
+      targetY = event.clientY;
+
+      if (!lit) {
+        // First sighting: place the light under the cursor immediately, so it
+        // is correct even in windows where animation frames are throttled.
+        lit = true;
+        lightX = targetX;
+        lightY = targetY;
+        root.style.setProperty("--px", Math.round(lightX) + "px");
+        root.style.setProperty("--py", Math.round(lightY) + "px");
+        document.body.classList.add("has-pointer-light");
+        return;
+      }
+
+      if (!following) {
+        following = true;
+        window.requestAnimationFrame(follow);
+      }
     }, { passive: true });
+
+    window.addEventListener("pointerleave", function () {
+      lit = false;
+      document.body.classList.remove("has-pointer-light");
+    });
   }
 
   // ── Section headings: words rise out of a mask ──────────────
@@ -250,6 +293,19 @@
       }
     });
   }
+
+  // ── Back to top ─────────────────────────────────────────────
+  var toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "to-top";
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.tabIndex = window.scrollY > 600 ? 0 : -1;
+  toTop.appendChild(document.createTextNode("↑"));
+  document.body.appendChild(toTop);
+
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
 
   // ── Active nav link ─────────────────────────────────────────
   var links = Array.prototype.slice.call(document.querySelectorAll(".topbar__nav a"));
