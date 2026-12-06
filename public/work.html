@@ -103,6 +103,10 @@
       <p class="section-head__note">Four stations, one per build. As you scroll, each panel comes forward out of the dark, holds while you read it, and slips back as the next one arrives. Every panel links to the full write-up.</p>
     </div>
 
+    <p class="route__skip-wrap">
+      <a class="route__skip" href="#p1">Skip the journey <span aria-hidden="true">↓</span></a>
+    </p>
+
     <div class="route__track">
       <div class="route__pin">
         <div class="route__hud" aria-hidden="true">
@@ -117,11 +121,12 @@
             <p class="route__panel-kicker">Delhi · 2022–23 · Class IX</p>
             <h3 class="route__panel-title">A bootcamp, an Arduino Uno</h3>
             <p class="route__panel-text">My first contact with hardware was a bootcamp in Delhi, wiring an Arduino Uno on a breadboard. The same school year produced my first full Arduino build: a chamber that dries kitchen waste before it rots.</p>
-            <a class="route__panel-link" href="#p3">
-              <span>Waste Bin Dehydrator</span>
-              <span class="route__panel-meta">Arduino · 2022–23</span>
-              <span class="route__arrow" aria-hidden="true">→</span>
-            </a>
+            <ul class="route__panel-facts">
+              <li>Arduino Uno · DHT22 · 16×2 LCD</li>
+              <li>Heater and fan on relays</li>
+              <li>Six-hour drying trial</li>
+            </ul>
+            <p class="route__panel-next">Next: Class X, and a move to Chandigarh.</p>
           </article>
 
           <article class="route__panel" data-place="Chandigarh">
@@ -129,11 +134,13 @@
             <p class="route__panel-kicker">Chandigarh · 2023 · Class X</p>
             <h3 class="route__panel-title">A new city, and a camera</h3>
             <p class="route__panel-text">We moved to Chandigarh for Class X. There I built the drowsy-driver alert system: a USB camera and a Raspberry Pi, with two independent ways of deciding whether a driver's eyes were closing, and an external speaker to wake them.</p>
-            <a class="route__panel-link" href="#p1">
-              <span>Drowsy Driver Alert System</span>
-              <span class="route__panel-meta">Raspberry Pi · 2023–2025</span>
-              <span class="route__arrow" aria-hidden="true">→</span>
-            </a>
+            <ul class="route__panel-facts">
+              <li>Raspberry Pi 4 · USB camera</li>
+              <li>YOLOv5s + Dlib eye aspect ratio</li>
+              <li>100 hand-labelled frames</li>
+              <li>INSPIRE–MANAK award, ₹10,000</li>
+            </ul>
+            <p class="route__panel-next">Next: from a camera to a shoe.</p>
           </article>
 
           <article class="route__panel" data-place="Chandigarh">
@@ -141,11 +148,13 @@
             <p class="route__panel-kicker">Chandigarh · 2025</p>
             <h3 class="route__panel-title">The shoe that measures</h3>
             <p class="route__panel-text">Neurosole put four pressure sensors, two temperature and humidity sensors and a gyroscope into one ESP32, streamed fourteen channels to a Node-RED dashboard, and was tested with six volunteers — then funded by a US$4,000 Emergent Ventures grant.</p>
-            <a class="route__panel-link" href="#p2">
-              <span>Neurosole</span>
-              <span class="route__panel-meta">ESP32 · 2025</span>
-              <span class="route__arrow" aria-hidden="true">→</span>
-            </a>
+            <ul class="route__panel-facts">
+              <li>FSR402 ×4 · DHT11 ×2 · MPU6050</li>
+              <li>14 live gauges in Node-RED</li>
+              <li>Six volunteers, aged 16–72</li>
+              <li>US$4,000 Emergent Ventures grant</li>
+            </ul>
+            <p class="route__panel-next">Next: Limerick, and software.</p>
           </article>
 
           <article class="route__panel" data-place="Limerick">
@@ -153,11 +162,13 @@
             <p class="route__panel-kicker">Limerick · 2026 · UL, ISE</p>
             <h3 class="route__panel-title">Software, at scale</h3>
             <p class="route__panel-text">I moved to Limerick to study Immersive Software Engineering at the University of Limerick. UniBudget was the first build here: an Astro app with PostgreSQL, AWS infrastructure, a gated release pipeline and rollback drills — and the first project where the evidence is code anyone can read.</p>
-            <a class="route__panel-link" href="#p4">
-              <span>UniBudget</span>
-              <span class="route__panel-meta">Astro · AWS · 2026</span>
-              <span class="route__arrow" aria-hidden="true">→</span>
-            </a>
+            <ul class="route__panel-facts">
+              <li>Astro SSR on ECS Fargate</li>
+              <li>PostgreSQL · CloudFront · AWS CDK</li>
+              <li>306 tests across 33 files · 11 ADRs</li>
+              <li>Rollback drilled in 3m 10s</li>
+            </ul>
+            <p class="route__panel-next">Now: first year of ISE at UL.</p>
           </article>
         </div>
 
