@@ -3702,6 +3702,10 @@ main.journey { padding: 0; }
   .project { scroll-margin-top: 152px; }
 }
 
+/* Neurosole photographs carry component labels: give them full width */
+
+.shots--stack { grid-template-columns: minmax(0, 1fr); }
+
 /* ── Contact chips: larger boxes ──────────────────────────── */
 
 .overture__chips {
