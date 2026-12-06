@@ -16,7 +16,37 @@
   var routePanels = route ? Array.prototype.slice.call(route.querySelectorAll(".route__panel")) : [];
   var routeNum = route ? route.querySelector(".route__hud-num") : null;
   var routePlace = route ? route.querySelector(".route__hud-place") : null;
+  var routeScene = route ? route.querySelector(".route__scene") : null;
   var route3D = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
+
+  // The deck is a ring: each panel sits on the turntable at its own angle,
+  // so scrolling turns the whole model and neighbours stay on the edge.
+  var ROUTE_STEP = 46;    // degrees between neighbouring panels
+  var ROUTE_RADIUS = 400; // px from the ring's centre to each panel
+  var routeFit = 1;
+
+  // A short window would clip the tall detail panels, so scale the whole deck
+  // to the stage rather than cropping the last line of a write-up.
+  function measureRoute() {
+    if (!routeScene || !routePanels.length) return;
+
+    var sceneHeight = routeScene.clientHeight;
+    if (!route3D.matches || sceneHeight < 200) {
+      routeFit = 1;
+      return;
+    }
+
+    var perspective = parseFloat(window.getComputedStyle(routeScene).perspective) || 0;
+    var front = perspective > ROUTE_RADIUS ? perspective / (perspective - ROUTE_RADIUS) : 1;
+    var tallest = 0;
+
+    routePanels.forEach(function (panel) {
+      tallest = Math.max(tallest, panel.offsetHeight * front);
+    });
+
+    var room = sceneHeight - 20;
+    routeFit = tallest > room ? Math.max(0.6, room / tallest) : 1;
+  }
 
   function updateRoute() {
     if (!routeTrack || !routePanels.length) return;
@@ -43,20 +73,16 @@
 
     if (route) route.style.setProperty("--journey", progress.toFixed(3));
 
-    // The deck is a ring: each panel sits on the turntable at its own angle,
-    // so scrolling turns the whole model and neighbours stay on the edge.
-    var STEP = 44;    // degrees between neighbouring panels
-    var RADIUS = 540; // px from the ring's centre to each panel
-
     routePanels.forEach(function (panel, i) {
       var delta = i - position;
       var distance = Math.abs(delta);
 
       panel.style.transform =
         "translate(-50%, -50%) " +
-        "rotateY(" + (delta * STEP).toFixed(2) + "deg) " +
-        "translateZ(" + RADIUS + "px) " +
-        "rotateX(" + (-3 - Math.min(distance, 2) * 2).toFixed(2) + "deg)";
+        "rotateY(" + (delta * ROUTE_STEP).toFixed(2) + "deg) " +
+        "translateZ(" + ROUTE_RADIUS + "px) " +
+        "rotateX(" + (-3 - Math.min(distance, 2) * 2).toFixed(2) + "deg) " +
+        "scale(" + routeFit.toFixed(3) + ")";
       panel.style.opacity = Math.max(0, 1 - distance * 0.33).toFixed(3);
       panel.style.filter = distance > 1
         ? "blur(" + Math.min(2, (distance - 1) * 1.4).toFixed(1) + "px)"
@@ -94,7 +120,12 @@
   }
 
   window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress, { passive: true });
+  window.addEventListener("resize", function () {
+    measureRoute();
+    updateProgress();
+  }, { passive: true });
+
+  measureRoute();
   updateProgress();
 
   // ── Page transition veil ────────────────────────────────────

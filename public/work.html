@@ -100,7 +100,7 @@
     <div class="section-head">
       <span class="section-head__num">The route</span>
       <h2>Delhi to Limerick, in four builds</h2>
-      <p class="section-head__note">Four stations, one per build. As you scroll, the deck turns like a model on a turntable: each panel swings round to the front, holds while you read it, and is carried back to the edge as the next one arrives. The panels carry the short version; the full write-ups follow below.</p>
+      <p class="section-head__note">Four stations, one per build. As you scroll, the deck turns like a model on a turntable: each panel swings round to the front, holds while you read it, and is carried back to the edge as the next one arrives. Each panel carries the whole story — what was built, how it was engineered, and what the evidence does and does not support. Diagrams, photographs and the repository links follow below.</p>
     </div>
 
     <div class="route__track">
@@ -118,55 +118,136 @@
           <article class="route__panel" data-place="Delhi">
             <span class="route__panel-num" aria-hidden="true">01</span>
             <p class="route__panel-kicker">Delhi · 2022–23 · Class IX</p>
-            <h3 class="route__panel-title">A bootcamp, an Arduino Uno</h3>
-            <p class="route__panel-text">My first contact with hardware was a bootcamp in Delhi, wiring an Arduino Uno on a breadboard. The same school year produced my first full Arduino build: a chamber that dries kitchen waste before it rots.</p>
-            <ul class="route__panel-facts">
-              <li>Arduino Uno · DHT22 · 16×2 LCD</li>
-              <li>Heater and fan on relays</li>
-              <li>Six-hour drying trial</li>
-            </ul>
+            <h3 class="route__panel-title">A chamber that dries waste before it rots</h3>
+            <p class="route__panel-text">My first hardware was a bootcamp in Delhi, wiring an Arduino Uno on a breadboard. The same school year produced my first full build: wet kitchen waste rots within a day and feeds the smell around Delhi's landfill edges, so I built a household chamber that dries it first.</p>
+            <dl class="route__stats">
+              <div><dt>Drying trial</dt><dd>~6 h</dd></div>
+              <div><dt>Warm-up in ~7 min</dt><dd>+4.8 °C</dd></div>
+              <div><dt>Switched loads</dt><dd>02</dd></div>
+              <div><dt>Mass loss</dt><dd class="is-none">Not measured</dd></div>
+            </dl>
+            <div class="route__cols">
+              <div class="route__col">
+                <h4>The build</h4>
+                <ul>
+                  <li>A steel container inside a second steel shell, insulated between the walls: heater at the bottom, a wire-mesh stand for the waste, a DHT22 inside, and a ventilated lid with fan and air pipe.</li>
+                  <li>An Arduino Uno reads temperature and humidity and prints them to a 16×2 LCD; heater and fan each switch through their own relay module.</li>
+                  <li>A 12 V supply stepped down by a buck converter, with controller, display and relays wired on a breadboard.</li>
+                  <li>Concept, fabrication, component selection, code and trials were mine. Entered for ATL Marathon 2022–23, Environment &amp; Sustainability theme.</li>
+                </ul>
+              </div>
+              <div class="route__col">
+                <h4>Control, evidence, limits</h4>
+                <ul>
+                  <li>Threshold logic cuts the heater once the monitored temperature passes its preset limit and switches the fan on condition. That cut-off is an operating control, not a safety device.</li>
+                  <li>25.03.2023: about six hours on orange peel and fenugreek leaves — visibly drier and more brittle, but never weighed.</li>
+                  <li>30.03.2023: 31.7 → 36.5 °C while relative humidity fell 44.8% → 34.1% in seven minutes. Humidity drops as air warms, so that shows the chamber heating, not water leaving the waste.</li>
+                  <li>Hard parts: parts that fitted physically and electrically, airflow (fan position, vent holes), and getting the relay logic to hold. Missing: mass loss, energy, cost, repeatability; the next version weighs samples, logs sensor and relay states, and adds an independent thermal cut-off.</li>
+                </ul>
+              </div>
+            </div>
             <p class="route__panel-next">Next: Class X, and a move to Chandigarh.</p>
           </article>
 
           <article class="route__panel" data-place="Chandigarh">
             <span class="route__panel-num" aria-hidden="true">02</span>
-            <p class="route__panel-kicker">Chandigarh · 2023 · Class X</p>
-            <h3 class="route__panel-title">A new city, and a camera</h3>
-            <p class="route__panel-text">We moved to Chandigarh for Class X. There I built the drowsy-driver alert system: a USB camera and a Raspberry Pi, with two independent ways of deciding whether a driver's eyes were closing, and an external speaker to wake them.</p>
-            <ul class="route__panel-facts">
-              <li>Raspberry Pi 4 · USB camera</li>
-              <li>YOLOv5s + Dlib eye aspect ratio</li>
-              <li>100 hand-labelled frames</li>
-              <li>INSPIRE–MANAK award, ₹10,000</li>
-            </ul>
+            <p class="route__panel-kicker">Chandigarh · 2023–2025</p>
+            <h3 class="route__panel-title">Two ways of seeing a driver fall asleep</h3>
+            <p class="route__panel-text">We moved to Chandigarh for Class X. Fatigue shows in a face before a driver notices it, so I built a prototype that watches a USB camera on a Raspberry Pi and plays a warning through an external speaker — no cloud in the loop.</p>
+            <dl class="route__stats">
+              <div><dt>Labelled images</dt><dd>100</dd></div>
+              <div><dt>Detectors</dt><dd>02</dd></div>
+              <div><dt>Alert threshold</dt><dd>40%</dd></div>
+              <div><dt>Accuracy, latency</dt><dd class="is-none">Not measured</dd></div>
+            </dl>
+            <div class="route__cols">
+              <div class="route__col">
+                <h4>Two independent detectors</h4>
+                <ul>
+                  <li>YOLOv5s fine-tuned on 100 webcam images hand-labelled in LabelImg (50 Awake, 50 Drowsy), 320×320 input, batch 16, in runs of 5 then 10 epochs.</li>
+                  <li>The alert fires when the model predicts Drowsy (ID 1) above 40% confidence: a tunable decision threshold, not an accuracy figure.</li>
+                  <li>Separately, six Dlib landmarks per eye give an Eye Aspect Ratio in NumPy: above 0.25 awake, 0.21–0.25 partially closed, 0.21 or below closed.</li>
+                  <li>Consecutive-observation counters require more than six qualifying frames before the state changes, so it reacts to sustained closure, not one bad frame.</li>
+                </ul>
+              </div>
+              <div class="route__col">
+                <h4>Edge, failure, evidence</h4>
+                <ul>
+                  <li>Built and tested on Windows, then deployed to the Raspberry Pi 4 Model B as a standalone app; VLC plays the buzzer file on the external USB speaker.</li>
+                  <li>Low light broke eye detection, so low-light images went into the training set. Training runs crashed repeatedly, and some failures were hardware: I split connections, image processing, inference and alert logic before debugging.</li>
+                  <li>Not measured: detection accuracy, frame rate, false-alert rate, camera-to-audio latency. The two detectors are separate implementations sharing one decision stage; benchmarking all four on the Pi is next.</li>
+                  <li>INSPIRE–MANAK award, ₹10,000 (2023); shown at the state-level exhibition and project competition, Chandigarh, 5–8 August 2025.</li>
+                </ul>
+              </div>
+            </div>
             <p class="route__panel-next">Next: from a camera to a shoe.</p>
           </article>
 
           <article class="route__panel" data-place="Chandigarh">
             <span class="route__panel-num" aria-hidden="true">03</span>
             <p class="route__panel-kicker">Chandigarh · 2025</p>
-            <h3 class="route__panel-title">The shoe that measures</h3>
-            <p class="route__panel-text">Neurosole put four pressure sensors, two temperature and humidity sensors and a gyroscope into one ESP32, streamed fourteen channels to a Node-RED dashboard, and was tested with six volunteers — then funded by a US$4,000 Emergent Ventures grant.</p>
-            <ul class="route__panel-facts">
-              <li>FSR402 ×4 · DHT11 ×2 · MPU6050</li>
-              <li>14 live gauges in Node-RED</li>
-              <li>Six volunteers, aged 16–72</li>
-              <li>US$4,000 Emergent Ventures grant</li>
-            </ul>
+            <h3 class="route__panel-title">The shoe that measures as you walk</h3>
+            <p class="route__panel-text">Diabetic neuropathy is checked with tests that are invasive, subjective or expensive. Neurosole measures pressure, temperature, humidity and motion inside a shoe and streams them live — built as a research instrument, not a diagnosis.</p>
+            <dl class="route__stats">
+              <div><dt>Live channels</dt><dd>14</dd></div>
+              <div><dt>Pressure points</dt><dd>04</dd></div>
+              <div><dt>Volunteers</dt><dd>06</dd></div>
+              <div><dt>Grant</dt><dd>US$4,000</dd></div>
+            </dl>
+            <div class="route__cols">
+              <div class="route__col">
+                <h4>Sensors and data path</h4>
+                <ul>
+                  <li>Four FSR402s at the medial plantar, lateral plantar, saphenous and tibial points; two DHT11s, one inside the shoe and one outside; an MPU6050 for three-axis acceleration and rotation.</li>
+                  <li>A 156-line Arduino program reads every channel; the ESP32 pushes the payload over Wi-Fi and a Node-RED function node splits it into 14 gauges — 2 temperature, 2 humidity, 4 pressure, 6 gyro.</li>
+                  <li>Three layers: power, processor and sensors on top, embedded sensors in the middle, gait detection below; a Li-ion cell through a TP4056 charger.</li>
+                  <li>Four phases: feasibility sketch, hardware–software interfacing, breadboard tests of every sensor on its own, then full integration with battery behaviour under varying conditions.</li>
+                </ul>
+              </div>
+              <div class="route__col">
+                <h4>Six volunteers, honest readings</h4>
+                <ul>
+                  <li>Six volunteers aged 16–72, 52–80 kg: raw pressure ADC 0–4095, uncalibrated, distinguishable across the four positions; in-shoe temperature 6–8 °C above outside (DHT11, ±2 °C); humidity 8–10% apart (±5% RH, close to tolerance).</li>
+                  <li>Gait appears as raw accelerometer and gyroscope streams only — no step time, cadence or symmetry is computed. Battery: 1 h 15 min recharge, 2 h 30 min monitoring, one measurement each.</li>
+                  <li>No diabetic volunteers and no reference instrument, so no diagnostic claim. A review of nine existing tests set the goals: non-invasive, continuous multi-parameter monitoring, affordable parts.</li>
+                  <li>Grant to build more prototypes for future clinical testing; next: automatic IP updates, ML alerts, a phone app, cloud trends.</li>
+                </ul>
+              </div>
+            </div>
             <p class="route__panel-next">Next: Limerick, and software.</p>
           </article>
 
           <article class="route__panel" data-place="Limerick">
             <span class="route__panel-num" aria-hidden="true">04</span>
             <p class="route__panel-kicker">Limerick · 2026 · UL, ISE</p>
-            <h3 class="route__panel-title">Software, at scale</h3>
-            <p class="route__panel-text">I moved to Limerick to study Immersive Software Engineering at the University of Limerick. UniBudget was the first build here: an Astro app with PostgreSQL, AWS infrastructure, a gated release pipeline and rollback drills — and the first project where the evidence is code anyone can read.</p>
-            <ul class="route__panel-facts">
-              <li>Astro SSR on ECS Fargate</li>
-              <li>PostgreSQL · CloudFront · AWS CDK</li>
-              <li>306 tests across 33 files · 11 ADRs</li>
-              <li>Rollback drilled in 3m 10s</li>
-            </ul>
+            <h3 class="route__panel-title">Software that had to survive its own failures</h3>
+            <p class="route__panel-text">I moved to Limerick to study Immersive Software Engineering. UniBudget logs spending by category and shows what is left for the month. Per-user accounts meant it could not stay static, so it renders per request and ships through a pipeline that was drilled, not assumed.</p>
+            <dl class="route__stats">
+              <div><dt>Vitest, 33 files</dt><dd>306</dd></div>
+              <div><dt>ADRs</dt><dd>11</dd></div>
+              <div><dt>Rollback drill</dt><dd>3m 10s</dd></div>
+              <div><dt>Alarms</dt><dd>05</dd></div>
+            </dl>
+            <div class="route__cols">
+              <div class="route__col">
+                <h4>Design and delivery</h4>
+                <ul>
+                  <li>Two artefacts from one repository: a server-rendered Astro app on ECS Fargate behind CloudFront and a private ALB, plus a static blog. The static build fails if a server bundle, route or session code leaks in.</li>
+                  <li>PostgreSQL through a dedicated unibudget_app role and verify-full TLS with a CA from Secrets Manager; the app fails closed as any other role. Immutable semver images, CloudFront prefix list, logs with a requestId but no queries, cookies or bodies.</li>
+                  <li>/api/live answers from the process alone; /api/health asserts the role and runs a bounded SELECT 1, so a database outage drains targets instead of killing healthy tasks — tested with the database removed: live 200, health 503.</li>
+                  <li>A migration runner with its own credential records checksums, refuses drift and runs before the new tasks: rolling an image back does not reverse a schema change.</li>
+                </ul>
+              </div>
+              <div class="route__col">
+                <h4>Evidence and open items</h4>
+                <ul>
+                  <li>306 Vitest tests across 33 files, PostgreSQL integration tests against a disposable postgres:16 container that skip visibly, 37 CDK assertions, astro check and ESLint gates in CI.</li>
+                  <li>Rollback drilled rather than assumed: run 1 was partial, run 2 rolled back automatically on the Request5xx alarm in 3 min 10 s in an isolated account, with alarm history and ECS events committed.</li>
+                  <li>Open: the OIDC deploy role still carried AdministratorAccess; the production rollback alarm never tripped on real traffic; v1.1.0 was verified but unreleased; RPO/RTO undecided.</li>
+                  <li>CS4421 project at UL. Repository, 11 ADRs and drill evidence are public; the deployed environment is retired, and no user, load or cost figures are claimed.</li>
+                </ul>
+              </div>
+            </div>
             <p class="route__panel-next">Now: first year of ISE at UL.</p>
           </article>
         </div>
