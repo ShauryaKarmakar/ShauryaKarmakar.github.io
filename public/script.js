@@ -332,3 +332,38 @@
 
   targets.forEach(function (t) { navObserver.observe(t.section); });
 })();
+
+
+/* Front door: mark the section in view and dismiss the scroll cue */
+(function () {
+  var cue = document.querySelector(".overture__cue");
+  if (cue) {
+    var hideCue = function () {
+      cue.classList.toggle("is-hidden", (window.pageYOffset || 0) > 40);
+    };
+    window.addEventListener("scroll", hideCue, { passive: true });
+    hideCue();
+  }
+
+  var rail = document.querySelector(".journey__rail");
+  if (!rail || !("IntersectionObserver" in window)) return;
+
+  var links = {};
+  Array.prototype.forEach.call(rail.querySelectorAll("a"), function (link) {
+    links[(link.getAttribute("href") || "").slice(1)] = link;
+  });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  if (!sections.length) return;
+
+  var railObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      Array.prototype.forEach.call(rail.querySelectorAll("a"), function (link) {
+        link.classList.toggle("is-active", link === links[entry.target.id]);
+      });
+    });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+
+  sections.forEach(function (section) { railObserver.observe(section); });
+})();
