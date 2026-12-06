@@ -10,6 +10,48 @@
   // requestAnimationFrame is throttled.
   var topbar = document.querySelector(".topbar");
 
+  // ── The route: rail fill, active stop, departure board ──────
+  var route = document.querySelector(".route");
+  var routeStops = route ? Array.prototype.slice.call(route.querySelectorAll(".stop")) : [];
+  var routeNum = route ? route.querySelector(".route__board-num") : null;
+  var routePlace = route ? route.querySelector(".route__board-place") : null;
+
+  function updateRoute() {
+    if (!route || !routeStops.length) return;
+
+    // Distance travelled is measured between the first and last stop, so the
+    // rail only fills as you pass each one rather than at the section edges.
+    var anchor = window.innerHeight * 0.55;
+    var firstTop = routeStops[0].getBoundingClientRect().top;
+    var lastTop = routeStops[routeStops.length - 1].getBoundingClientRect().top;
+    var span = lastTop - firstTop;
+    var progress = span > 0 ? (anchor - firstTop) / span : 1;
+    route.style.setProperty("--route", Math.min(1, Math.max(0, progress)).toFixed(3));
+
+    // Stop the accent line at the last station rather than the list's edge.
+    var list = route.querySelector(".stops");
+    if (list) {
+      var listRect = list.getBoundingClientRect();
+      var lastDot = routeStops[routeStops.length - 1].getBoundingClientRect().top + 12 - listRect.top;
+      var ratio = listRect.height > 0 ? lastDot / listRect.height : 1;
+      route.style.setProperty("--route-end", Math.min(1, Math.max(0, ratio)).toFixed(3));
+    }
+
+    var active = 0;
+    routeStops.forEach(function (stop, i) {
+      if (stop.getBoundingClientRect().top < window.innerHeight * 0.6) active = i;
+    });
+
+    if (routeNum) routeNum.textContent = "0" + (active + 1);
+    if (routePlace) {
+      routePlace.textContent = routeStops[active].getAttribute("data-place") || routePlace.textContent;
+    }
+
+    routeStops.forEach(function (stop, i) {
+      stop.classList.toggle("is-active", i === active);
+    });
+  }
+
   function updateProgress() {
     var max = root.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
@@ -18,6 +60,7 @@
     if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 6);
     document.body.classList.toggle("is-deep", window.scrollY > 600);
     if (toTop) toTop.tabIndex = window.scrollY > 600 ? 0 : -1;
+    updateRoute();
   }
 
   window.addEventListener("scroll", updateProgress, { passive: true });
