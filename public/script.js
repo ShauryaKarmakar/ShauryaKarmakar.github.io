@@ -1,24 +1,106 @@
-// Scroll progress, scroll reveal and active section highlighting. No dependencies.
+// Scroll progress, scroll reveal, active section highlighting and page
+// transitions. No dependencies.
 
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Scroll progress bar in the top bar. Written directly on scroll so it keeps
-  // working in tabs where requestAnimationFrame is throttled.
   var root = document.documentElement;
+
+  // ── Scroll progress bar in the top bar ──────────────────────
+  // Written directly on scroll so it keeps working in tabs where
+  // requestAnimationFrame is throttled.
+  var topbar = document.querySelector(".topbar");
 
   function updateProgress() {
     var max = root.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     root.style.setProperty("--progress", p.toFixed(4));
+
+    if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 6);
   }
 
   window.addEventListener("scroll", updateProgress, { passive: true });
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  // Scroll reveal
+  // ── Page transition veil ────────────────────────────────────
+  // Internal links fade the page to the navy field before the next
+  // document loads, so navigation reads as one continuous site.
+  if (!reduce) {
+    var veil = document.createElement("div");
+    veil.className = "veil";
+    veil.setAttribute("aria-hidden", "true");
+    veil.innerHTML =
+      '<span class="veil__mark"><span class="veil__bar"></span>Shaurya Karmakar</span>';
+    document.body.appendChild(veil);
+
+    var leaving = false;
+
+    document.addEventListener("click", function (event) {
+      if (leaving || event.defaultPrevented) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var link = event.target.closest ? event.target.closest("a") : null;
+      if (!link) return;
+
+      var href = link.getAttribute("href");
+      if (!href) return;
+      if (href.charAt(0) === "#") return;
+      if (href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("download")) return;
+      if ((link.getAttribute("rel") || "").indexOf("external") !== -1) return;
+
+      var url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+
+      if (url.origin !== window.location.origin) return;
+
+      // Same document, different fragment: let the browser scroll.
+      if (
+        url.pathname === window.location.pathname &&
+        url.search === window.location.search &&
+        url.hash
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      leaving = true;
+      veil.classList.add("is-on");
+
+      window.setTimeout(function () {
+        window.location.href = url.href;
+      }, 300);
+    });
+
+    // Coming back (including bfcache restores) must not keep the veil up.
+    window.addEventListener("pageshow", function () {
+      leaving = false;
+      veil.classList.remove("is-on");
+    });
+  }
+
+  // ── Scroll reveal ───────────────────────────────────────────
+  // Section headings are staged with the body copy around them.
+  Array.prototype.slice.call(document.querySelectorAll(".section-head")).forEach(function (el) {
+    el.classList.add("reveal");
+  });
+
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+  // Stagger siblings so a row of cards arrives in sequence.
+  revealEls.forEach(function (el) {
+    var siblings = Array.prototype.filter.call(
+      el.parentNode.children,
+      function (node) { return node.classList && node.classList.contains("reveal"); }
+    );
+    var index = siblings.indexOf(el);
+    el.style.setProperty("--i", Math.min(index < 0 ? 0 : index, 5));
+  });
 
   if (reduce || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
@@ -45,7 +127,7 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  // Active nav link
+  // ── Active nav link ─────────────────────────────────────────
   var links = Array.prototype.slice.call(document.querySelectorAll(".topbar__nav a"));
   var targets = links
     .map(function (link) {
