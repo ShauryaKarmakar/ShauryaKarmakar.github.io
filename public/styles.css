@@ -2437,15 +2437,21 @@ body.is-deep .to-top {
   padding-block: clamp(34px, 4.6vw, 62px) 0;
 }
 
-/* Skip link, so the write-ups below stay one click away */
-.route__skip-wrap {
+/* The pinned bar keeps the HUD and the skip link on screen the whole way */
+.route__bar {
   display: flex;
-  justify-content: flex-end;
-  margin: clamp(16px, 2vw, 22px) 0 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
+.route__hud { flex: 1 1 auto; }
+
+/* Skip link, so the write-ups below stay one click away */
 .route__skip {
   display: inline-flex;
+  flex: 0 0 auto;
+  white-space: nowrap;
   align-items: baseline;
   gap: 6px;
   padding-bottom: 3px;
@@ -2532,12 +2538,12 @@ body.is-deep .to-top {
   background: var(--accent);
 }
 
-/* The 3D stage */
+/* The 3D stage: a turntable of panels, turned by scroll */
 .route__scene {
   position: relative;
   height: 100%;
-  perspective: 1500px;
-  perspective-origin: 50% 46%;
+  perspective: 2000px;
+  perspective-origin: 50% 48%;
   transform-style: preserve-3d;
 }
 
@@ -2565,11 +2571,11 @@ body.is-deep .to-top {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(720px, 100%);
+  width: min(660px, 100%);
   margin: 0;
   padding: clamp(24px, 3.2vw, 44px) clamp(22px, 3.4vw, 48px);
   transform: translate(-50%, -50%);
-  transform-origin: 50% 55%;
+  transform-origin: 50% 50%;
   display: grid;
   gap: 14px;
   border: 1px solid var(--rule-strong);
@@ -2694,6 +2700,8 @@ body.is-deep .to-top {
     overflow: visible;
   }
 
+  .route__bar { justify-content: flex-start; }
+
   .route__scene {
     height: auto;
     perspective: none;
@@ -2710,6 +2718,7 @@ body.is-deep .to-top {
     max-width: none;
     transform: none !important;
     opacity: 1 !important;
+    filter: none !important;
     box-shadow: none;
   }
 

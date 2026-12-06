@@ -26,6 +26,7 @@
       routePanels.forEach(function (panel) {
         panel.style.transform = "";
         panel.style.opacity = "";
+        panel.style.filter = "";
         panel.style.zIndex = "";
         panel.removeAttribute("inert");
         panel.removeAttribute("aria-hidden");
@@ -42,17 +43,24 @@
 
     if (route) route.style.setProperty("--journey", progress.toFixed(3));
 
+    // The deck is a ring: each panel sits on the turntable at its own angle,
+    // so scrolling turns the whole model and neighbours stay on the edge.
+    var STEP = 44;    // degrees between neighbouring panels
+    var RADIUS = 540; // px from the ring's centre to each panel
+
     routePanels.forEach(function (panel, i) {
       var delta = i - position;
       var distance = Math.abs(delta);
-      var depth = Math.min(distance, 2.4);
 
       panel.style.transform =
         "translate(-50%, -50%) " +
-        "translate3d(0, " + (delta * 52).toFixed(1) + "px, " + (-depth * 480).toFixed(0) + "px) " +
-        "rotateX(" + (delta * -6).toFixed(2) + "deg) " +
-        "rotateY(" + (delta * 9).toFixed(2) + "deg)";
-      panel.style.opacity = Math.max(0, 1 - distance * 0.92).toFixed(3);
+        "rotateY(" + (delta * STEP).toFixed(2) + "deg) " +
+        "translateZ(" + RADIUS + "px) " +
+        "rotateX(" + (-3 - Math.min(distance, 2) * 2).toFixed(2) + "deg)";
+      panel.style.opacity = Math.max(0, 1 - distance * 0.33).toFixed(3);
+      panel.style.filter = distance > 1
+        ? "blur(" + Math.min(2, (distance - 1) * 1.4).toFixed(1) + "px)"
+        : "";
       panel.style.zIndex = String(100 - Math.round(distance * 10));
 
       // Only the panel in front should be reachable by keyboard or AT.
