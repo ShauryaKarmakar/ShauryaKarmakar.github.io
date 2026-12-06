@@ -4027,3 +4027,6 @@ main.journey { padding: 0; }
 @media (max-width: 620px) {
   .shots--three { grid-template-columns: minmax(0, 1fr); }
 }
+
+.shots--one { grid-template-columns: minmax(0, 1fr); }
+.shots--one .shot { max-width: 760px; margin-inline: auto; }
