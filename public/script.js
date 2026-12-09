@@ -402,7 +402,7 @@
   var still = reduce || window.innerWidth <= 720;
   var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
   var signs = Array.prototype.slice.call(street.querySelectorAll(".street__signs .sign"));
-  var road = street.querySelector(".street__road");
+  var dashes = street.querySelector(".street__dashes");
   if (!stops.length || !signs.length) return;
 
   var SPACING = 1100;            // distance between intersections
@@ -475,9 +475,9 @@
       }
     }
 
-    var dash = Math.round(travel % 228);
-    if (road && dash !== lastDash) {
-      road.style.setProperty("--dash-y", dash + "px");
+    var dash = Math.round(travel % 172);
+    if (dashes && dash !== lastDash) {
+      dashes.style.setProperty("--dash-y", -dash + "px");
       lastDash = dash;
     }
   };

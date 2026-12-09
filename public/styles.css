@@ -4997,11 +4997,41 @@ main.journey { padding: 0; }
   width: 2600px;
   height: 3600px;
   margin-left: -1300px;
-  transform: translate3d(0, 174px, 900px) rotateX(-90deg);
+  transform: translate3d(0, 195px, 900px) rotateX(-90deg);
 }
 
-/* Cheaper paint: no big blur shadows on the road and the walls */
-.street__road { box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6); }
+/* The near end of each building, so a block has a corner and a face */
+.stop__wall--near {
+  width: 340px;
+  transform-origin: 0 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)),
+    linear-gradient(180deg, var(--wall-a, #16223a) 0%, var(--wall-b, #0d1728) 60%, #0a1120 100%);
+}
+
+.stop__wall--near-l { transform: translate3d(-960px, 0, 0); }
+.stop__wall--near-r { transform: translate3d(620px, 0, 0); }
+
+/* Each surface sits at its own height, so nothing fights for the same plane */
+.street__road {
+  transform: translate3d(0, 172px, 900px) rotateX(-90deg);
+  background: linear-gradient(180deg, #1a2742 0%, #101a2d 16%, #0b1424 62%, #091120 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* The lane dashes ride on their own plane and move by transform only,
+   so the road never has to be repainted while the street runs. */
+.street__dashes {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 900px;
+  height: 6000px;
+  margin-left: -450px;
+  transform-origin: 50% 0;
+  transform: translate3d(0, 169px, 900px) rotateX(-90deg) translateY(var(--dash-y, 0px));
+  background: repeating-linear-gradient(180deg, rgba(241, 245, 253, 0.55) 0 56px, transparent 56px 172px) 50% 0 / 4px 100% no-repeat;
+}
 
 /* Pavements between the road and the buildings, with a kerb line */
 .street__walk {
@@ -5011,7 +5041,7 @@ main.journey { padding: 0; }
   width: 270px;
   height: 6000px;
   transform-origin: 50% 0;
-  transform: translate3d(0, 172px, 900px) rotateX(-90deg);
+  transform: translate3d(0, 165px, 900px) rotateX(-90deg);
   background: linear-gradient(180deg, #1c2842 0%, #141e33 45%, #0d1524 100%);
 }
 
@@ -5040,15 +5070,22 @@ main.journey { padding: 0; }
     linear-gradient(180deg, #131e33 0%, #0b1424 100%);
 }
 
-/* Lit windows on the side buildings */
+/* Facades: a grid of lit windows, a roof edge and a dark ground floor */
 .stop__wall {
   background:
-    repeating-linear-gradient(90deg, rgba(255, 214, 150, 0.10) 0 10px, transparent 10px 62px),
-    repeating-linear-gradient(180deg, rgba(255, 214, 150, 0.10) 0 12px, transparent 12px 30px),
-    repeating-linear-gradient(180deg, transparent 0 20px, rgba(0, 0, 0, 0.4) 20px 30px),
-    linear-gradient(180deg, #16223a 0%, #0d1728 55%, #0a1120 100%);
-  box-shadow: none;
+    repeating-linear-gradient(90deg, rgba(255, 214, 150, 0.16) 0 12px, transparent 12px 64px),
+    repeating-linear-gradient(180deg, rgba(255, 214, 150, 0.16) 0 14px, transparent 14px 34px),
+    linear-gradient(180deg, var(--wall-a, #16223a) 0%, var(--wall-b, #0d1728) 55%, #0a1120 100%);
+  border-top: 2px solid rgba(241, 245, 253, 0.16);
+  box-shadow: inset 0 -60px 70px -50px rgba(0, 0, 0, 0.95);
 }
+
+.stop:nth-of-type(1) .stop__wall { --wall-a: #17233c; --wall-b: #0e1829; }
+.stop:nth-of-type(2) .stop__wall { --wall-a: #1b2338; --wall-b: #101828; }
+.stop:nth-of-type(3) .stop__wall { --wall-a: #141f36; --wall-b: #0c1526; }
+.stop:nth-of-type(4) .stop__wall { --wall-a: #1d2439; --wall-b: #121a2b; }
+.stop:nth-of-type(5) .stop__wall { --wall-a: #16203a; --wall-b: #0d1728; }
+.stop:nth-of-type(6) .stop__wall { --wall-a: #1a2136; --wall-b: #0f1727; }
 
 .stop__lamp { box-shadow: 0 0 10px rgba(81, 137, 255, 0.2); }
 
