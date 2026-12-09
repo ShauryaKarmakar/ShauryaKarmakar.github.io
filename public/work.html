@@ -58,20 +58,20 @@
 
     <ol class="index reveal" aria-label="Projects in this portfolio">
       <li>
-        <a href="#p1">
+        <a href="#p2">
           <span class="index__num">01</span>
-          <span class="index__title">Drowsy Driver Alert System</span>
-          <span class="index__tag">Computer vision · edge deployment</span>
-          <span class="index__year">2023–2025</span>
+          <span class="index__title">Neurosole</span>
+          <span class="index__tag">Embedded sensing · wearable</span>
+          <span class="index__year">2025</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
-        <a href="#p2">
+        <a href="#p1">
           <span class="index__num">02</span>
-          <span class="index__title">Neurosole</span>
-          <span class="index__tag">Embedded sensing · wearable</span>
-          <span class="index__year">2025</span>
+          <span class="index__title">Drowsy Driver Alert System</span>
+          <span class="index__tag">Computer vision · edge deployment</span>
+          <span class="index__year">2023–2025</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
       </li>
@@ -130,145 +130,13 @@
     <div class="section-head">
       <span class="section-head__num">Section 06 · Projects</span>
       <h2>Four builds, in full</h2>
-      <p class="section-head__note">Three hardware prototypes from 2022–2025, then the most recent software system. Each case study states the problem, the build, the result, and the evidence that is still missing.</p>
+      <p class="section-head__note">Neurosole first, then the two earlier hardware builds, then the newest software system. Each case study states the problem, the build, the result, and the evidence that is still missing.</p>
     </div>
-  </section>
-
-  <section class="project-section" id="p1" aria-labelledby="p1-title">
-    <header class="project-band">
-      <p class="project-band__num">01</p>
-      <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
-      <p class="project-band__meta">2023–2025 · Computer vision · edge deployment</p>
-      <p class="project-band__award"><span>Recognition</span>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
-    </header>
-
-<article class="project">
-      <div class="project__aside">
-        <ul class="chips" aria-label="Platform and stack">
-          <li>Raspberry Pi 4</li>
-          <li>YOLOv5s</li>
-          <li>OpenCV</li>
-          <li>Dlib 68-point</li>
-          <li>Python</li>
-        </ul>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 238" role="img" aria-label="Diagram: a USB camera feeds two separate detection paths — a YOLOv5s classifier and a Dlib eye-aspect-ratio detector — which both lead to alert logic and an external USB speaker.">
-              <defs>
-                <marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="80" y="4" width="140" height="34" rx="2"/>
-                <text x="150" y="19" text-anchor="middle" class="d-t1">USB camera</text>
-                <text x="150" y="31" text-anchor="middle" class="d-t2">live frames</text>
-
-                <rect x="0" y="66" width="140" height="46" rx="2"/>
-                <text x="70" y="83" text-anchor="middle" class="d-t1">YOLOv5s</text>
-                <text x="70" y="95" text-anchor="middle" class="d-t2">fine-tuned, 320 × 320</text>
-                <text x="70" y="105" text-anchor="middle" class="d-t2">Awake / Drowsy</text>
-
-                <rect x="160" y="66" width="140" height="46" rx="2"/>
-                <text x="230" y="83" text-anchor="middle" class="d-t1">Dlib + EAR</text>
-                <text x="230" y="95" text-anchor="middle" class="d-t2">6 landmarks per eye</text>
-                <text x="230" y="105" text-anchor="middle" class="d-t2">3-state classifier</text>
-
-                <rect x="40" y="140" width="220" height="42" rx="2"/>
-                <text x="150" y="157" text-anchor="middle" class="d-t1">Alert logic</text>
-                <text x="150" y="169" text-anchor="middle" class="d-t2">confidence &gt; 40% · consecutive counters</text>
-
-                <rect x="80" y="210" width="140" height="26" rx="2"/>
-                <text x="150" y="227" text-anchor="middle" class="d-t1">USB speaker · buzzer</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 48 L70 48 L70 66" marker-end="url(#ar1)"/>
-                <path d="M150 38 L150 48 L230 48 L230 66" marker-end="url(#ar1)"/>
-                <path d="M70 112 L70 126 L150 126 L150 140" marker-end="url(#ar1)"/>
-                <path d="M230 112 L230 126 L150 126"/>
-                <path d="M150 182 L150 210" marker-end="url(#ar1)"/>
-              </g>
-            </svg>
-          </div>
-          <figcaption>Two independent detection paths share one decision stage. Schematic drawn from the written system description.</figcaption>
-        </figure>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">A computer-vision prototype that detects signs of driver fatigue from a USB camera and plays an audible warning through an external speaker. Detection runs on the Raspberry&nbsp;Pi itself rather than sending images to the cloud.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Webcam images hand-labelled</dt>
-            <dd>100</dd>
-          </div>
-          <div>
-            <dt>Independent detection paths</dt>
-            <dd>02</dd>
-          </div>
-          <div>
-            <dt>Alert confidence threshold</dt>
-            <dd>40%</dd>
-          </div>
-          <div>
-            <dt>Accuracy, frame rate, latency</dt>
-            <dd class="figures__none">Not measured</dd>
-          </div>
-        </dl>
-
-        <div class="shots shots--single reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: camera, board and external speaker setup">
-              <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
-                   alt="The prototype on a desk: a single-board computer wired to a USB webcam and a pair of external speakers, with a monitor showing the detection view behind them.">
-            </button>
-            <figcaption>The camera, board and external speaker set up for a live detection demo.</figcaption>
-          </figure>
-        </div>
-
-        <dl class="facts">
-          <div><dt>Hardware</dt><dd>Raspberry Pi 4 Model B, USB webcam, external USB speaker</dd></div>
-          <div><dt>Pipeline</dt><dd>Camera → YOLOv5s <em>or</em> Dlib (separate implementations) → alert logic → audio alert</dd></div>
-          <div><dt>Output</dt><dd>VLC playback of a buzzer sound file</dd></div>
-          <div><dt>Workflow</dt><dd>Developed and tested on a Windows PC, then deployed to the Raspberry Pi</dd></div>
-        </dl>
-
-        <div class="block">
-          <h4>Key engineering contributions</h4>
-          <ol class="points">
-            <li><strong>Dataset and training.</strong> Captured and hand-labelled 100 webcam images in LabelImg (50 Awake, 50 Drowsy). Fine-tuned pretrained YOLOv5s weights at a 320 × 320 input size, batch size 16, in two runs of 5 and then 10 epochs.</li>
-            <li><strong>Decision logic kept separate from classification.</strong> YOLOv5s predicts whether the visual input belongs to the Awake or Drowsy class. The alert fires when the model predicts Drowsy (ID 1) with confidence above 40% — a tunable decision threshold, not an accuracy figure.</li>
-            <li><strong>A second, independent detector.</strong> A geometric eye-state detector built separately from the classifier, using the Eye Aspect Ratio: six Dlib facial landmarks per eye, Euclidean distances in NumPy, and a three-state classifier (above 0.25 Awake; 0.21–0.25 partially closed; 0.21 or below Closed).</li>
-            <li><strong>Reducing false state changes between frames.</strong> Consecutive-observation counters mean the eye state only changes after more than six qualifying observations, so the detector responds to sustained eye closure rather than a single frame.</li>
-            <li><strong>Edge deployment.</strong> Built and tested on Windows, then moved to the Raspberry Pi 4 Model B and made to run as a standalone application within the board's computing limits. The alert decision drives audio output through VLC on an external speaker.</li>
-          </ol>
-        </div>
-
-        <div class="block block--split">
-          <h4>What went wrong, and what I did</h4>
-          <ul class="points points--plain">
-            <li><strong>Data limits.</strong> 100 images cover few faces, viewpoints and operating conditions — enough for a proof of concept, not for deployment.</li>
-            <li><strong>Low light.</strong> The model initially struggled to detect eyes reliably in dim lighting; I added low-light images to the training dataset.</li>
-            <li><strong>Hardware faults.</strong> Failures during development were not all software. I isolated and checked connections and components instead of assuming every failure came from the model.</li>
-            <li><strong>Training instability.</strong> Training runs crashed repeatedly. Each interruption had to be debugged before the run restarted, and a mentor helped me break the problem into manageable areas.</li>
-            <li><strong>Systematic debugging.</strong> I separated possible causes into hardware connections, image processing, model inference and alert logic, so I could tell where a failure originated.</li>
-          </ul>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>This project shows a working live detection demo and a physical camera-to-speaker prototype. I have <em>not</em> yet measured detection accuracy, frame rate, false-alert rate or camera-to-audio latency, and the two pathways run as separate implementations. Benchmarking those four numbers on the Pi is the next step. This is a student prototype, not a certified automotive safety system.</p>
-        </aside>
-      </div>
-    </article>
-
-    <!-- ── PROJECT 02 ── -->
   </section>
 
   <section class="project-section" id="p2" aria-labelledby="p2-title">
     <header class="project-band">
-      <p class="project-band__num">02</p>
+      <p class="project-band__num">01</p>
       <h3 class="project-band__title" id="p2-title">Neurosole</h3>
       <p class="project-band__meta">2025 · Embedded systems · sensing</p>
       <p class="project-band__award"><span>Recognition</span>US$4,000 Emergent Ventures grant (Mercatus Center, George Mason University) to build more prototypes for future clinical testing. Chandigarh, 2025.</p>
@@ -450,7 +318,137 @@
 
     <!-- ── PROJECT 03 ── -->
   </section>
+  <section class="project-section" id="p1" aria-labelledby="p1-title">
+    <header class="project-band">
+      <p class="project-band__num">02</p>
+      <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
+      <p class="project-band__meta">2023–2025 · Computer vision · edge deployment</p>
+      <p class="project-band__award"><span>Recognition</span>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
+    </header>
 
+<article class="project">
+      <div class="project__aside">
+        <ul class="chips" aria-label="Platform and stack">
+          <li>Raspberry Pi 4</li>
+          <li>YOLOv5s</li>
+          <li>OpenCV</li>
+          <li>Dlib 68-point</li>
+          <li>Python</li>
+        </ul>
+
+        <figure class="diagram">
+          <div class="diagram__frame">
+            <svg viewBox="0 0 300 238" role="img" aria-label="Diagram: a USB camera feeds two separate detection paths — a YOLOv5s classifier and a Dlib eye-aspect-ratio detector — which both lead to alert logic and an external USB speaker.">
+              <defs>
+                <marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <g class="d-box">
+                <rect x="80" y="4" width="140" height="34" rx="2"/>
+                <text x="150" y="19" text-anchor="middle" class="d-t1">USB camera</text>
+                <text x="150" y="31" text-anchor="middle" class="d-t2">live frames</text>
+
+                <rect x="0" y="66" width="140" height="46" rx="2"/>
+                <text x="70" y="83" text-anchor="middle" class="d-t1">YOLOv5s</text>
+                <text x="70" y="95" text-anchor="middle" class="d-t2">fine-tuned, 320 × 320</text>
+                <text x="70" y="105" text-anchor="middle" class="d-t2">Awake / Drowsy</text>
+
+                <rect x="160" y="66" width="140" height="46" rx="2"/>
+                <text x="230" y="83" text-anchor="middle" class="d-t1">Dlib + EAR</text>
+                <text x="230" y="95" text-anchor="middle" class="d-t2">6 landmarks per eye</text>
+                <text x="230" y="105" text-anchor="middle" class="d-t2">3-state classifier</text>
+
+                <rect x="40" y="140" width="220" height="42" rx="2"/>
+                <text x="150" y="157" text-anchor="middle" class="d-t1">Alert logic</text>
+                <text x="150" y="169" text-anchor="middle" class="d-t2">confidence &gt; 40% · consecutive counters</text>
+
+                <rect x="80" y="210" width="140" height="26" rx="2"/>
+                <text x="150" y="227" text-anchor="middle" class="d-t1">USB speaker · buzzer</text>
+              </g>
+              <g class="d-line">
+                <path d="M150 38 L150 48 L70 48 L70 66" marker-end="url(#ar1)"/>
+                <path d="M150 38 L150 48 L230 48 L230 66" marker-end="url(#ar1)"/>
+                <path d="M70 112 L70 126 L150 126 L150 140" marker-end="url(#ar1)"/>
+                <path d="M230 112 L230 126 L150 126"/>
+                <path d="M150 182 L150 210" marker-end="url(#ar1)"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Two independent detection paths share one decision stage. Schematic drawn from the written system description.</figcaption>
+        </figure>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">A computer-vision prototype that detects signs of driver fatigue from a USB camera and plays an audible warning through an external speaker. Detection runs on the Raspberry&nbsp;Pi itself rather than sending images to the cloud.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Webcam images hand-labelled</dt>
+            <dd>100</dd>
+          </div>
+          <div>
+            <dt>Independent detection paths</dt>
+            <dd>02</dd>
+          </div>
+          <div>
+            <dt>Alert confidence threshold</dt>
+            <dd>40%</dd>
+          </div>
+          <div>
+            <dt>Accuracy, frame rate, latency</dt>
+            <dd class="figures__none">Not measured</dd>
+          </div>
+        </dl>
+
+        <div class="shots shots--single reveal">
+          <figure class="shot">
+            <button class="shot__open" type="button" aria-label="Enlarge: camera, board and external speaker setup">
+              <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
+                   alt="The prototype on a desk: a single-board computer wired to a USB webcam and a pair of external speakers, with a monitor showing the detection view behind them.">
+            </button>
+            <figcaption>The camera, board and external speaker set up for a live detection demo.</figcaption>
+          </figure>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Hardware</dt><dd>Raspberry Pi 4 Model B, USB webcam, external USB speaker</dd></div>
+          <div><dt>Pipeline</dt><dd>Camera → YOLOv5s <em>or</em> Dlib (separate implementations) → alert logic → audio alert</dd></div>
+          <div><dt>Output</dt><dd>VLC playback of a buzzer sound file</dd></div>
+          <div><dt>Workflow</dt><dd>Developed and tested on a Windows PC, then deployed to the Raspberry Pi</dd></div>
+        </dl>
+
+        <div class="block">
+          <h4>Key engineering contributions</h4>
+          <ol class="points">
+            <li><strong>Dataset and training.</strong> Captured and hand-labelled 100 webcam images in LabelImg (50 Awake, 50 Drowsy). Fine-tuned pretrained YOLOv5s weights at a 320 × 320 input size, batch size 16, in two runs of 5 and then 10 epochs.</li>
+            <li><strong>Decision logic kept separate from classification.</strong> YOLOv5s predicts whether the visual input belongs to the Awake or Drowsy class. The alert fires when the model predicts Drowsy (ID 1) with confidence above 40% — a tunable decision threshold, not an accuracy figure.</li>
+            <li><strong>A second, independent detector.</strong> A geometric eye-state detector built separately from the classifier, using the Eye Aspect Ratio: six Dlib facial landmarks per eye, Euclidean distances in NumPy, and a three-state classifier (above 0.25 Awake; 0.21–0.25 partially closed; 0.21 or below Closed).</li>
+            <li><strong>Reducing false state changes between frames.</strong> Consecutive-observation counters mean the eye state only changes after more than six qualifying observations, so the detector responds to sustained eye closure rather than a single frame.</li>
+            <li><strong>Edge deployment.</strong> Built and tested on Windows, then moved to the Raspberry Pi 4 Model B and made to run as a standalone application within the board's computing limits. The alert decision drives audio output through VLC on an external speaker.</li>
+          </ol>
+        </div>
+
+        <div class="block block--split">
+          <h4>What went wrong, and what I did</h4>
+          <ul class="points points--plain">
+            <li><strong>Data limits.</strong> 100 images cover few faces, viewpoints and operating conditions — enough for a proof of concept, not for deployment.</li>
+            <li><strong>Low light.</strong> The model initially struggled to detect eyes reliably in dim lighting; I added low-light images to the training dataset.</li>
+            <li><strong>Hardware faults.</strong> Failures during development were not all software. I isolated and checked connections and components instead of assuming every failure came from the model.</li>
+            <li><strong>Training instability.</strong> Training runs crashed repeatedly. Each interruption had to be debugged before the run restarted, and a mentor helped me break the problem into manageable areas.</li>
+            <li><strong>Systematic debugging.</strong> I separated possible causes into hardware connections, image processing, model inference and alert logic, so I could tell where a failure originated.</li>
+          </ul>
+        </div>
+
+        <aside class="callout">
+          <span class="callout__label">Evidence &amp; scope</span>
+          <p>This project shows a working live detection demo and a physical camera-to-speaker prototype. I have <em>not</em> yet measured detection accuracy, frame rate, false-alert rate or camera-to-audio latency, and the two pathways run as separate implementations. Benchmarking those four numbers on the Pi is the next step. This is a student prototype, not a certified automotive safety system.</p>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ── PROJECT 02 ── -->
+  </section>
   <section class="project-section" id="p3" aria-labelledby="p3-title">
     <header class="project-band">
       <p class="project-band__num">03</p>
@@ -604,7 +602,6 @@
 
     <!-- ── PROJECT 04 ── -->
   </section>
-
   <section class="project-section" id="p4" aria-labelledby="p4-title">
     <header class="project-band">
       <p class="project-band__num">04</p>
