@@ -5779,8 +5779,15 @@ html.nav-arrive-out body {
 }
 
 /* The veil is the colour the next page fades up from, so its glow now
-   matches the pink light at the top of every page, not the old navy. */
+   matches the pink light at the top of every page, not the old navy.
+   The hint below lets the browser fade it on its own, while the street
+   still has the main thread busy. */
 .veil {
+  will-change: opacity;
+  /* The veil used to fade its visibility too, and that held it hidden for
+     the first half of the fade. The cover then seemed to start late. The
+     cover is now visible at once and only its opacity animates. */
+  transition: opacity 0.3s ease;
   background:
     radial-gradient(620px 420px at 50% 36%, rgba(255, 79, 142, 0.17), transparent 70%),
     radial-gradient(520px 320px at 50% 0%, rgba(163, 72, 222, 0.14), transparent 74%),

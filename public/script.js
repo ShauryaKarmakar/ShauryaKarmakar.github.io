@@ -60,11 +60,30 @@
       '<span class="veil__mark"><span class="veil__bar"></span>Shaurya Karmakar</span>';
     document.body.appendChild(veil);
 
+    var veilFade = null;
+
     // The street dives for nearly a second before it leaves, so it plays the
     // veil itself. It also tells the next page to fade up from the violet.
+    //
+    // The fade is handed to the browser as its own animation, not left to a
+    // style change. The street keeps the main thread busy, and a style change
+    // waits for the next redraw, so the fade used to start late. An animation
+    // starts on the spot and runs beside the street, not after it.
     window.siteVeil = function () {
+      if (veil.classList.contains("is-on")) return;
       veil.classList.add("is-on");
+      // The starting value is read now, so the fade has a value to grow from
+      // even in a browser without the animation below.
+      void veil.offsetWidth;
+      if (veil.animate) {
+        if (veilFade) veilFade.cancel();
+        veilFade = veil.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 280, easing: "ease-out", fill: "both" }
+        );
+      }
       try { sessionStorage.setItem("navfade", "1"); } catch (err) { /* private mode */ }
+      return veilFade;
     };
 
     var leaving = false;
@@ -108,13 +127,16 @@
 
       window.setTimeout(function () {
         window.location.href = url.href;
-      }, 300);
+      }, 340);
     });
 
     // Coming back (including bfcache restores) must not keep the veil up.
+    // The fade has to be cancelled too: it holds its last frame, so the
+    // violet would otherwise stay over the page.
     window.addEventListener("pageshow", function () {
       leaving = false;
       veil.classList.remove("is-on");
+      if (veilFade) { veilFade.cancel(); veilFade = null; }
     });
   }
 
@@ -857,8 +879,33 @@
       // The dive is under way before the veil covers it, so the change of
       // page reads as one move: the street goes dark violet, and the next
       // page comes up from that same violet.
-      if (window.siteVeil) window.setTimeout(window.siteVeil, 520);
-      window.setTimeout(function () { window.location.href = href; }, 990);
+      // The page opens only once the veil is fully up. If the dive keeps the
+      // main thread busy, the fade runs late, and a fixed timer would then
+      // swap the street for an uncovered page. The veil reports when it has
+      // finished, and the page waits for that.
+      var left = false;
+      var leave = function () {
+        if (left) return;
+        left = true;
+        window.location.href = href;
+      };
+
+      if (!window.siteVeil) {
+        window.setTimeout(leave, 990);
+        return;
+      }
+
+      window.setTimeout(function () {
+        var fade = window.siteVeil();
+        if (fade && fade.finished) {
+          fade.finished.then(function () { window.setTimeout(leave, 60); });
+        } else {
+          window.setTimeout(leave, 360);   // browsers without the animation
+        }
+      }, 380);
+
+      // A backstop: the reader is never left sitting on the street.
+      window.setTimeout(leave, 1600);
     });
   });
 })();
