@@ -391,8 +391,9 @@
 
   sections.forEach(function (section) { railObserver.observe(section); });
 })();
-
-/* Street view: travel down a street of six intersections. */
+/* Street view: travel down a street of six intersections.
+   The buildings are 3D, but the signs are flat boxes placed by depth, so
+   they stay crisp and always take a click. */
 (function () {
   var street = document.querySelector(".street");
   if (!street) return;
@@ -400,12 +401,17 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var still = reduce || window.innerWidth <= 720;
   var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
+  var signs = Array.prototype.slice.call(street.querySelectorAll(".street__signs .sign"));
   var road = street.querySelector(".street__road");
-  if (!stops.length) return;
+  if (!stops.length || !signs.length) return;
 
-  var SPACING = 1250;            // distance between intersections
+  var SPACING = 1100;            // distance between intersections
   var PERIOD = SPACING * stops.length;
-  var NEAR = 200;                // recycle point, behind the reader
+  var NEAR = 120;                // a stop passes this point and recycles
+  var PERSPECTIVE = 1600;        // matches the CSS perspective
+  var HORIZON = 0.46;            // matches perspective-origin
+  var SIDE = 150;                // sideways offset of a sign
+
   var travel = 0;
   var speed = 300;
   var targetSpeed = 300;
@@ -413,17 +419,33 @@
   var entering = false;
 
   var place = function () {
+    var phase = ((travel % PERIOD) + PERIOD) % PERIOD;
+    var midX = window.innerWidth / 2;
+    var horizon = window.innerHeight * HORIZON;
+
     for (var i = 0; i < stops.length; i++) {
-      var raw = -SPACING * i + travel;
-      var wrapped = ((raw % PERIOD) + PERIOD) % PERIOD;
-      var z = NEAR - wrapped;
+      // Travel grows for ever, so every stop comes towards the reader and
+      // then recycles far away: the street only ever moves forward.
+      var z = NEAR - PERIOD + ((phase + i * SPACING) % PERIOD);
 
       stops[i].style.setProperty("--z", Math.round(z));
 
       var visible = 1;
       if (z < -5400) visible = Math.max(0, 1 - (-z - 5400) / 1600);
-      if (z > -520) visible = Math.max(0, 1 - (z + 520) / 420);
-      stops[i].style.opacity = visible.toFixed(3);
+      if (z > -520) visible = Math.max(0, 1 - (z + 520) / 640);
+
+      var scale = PERSPECTIVE / (PERSPECTIVE - z);
+      var sign = signs[i];
+      var side = (i % 2 === 0) ? -SIDE : SIDE;
+
+      // The sign stands on the road at its own intersection, so its base
+      // follows the road surface and it grows upward as it comes closer.
+      sign.style.left = Math.round(midX + side * scale) + "px";
+      sign.style.top = Math.round(horizon + 170 * scale) + "px";
+      sign.style.transform = "translate(-50%, -100%) scale(" + scale.toFixed(3) + ")";
+      sign.style.opacity = visible.toFixed(3);
+      sign.style.zIndex = String(Math.round(1000 + z));
+      sign.style.pointerEvents = visible < 0.06 ? "none" : "auto";
     }
 
     if (road) road.style.setProperty("--dash-y", Math.round(travel % 228) + "px");
@@ -456,21 +478,23 @@
 
     window.requestAnimationFrame(tick);
 
-    stops.forEach(function (stop) {
-      stop.addEventListener("pointerenter", function () { targetSpeed = 60; });
-      stop.addEventListener("pointerleave", function () { targetSpeed = 300; });
+    signs.forEach(function (sign) {
+      sign.addEventListener("pointerenter", function () { targetSpeed = 60; });
+      sign.addEventListener("pointerleave", function () { targetSpeed = 300; });
     });
 
-    // A wheel nudge moves the street by hand, like walking faster.
+    // A wheel nudge moves the street forward by hand.
     window.addEventListener("wheel", function (event) {
-      travel += (event.deltaY || 0) * 0.55;
+      travel += Math.abs(event.deltaY) * 0.55;
     }, { passive: true });
+
+    window.addEventListener("resize", place);
   }
 
   // Click: dive toward the intersection, then open the section.
-  stops.forEach(function (stop) {
-    stop.addEventListener("click", function (event) {
-      var href = stop.getAttribute("href");
+  signs.forEach(function (sign) {
+    sign.addEventListener("click", function (event) {
+      var href = sign.getAttribute("href");
       if (!href) return;
       event.preventDefault();
 

@@ -4906,20 +4906,98 @@ main.journey { padding: 0; }
 
 /* ── Street view: signs close enough to read ──────────────── */
 
-.street { perspective: 2400px; }
+.street {
+  perspective: 1600px;
+  perspective-origin: 50% 46%;
+}
 
 .stop__sign {
-  left: -180px;
-  width: 360px;
+  left: -230px;
+  width: 460px;
+  padding: 24px 26px 22px;
+  background: rgba(9, 16, 29, 0.94);
+  backdrop-filter: none;
   transform: translate3d(var(--sx, 0), 0, 160px);
 }
 
 .stop__sign:hover { transform: translate3d(var(--sx, 0), 0, 240px); }
 
-.stop__name { font-size: 29px; }
+.stop__name { font-size: 34px; }
+.stop__num { font-size: 11px; }
+.stop__enter { font-size: 10px; }
 
-.stop:nth-of-type(odd) .stop__sign { --sx: -190px; }
-.stop:nth-of-type(even) .stop__sign { --sx: 190px; }
+.stop:nth-of-type(odd) .stop__sign { --sx: -150px; }
+.stop:nth-of-type(even) .stop__sign { --sx: 150px; }
+
+/* The buildings are scenery; the flat sign layer above them takes the clicks */
+.stop,
+.stop__wall,
+.stop__lane,
+.stop__lamp { pointer-events: none; }
+
+.street__signs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.street__signs .stop__sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 460px;
+  margin: 0;
+  padding: 24px 26px 22px;
+  transform-origin: 50% 100%;
+  pointer-events: auto;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+              box-shadow 0.3s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.street__signs .stop__sign:hover,
+.street__signs .stop__sign:focus-visible {
+  background: rgba(13, 24, 43, 0.97);
+  border-color: rgba(81, 137, 255, 0.65);
+  box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.95), 0 0 40px -10px rgba(81, 137, 255, 0.45);
+}
+
+.street.is-still .street__signs { display: none; }
+
+/* ── Buildings of different heights and lengths ───────────── */
+
+.stop__wall {
+  top: calc(170px - var(--wh, 640px));
+  width: var(--ww, 1100px);
+  height: var(--wh, 640px);
+}
+
+.stop:nth-of-type(1) .stop__wall { --wh: 760px; --ww: 980px; }
+.stop:nth-of-type(2) .stop__wall { --wh: 1000px; --ww: 1250px; }
+.stop:nth-of-type(3) .stop__wall { --wh: 620px; --ww: 860px; }
+.stop:nth-of-type(4) .stop__wall { --wh: 900px; --ww: 1150px; }
+.stop:nth-of-type(5) .stop__wall { --wh: 700px; --ww: 940px; }
+.stop:nth-of-type(6) .stop__wall { --wh: 1080px; --ww: 1320px; }
+
+/* Wider street: the walls reach the sides of the screen */
+.stop__wall--l { --wx: -620px; }
+.stop__wall--r { --wx: 620px; }
+
+/* The road runs under the reader and off the bottom of the screen */
+.street__ground { transform: translate3d(0, 174px, 900px) rotateX(-90deg); }
+
+.street__road {
+  width: 900px;
+  margin-left: -450px;
+  transform: translate3d(0, 170px, 900px) rotateX(-90deg);
+}
+
+/* A lighter fade, so the road still shows at the bottom edge */
+.street__fore {
+  height: 200px;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0) 0%, rgba(6, 10, 20, 0.35) 55%, rgba(6, 10, 20, 0.7) 100%);
+}
 
 @media (max-width: 860px) {
   .stop__sign { left: -150px; width: 300px; }
