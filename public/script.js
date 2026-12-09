@@ -391,3 +391,93 @@
 
   sections.forEach(function (section) { railObserver.observe(section); });
 })();
+
+/* Street view: travel down a street of six intersections. */
+(function () {
+  var street = document.querySelector(".street");
+  if (!street) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
+  var road = street.querySelector(".street__road");
+  if (!stops.length) return;
+
+  var SPACING = 1500;            // distance between intersections
+  var PERIOD = SPACING * stops.length;
+  var NEAR = -420;               // closest a stop sits before it recycles
+  var travel = 0;
+  var speed = 300;
+  var targetSpeed = 300;
+  var lastFrame = 0;
+  var entering = false;
+
+  var place = function () {
+    for (var i = 0; i < stops.length; i++) {
+      var raw = -SPACING * i + travel;
+      var wrapped = (((raw - NEAR) % PERIOD) + PERIOD) % PERIOD;
+      var z = NEAR - wrapped;
+
+      stops[i].style.setProperty("--z", Math.round(z));
+
+      var visible = 1;
+      if (z < -5400) visible = Math.max(0, 1 - (-z - 5400) / 1600);
+      if (z > -820) visible = Math.max(0, 1 - (z + 820) / 380);
+      stops[i].style.opacity = visible.toFixed(3);
+    }
+
+    if (road) road.style.setProperty("--dash-y", Math.round(travel % 228) + "px");
+  };
+
+  if (reduce) {
+    // No travel: spread the six intersections so every sign can be read.
+    for (var i = 0; i < stops.length; i++) {
+      stops[i].style.setProperty("--z", -(760 + i * 1150));
+      stops[i].style.opacity = "1";
+    }
+    street.classList.add("is-still");
+  } else {
+    place();
+
+    var tick = function (now) {
+      if (!lastFrame) lastFrame = now;
+      var dt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+
+      speed += (targetSpeed - speed) * 0.06;
+      if (!entering) travel += speed * dt;
+      place();
+
+      window.requestAnimationFrame(tick);
+    };
+
+    window.requestAnimationFrame(tick);
+
+    stops.forEach(function (stop) {
+      stop.addEventListener("pointerenter", function () { targetSpeed = 60; });
+      stop.addEventListener("pointerleave", function () { targetSpeed = 300; });
+    });
+
+    // A wheel nudge moves the street by hand, like walking faster.
+    window.addEventListener("wheel", function (event) {
+      travel += (event.deltaY || 0) * 0.55;
+    }, { passive: true });
+  }
+
+  // Click: dive toward the intersection, then open the section.
+  stops.forEach(function (stop) {
+    stop.addEventListener("click", function (event) {
+      var href = stop.getAttribute("href");
+      if (!href) return;
+      event.preventDefault();
+
+      if (reduce || entering) {
+        window.location.href = href;
+        return;
+      }
+
+      entering = true;
+      street.classList.add("is-entering");
+      window.setTimeout(function () { window.location.href = href; }, 480);
+    });
+  });
+})();

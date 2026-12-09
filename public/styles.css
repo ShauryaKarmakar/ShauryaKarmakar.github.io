@@ -4271,3 +4271,362 @@ main.journey { padding: 0; }
   .topbar__id { font-size: 12px; }
   .topbar__nav a { font-size: 11.5px; padding: 0 7px; }
 }
+
+/* ============================================================
+   Street view — a 3D street of six intersections
+   ============================================================ */
+
+.street-page { overflow: hidden; }
+.street-page main { position: relative; }
+
+.street {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1000px;
+  perspective-origin: 50% 48%;
+  background: linear-gradient(180deg, #070d1a 0%, #0a1526 36%, #091322 62%, #060a14 100%);
+  isolation: isolate;
+}
+
+.street__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 240px at 50% 38%, rgba(81, 137, 255, 0.3), transparent 72%),
+    radial-gradient(900px 320px at 50% 46%, rgba(46, 197, 255, 0.12), transparent 74%),
+    radial-gradient(1400px 500px at 50% 44%, rgba(81, 137, 255, 0.06), transparent 78%);
+}
+
+.street__world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.5s ease;
+}
+
+/* ── The road ─────────────────────────────────────────────── */
+
+.street__ground {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 4200px;
+  height: 6000px;
+  margin-left: -2100px;
+  transform-origin: 50% 0;
+  transform: translate3d(0, 174px, 260px) rotateX(-90deg);
+  background: linear-gradient(180deg, #0b1524 0%, #080f1b 42%, #05090f 100%);
+}
+
+.street__road {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 900px;
+  height: 6000px;
+  margin-left: -450px;
+  transform-origin: 50% 0;
+  transform: translate3d(0, 170px, 260px) rotateX(-90deg);
+  background:
+    repeating-linear-gradient(180deg, rgba(241, 245, 253, 0.5) 0 56px, transparent 56px 172px) 50% var(--dash-y, 0px) / 4px 100% no-repeat,
+    linear-gradient(180deg, rgba(81, 137, 255, 0.6), rgba(81, 137, 255, 0.05)) 14px 0 / 2px 100% no-repeat,
+    linear-gradient(180deg, rgba(81, 137, 255, 0.6), rgba(81, 137, 255, 0.05)) calc(100% - 14px) 0 / 2px 100% no-repeat,
+    linear-gradient(180deg, #1a2742 0%, #101a2d 16%, #0b1424 62%, #091120 100%);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.75);
+}
+
+.street__road::before,
+.street__road::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 78px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(241, 245, 253, 0.12), rgba(241, 245, 253, 0.05) 26%, rgba(241, 245, 253, 0.02) 60%, transparent);
+}
+
+.street__road::before { left: 0; }
+.street__road::after { right: 0; }
+
+/* Street lamps at each corner */
+
+.stop__lamp {
+  position: absolute;
+  top: -430px;
+  width: 2px;
+  height: 430px;
+  transform: translate3d(var(--lx, -430px), 0, -1080px);
+  background: linear-gradient(180deg, rgba(241, 245, 253, 0.5), rgba(241, 245, 253, 0.12) 60%, rgba(241, 245, 253, 0.03));
+  box-shadow: 0 0 18px rgba(81, 137, 255, 0.25);
+}
+
+.stop__lamp::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cfe0ff;
+  box-shadow: 0 0 14px rgba(129, 173, 255, 0.85), 0 0 34px rgba(81, 137, 255, 0.55);
+}
+
+.stop__lamp--l { --lx: -432px; }
+.stop__lamp--r { --lx: 430px; }
+
+/* ── One intersection and its two buildings ───────────────── */
+
+.stop {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--z, -900) * 1px));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.stop__wall {
+  position: absolute;
+  top: -470px;
+  width: 1100px;
+  height: 640px;
+  transform-origin: 0 0;
+  transform: translate3d(var(--wx, -358px), 0, 0) rotateY(90deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 30px, transparent 30px 62px),
+    repeating-linear-gradient(180deg, transparent 0 20px, rgba(0, 0, 0, 0.4) 20px 30px),
+    linear-gradient(180deg, #16223a 0%, #0d1728 55%, #0a1120 100%);
+  box-shadow: inset 0 -1px 0 rgba(241, 245, 253, 0.07);
+}
+
+.stop__wall--l { --wx: -418px; }
+.stop__wall--r { --wx: 418px; }
+
+.stop__lane {
+  position: absolute;
+  left: -1100px;
+  top: 164px;
+  width: 2200px;
+  height: 430px;
+  transform-origin: 50% 0;
+  transform: translate3d(0, 0, -1100px) rotateX(-90deg);
+  background: linear-gradient(180deg, rgba(81, 137, 255, 0.3), rgba(81, 137, 255, 0.06) 62%, transparent 100%);
+  border-top: 1px solid rgba(81, 137, 255, 0.55);
+  box-shadow: 0 -1px 22px rgba(81, 137, 255, 0.35);
+}
+
+/* ── The sign at each intersection ────────────────────────── */
+
+.stop__sign {
+  position: absolute;
+  left: -170px;
+  top: -372px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 340px;
+  padding: 18px 20px 17px;
+  transform: translate3d(var(--sx, 0), 0, -1080px);
+  border: 1px solid rgba(241, 245, 253, 0.2);
+  border-left: 2px solid var(--accent);
+  background: rgba(9, 16, 29, 0.88);
+  box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(81, 137, 255, 0.05);
+  backdrop-filter: blur(7px);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out),
+              box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.stop:nth-of-type(odd) .stop__sign { --sx: -330px; }
+.stop:nth-of-type(even) .stop__sign { --sx: 330px; }
+
+.stop__sign:hover,
+.stop__sign:focus-visible {
+  background: rgba(13, 24, 43, 0.96);
+  border-color: rgba(81, 137, 255, 0.6);
+  box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.95), 0 0 40px -10px rgba(81, 137, 255, 0.45);
+}
+
+.stop__sign:hover { transform: translate3d(var(--sx, 0), 0, -1030px); }
+
+.stop__num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.stop__name {
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.stop__enter {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ── Foreground: the road continues under the reader ─────── */
+
+.street__fore {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 320px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0) 0%, rgba(6, 10, 20, 0.5) 42%, rgba(6, 10, 20, 0.92) 100%);
+}
+
+/* ── Haze, so the far end of the street fades out ────────── */
+
+.street__haze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(76% 68% at 50% 46%, rgba(10, 21, 38, 0) 38%, rgba(6, 10, 20, 0.62) 100%),
+    linear-gradient(180deg, rgba(6, 10, 20, 0.4) 0%, transparent 24%, transparent 76%, rgba(6, 10, 20, 0.55) 100%);
+}
+
+/* ── HUD and street map ──────────────────────────────────── */
+
+.street__hud {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  top: clamp(88px, 12vh, 132px);
+  max-width: min(360px, 78vw);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.street__eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.street__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.street__hint {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  max-width: 34ch;
+}
+
+.street__leave {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.street__leave a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 2px;
+}
+
+.street__leave a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+.street__map {
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  bottom: clamp(20px, 4vh, 44px);
+  display: grid;
+  gap: 1px;
+  width: min(290px, 74vw);
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  transition: opacity 0.3s ease;
+}
+
+.street__map a {
+  display: grid;
+  grid-template-columns: 26px 1fr 16px;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 2px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.street__map a:hover,
+.street__map a:focus-visible {
+  color: var(--ink);
+  background: rgba(81, 137, 255, 0.09);
+  border-bottom-color: rgba(81, 137, 255, 0.45);
+}
+
+.street__map-num { color: var(--accent); }
+.street__map-go { justify-self: end; color: var(--ink-3); }
+
+/* ── Entering a section ──────────────────────────────────── */
+
+.street.is-entering .street__world {
+  transform: translateZ(540px) scale(1.3);
+  opacity: 0.2;
+}
+
+.street.is-entering .street__hud { opacity: 0; transform: translateY(-10px); }
+.street.is-entering .street__map { opacity: 0; }
+
+/* ── Small screens ───────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  .street__hud { top: clamp(120px, 16vh, 170px); }
+  .street__hint, .street__leave { display: none; }
+  .street__map { width: min(240px, 70vw); }
+  .stop__sign { width: 280px; }
+  .stop:nth-of-type(odd) .stop__sign { --sx: -258px; }
+  .stop:nth-of-type(even) .stop__sign { --sx: 258px; }
+}
+
+@media (max-width: 560px) {
+  .street { perspective: 700px; }
+  .street__hud { top: clamp(108px, 15vh, 150px); max-width: 62vw; }
+  .street__map { left: clamp(20px, 4vw, 56px); right: auto; width: min(300px, 78vw); }
+  .street__map a { font-size: 10px; padding: 6px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .street__world,
+  .stop__sign,
+  .street__hud { transition: none; }
+  .stop__sign { backdrop-filter: none; }
+}
