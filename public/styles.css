@@ -5561,3 +5561,22 @@ main.journey { padding: 0; }
 .street.is-still {
   background: linear-gradient(180deg, #150826 0%, #100420 60%, #0a0212 100%);
 }
+
+/* ── A smoother growth for the sign box ──────────────────
+   The blurred drop shadow had to be drawn again at every new size, and
+   that was the last cost left in the growth. The shadow now belongs to
+   the hover state, and the size is handed to the browser with a short
+   linear transition, so the box is not drawn again on each step. */
+
+.street__signs .stop__sign {
+  box-shadow: inset 0 0 0 1px rgba(255, 63, 164, 0.2);
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+              box-shadow 0.3s var(--ease-out), transform 0.1s linear;
+}
+
+.street__signs .stop__sign:hover,
+.street__signs .stop__sign:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(255, 63, 164, 0.4),
+              0 16px 30px -16px rgba(0, 0, 0, 0.9),
+              0 0 26px -8px rgba(86, 232, 255, 0.55);
+}

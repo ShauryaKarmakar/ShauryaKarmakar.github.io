@@ -473,11 +473,11 @@
         lastHide[i] = hide;
       }
 
-      // A block fades in from behind the building at the end of the street.
-      // It never fades at the near end: it stays whole until it has passed
-      // the reader, then it recycles out of sight.
+      // A block fades in only at the very far end, so the street ahead
+      // is not blank. It never fades at the near end: it stays whole until
+      // it has passed the reader, then it recycles out of sight.
       var visible = 1;
-      if (z < -4100) visible = Math.max(0, 1 - (-z - 4100) / 1100);
+      if (z < -4700) visible = Math.max(0, 1 - (-z - 4700) / 500);
 
       var oStop = visible.toFixed(2);
       if (oStop !== lastStopOpacity[i]) {
@@ -485,11 +485,11 @@
         lastStopOpacity[i] = oStop;
       }
 
-      // One sign at a time: it shows up as its own intersection comes
-      // near, then fades as it passes the reader. A second sign further
-      // down the street would read as a dark box between the blocks.
+      // A sign starts to show a long way down the street, so the reader
+      // can see what comes next. It is faint when far, whole when near,
+      // and it fades out as it passes.
       var signVisible = 0;
-      if (z > -1700) signVisible = Math.min(1, (z + 1700) / 500);
+      if (z > -3600) signVisible = Math.min(1, (z + 3600) / 1900);
       if (z > -300) signVisible = Math.min(signVisible, Math.max(0, (-100 - z) / 200));
 
       // A sign at zero opacity is not moved at all. It used to be moved each
