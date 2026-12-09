@@ -184,7 +184,7 @@
 
   // ── Section headings: words rise out of a mask ──────────────
   if (!reduce) {
-    Array.prototype.slice.call(document.querySelectorAll(".section-head h2")).forEach(function (heading) {
+    Array.prototype.slice.call(document.querySelectorAll(".section-head h2, .chapter__title")).forEach(function (heading) {
       if (heading.children.length) return;
 
       var words = heading.textContent.trim().split(/\s+/);
@@ -207,6 +207,20 @@
         if (i < words.length - 1) heading.appendChild(document.createTextNode(" "));
       });
     });
+  }
+
+  // ── Chapters: mark the one in view, which starts its title ───
+  if (!reduce && "IntersectionObserver" in window) {
+    var chapterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        chapterObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    Array.prototype.slice.call(document.querySelectorAll(".chapter"))
+      .forEach(function (chapter) { chapterObserver.observe(chapter); });
   }
 
   // ── System diagrams: connectors draw themselves in ──────────
@@ -337,11 +351,21 @@
 /* Front door: mark the section in view and dismiss the scroll cue */
 (function () {
   var cue = document.querySelector(".overture__cue");
+  var overture = document.querySelector(".overture");
   if (cue) {
     var hideCue = function () {
-      cue.classList.toggle("is-hidden", (window.pageYOffset || 0) > 40);
+      var y = window.pageYOffset || 0;
+      cue.classList.toggle("is-hidden", y > 40);
+
+      // The front door eases away as the first chapter arrives.
+      if (overture) {
+        var height = overture.offsetHeight || window.innerHeight;
+        var p = height > 0 ? Math.min(1, Math.max(0, y / height)) : 0;
+        overture.style.setProperty("--overture-out", p.toFixed(3));
+      }
     };
     window.addEventListener("scroll", hideCue, { passive: true });
+    window.addEventListener("resize", hideCue, { passive: true });
     hideCue();
   }
 

@@ -4098,3 +4098,140 @@ main.journey { padding: 0; }
   .contact-links__arrow { transition: none; }
   .contact-links li:hover .contact-links__arrow { transform: none; }
 }
+
+/* ============================================================
+   Motion IV — front door, chapters, navigation
+   ============================================================ */
+
+/* ── Front door: the page assembles in sequence ───────────── */
+
+.overture__name { animation: title-rise 1.1s var(--ease-out) both; }
+.overture__top { animation: rise-in 0.7s var(--ease-out) 0.1s both; }
+.overture__line { animation: rise-in 0.85s var(--ease-out) 0.2s both; }
+
+.overture__chips li { animation: rise-in 0.7s var(--ease-out) both; }
+.overture__chips li:nth-child(1) { animation-delay: 0.32s; }
+.overture__chips li:nth-child(2) { animation-delay: 0.38s; }
+.overture__chips li:nth-child(3) { animation-delay: 0.44s; }
+.overture__chips li:nth-child(4) { animation-delay: 0.5s; }
+
+/* Backwards fill only: the cue must still be able to hide on scroll */
+.overture__cue { animation: rise-in 0.9s var(--ease-out) 0.62s backwards; }
+
+/* The front door eases away as the first chapter arrives */
+.overture {
+  transform: translateY(calc(var(--overture-out, 0) * -22px));
+  opacity: calc(1 - var(--overture-out, 0) * 0.45);
+}
+
+/* Contact links lift a little on hover */
+.contact-links li {
+  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out),
+              color 0.3s var(--ease-out), transform 0.3s var(--ease-out),
+              box-shadow 0.3s var(--ease-out);
+}
+
+.contact-links li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -22px rgba(0, 0, 0, 0.95);
+}
+
+/* ── Chapter titles rise word by word ─────────────────────── */
+
+.chapter .words .w__i {
+  transform: translateY(112%);
+  transition: transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--wi, 0) * 55ms);
+  animation: chapter-words-fallback 0.6s ease 3s forwards;
+}
+
+.chapter.is-in .words .w__i { transform: none; }
+
+@keyframes chapter-words-fallback {
+  to { transform: none; }
+}
+
+/* ── The big chapter numeral drifts as the chapter passes ─── */
+
+.chapter__ghost { will-change: transform; }
+
+@supports (animation-timeline: view()) {
+  .chapter__ghost {
+    animation: ghost-drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes ghost-drift {
+  from { transform: translateY(-50%) translateY(38px); opacity: 0.45; }
+  to   { transform: translateY(-50%) translateY(-38px); opacity: 1; }
+}
+
+/* ── Top bar: the accent underline draws in ───────────────── */
+
+.topbar__nav a { position: relative; }
+
+.topbar__nav a::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.topbar__nav a:hover::after,
+.topbar__nav a:focus-visible::after,
+.topbar__nav a[aria-current="page"]::after,
+.topbar__nav a.is-active::after { transform: scaleX(1); }
+
+/* ── Rail: the dot under the reader breathes ──────────────── */
+
+.journey__rail a:hover::before {
+  transform: scale(1.45);
+  border-color: var(--accent);
+}
+
+.journey__rail a.is-active::before {
+  animation: rail-pulse 2.6s var(--ease-soft) infinite;
+}
+
+@keyframes rail-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(81, 137, 255, 0.18); }
+  50%      { box-shadow: 0 0 0 7px rgba(81, 137, 255, 0.04); }
+}
+
+/* ── Pager and footer links step forward on hover ─────────── */
+
+.pager a,
+.footer__links a { display: inline-block; }
+
+.pager a:hover,
+.pager a:focus-visible { transform: translateX(3px); }
+
+.pager a { transition: transform 0.35s var(--ease-out), color 0.25s ease, border-color 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .overture__name,
+  .overture__top,
+  .overture__line,
+  .overture__chips li,
+  .overture__cue { animation: none; }
+  .chapter__ghost { animation: none; }
+  .chapter .words .w__i { transform: none; transition: none; animation: none; }
+  .topbar__nav a::after { transition: none; }
+  .journey__rail a.is-active::before { animation: none; }
+  .contact-links li:hover,
+  .pager a:hover { transform: none; }
+  .pager a { transition: none; }
+  .overture { transform: none; opacity: 1; }
+}
+
+@media (max-width: 780px) {
+  .topbar__nav a::after { display: none; }
+}
