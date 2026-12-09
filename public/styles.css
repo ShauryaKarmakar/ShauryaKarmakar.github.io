@@ -5315,9 +5315,8 @@ main.journey { padding: 0; }
    draw the text again at the new size. And the drop shadow had a 70 px
    blur, which had to be drawn again at that new size too.
 
-   The script now rounds the scale to steps of 0.02, and the shadow is
-   small. The box keeps its border and its blue left edge, so it still
-   reads as a card in front of the street. */
+   The script rounds the scale to steps of 0.02. The shadow is small, and
+   the box keeps its border and its blue left edge. */
 
 .street__signs .stop__sign {
   box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.85);
