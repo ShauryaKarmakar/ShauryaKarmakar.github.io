@@ -47,7 +47,7 @@
   <section class="page-head">
     <p class="eyebrow">Section 02 · Learn more</p>
     <h1>Learn more</h1>
-    <p class="lede">What I am like to work with, what I will not compromise on, and what I am trying to become.</p>
+    <p class="lede">What I am like to work with, and what I will not compromise on.</p>
     <div class="page-head__meta">
       <span>Professional identity</span>
       <span>Three values</span>
@@ -56,117 +56,66 @@
     </div>
   </section>
 
-  <!-- ─────────────── IDENTITY ─────────────── -->
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Identity</span>
       <h2>How I got here</h2>
-      <p class="section-head__note">A short account of the route into software engineering, and the working habits it left me with.</p>
     </div>
-
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
-        <p class="body">I started building things that had a physical job to do. The Waste Bin Dehydrator came first, in 2022: a steel chamber, a heater, a fan and an Arduino, built to answer a problem I could see — wet waste rotting in the heat outside New Delhi. Then came the drowsy-driver alert system, Neurosole, and finally a software product with users, a database and a cloud bill.</p>
-        <p class="body">Working in that order taught me two things I still rely on. The first is that the interesting failures are usually at the boundary — a sensor that returns plausible noise, a model that is right for the wrong reason, a health check that says "healthy" because it never touched the database. The second is that the person reviewing my work cannot see inside my head, so the reasoning has to be written down at the time.</p>
-      </div>
-      <div class="reveal">
-        <p class="body">At Limerick I am learning the software half of that properly: version control as a discipline rather than a backup, tests as the definition of done, and infrastructure described in code so that a deployment can be reviewed before it exists.</p>
-        <p class="body">I am not yet the engineer I want to be. I have shipped one service, not twenty; I have never carried a production incident at 3am. What I have is a habit of measuring before claiming, and a preference for work that other people will have to trust — which is why the residency years of ISE are what I am most looking forward to.</p>
+        <p class="body">I started with hardware that had a job to do: a waste dehydrator, a drowsy-driver alert, Neurosole, then UniBudget. At Limerick I am learning the software half: version control, tests and infrastructure as code.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─────────────── VALUES ─────────────── -->
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Values</span>
       <h2>Three things I will not trade away</h2>
-      <p class="section-head__note">Each value below is tied to something I actually did, because a value with no evidence is only a preference.</p>
     </div>
-
     <div class="values reveal" style="margin-top: clamp(26px, 4vw, 48px);">
       <article class="value">
         <span class="value__num">Value 01</span>
         <h3>Evidence over assertion</h3>
-        <p>I would rather publish a gap than a flattering number. The drowsy-driver write-up lists detection accuracy, frame rate, false-alert rate and latency as <strong>not measured</strong> instead of implying a benchmark. The Neurosole test table says its two DHT11 channels are uncalibrated to ±2&nbsp;°C and ±5% RH, because the in-shoe difference I measured sits inside the sensor's own tolerance.</p>
-        <p><strong>Why it matters:</strong> a prototype that works is not evidence that it works well, and that difference is what a reviewer, a clinician or a customer actually needs. <strong>With other people:</strong> I will say "I have not tested that" in a review even when the demo looks convincing.</p>
+        <p>The drowsy-driver write-up lists accuracy and latency as <strong>not measured</strong>.</p>
       </article>
-
       <article class="value">
         <span class="value__num">Value 02</span>
         <h3>Design inside the constraint</h3>
-        <p>Neurosole's three objectives came from reviewing nine existing neuropathy tests that cost from a few hundred dollars to about US$1,000. Affordability and commonly available parts therefore became design constraints rather than afterthoughts. The dehydrator was built from steel containers, a mesh stand, relays and a 12&nbsp;V supply instead of being bought as a unit.</p>
-        <p><strong>Why it matters:</strong> the constraint is where the engineering happens; anything can be solved with an unlimited budget. <strong>With other people:</strong> I ask what the money, the deadline and the hardware allow before proposing an architecture, and I would rather cut scope deliberately than quietly miss it.</p>
+        <p>Nine neuropathy tests costing up to US$1,000 made cheap parts a design constraint.</p>
       </article>
-
       <article class="value">
         <span class="value__num">Value 03</span>
         <h3>Write the reasoning down</h3>
-        <p>UniBudget carries eleven architecture decision records, including one that records a scoped OIDC deploy role as <em>proposed</em> because the deployed role still carried <em>AdministratorAccess</em>. Alongside them are an SDLC completion report that names the open items and a committed rollback drill: the second drill rolled back automatically on an alarm in 3&nbsp;min&nbsp;10&nbsp;s.</p>
-        <p><strong>Why it matters:</strong> a written decision is the cheapest thing a team can review, and the record is what stops me quietly changing my mind later. <strong>With other people:</strong> it is how I hand work over without becoming the only person who understands it.</p>
+        <p>UniBudget's eleven decision records name a deploy role that is still too broad.</p>
       </article>
     </div>
   </section>
 
-  <!-- ─────────────── STRENGTHS ─────────────── -->
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Strengths</span>
       <h2>What I am good at now</h2>
-      <p class="section-head__note">Four strengths, each with the moment I would point a reviewer to.</p>
     </div>
-
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
-        <div class="block">
-          <h4>Debugging across the hardware–software boundary</h4>
-          <p class="body">When the drowsy-driver prototype failed, the cause could sit in a loose connection, the image pipeline, model inference or the alert logic. I split the search into those four areas and eliminated them one at a time instead of assuming the model was at fault.</p>
-        </div>
-        <div class="block">
-          <h4>Turning a vague goal into measurable objectives</h4>
-          <p class="body">The brief for Neurosole was "assist neuropathy assessment". Reviewing nine existing tests converted that into three testable objectives — non-invasive, continuous multi-parameter monitoring, affordable — which then drove the sensor choice.</p>
-        </div>
+        <p class="body">I debug across the hardware–software boundary, and I turn a vague goal into measurable objectives.</p>
       </div>
       <div class="reveal">
-        <div class="block">
-          <h4>Documentation someone else can act on</h4>
-          <p class="body">ADR 0010 names the gap between the proposed least-privilege deploy role and the administrative role actually in use, which is the exact information the next engineer needs and the exact information it is tempting to leave out.</p>
-        </div>
-        <div class="block">
-          <h4>Learning a stack fast enough to ship</h4>
-          <p class="body">UniBudget went from an Astro blog to a server-rendered application with a PostgreSQL schema, CDK-defined infrastructure and a gated release pipeline inside one semester, with 306 Vitest tests and 37 CDK assertions at the end of it.</p>
-        </div>
+        <p class="body">I write documentation someone else can act on, and I learn a stack fast enough to ship.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─────────────── DIRECTION ─────────────── -->
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Direction</span>
       <h2>Where the values point</h2>
-      <p class="section-head__note">How these three values connect to what I want to do after UL.</p>
     </div>
-
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
-        <p class="body">The engineering I want to do is the kind where being wrong is expensive: services that hold someone's data, devices that make a safety claim, measurements a clinician might act on. In those settings "evidence over assertion" is not modesty, it is the job. That is why I am drawn to backend and platform work in health, safety or industrial products rather than to work where the only measure is how quickly the demo ships.</p>
-        <p class="body">"Design inside the constraint" is what makes that sustainable. Most of the systems I admire were shipped by small teams who chose the boring database and the single service, wrote down why, and kept the thing running.</p>
+        <p class="body">I want work where being wrong is expensive: services that hold someone's data, devices that make a safety claim. I want to own a service end to end.</p>
       </div>
-      <div class="reveal">
-        <p class="body">"Write the reasoning down" is the value I most want to be judged on in a residency. A first-year student cannot offer years of production judgement, but can offer work that is legible: decisions recorded, tests that fail loudly, and gaps named before someone else finds them.</p>
-        <p class="body">Concretely, over the next three years I want to own a service end to end — schema, tests, deployment, alarms and the post-incident note — and to work with engineers who will tell me when my reasoning is thin.</p>
-      </div>
-    </div>
-
-    <div class="todo reveal">
-      <p class="todo__label">Draft — to confirm</p>
-      <ul>
-        <li><strong>Values workshop output</strong> — these three values were drafted from the project record; check them against the values activity and keep the wording the workshop produced if it differs.</li>
-        <li><strong>Workshop activities</strong> — name the specific exercises and any team feedback received.</li>
-        <li><strong>Teamwork examples</strong> — replace or supplement the solo project evidence with a team example once one is available.</li>
-        <li><strong>Strengths feedback</strong> — add any peer or mentor comments that corroborate the four strengths above.</li>
-      </ul>
     </div>
   </section>
 
@@ -181,7 +130,7 @@
 <footer class="footer">
   <div class="footer__left">
     <p class="eyebrow">Shaurya Karmakar · Professional portfolio</p>
-    <p class="footer__note">University of Limerick. Project diagrams are schematic, drawn from the written system descriptions — not photographs of the builds.</p>
+    <p class="footer__note">University of Limerick. Diagrams are schematic, not photographs.</p>
   </div>
   <div class="footer__links">
     <a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn ↗</a>

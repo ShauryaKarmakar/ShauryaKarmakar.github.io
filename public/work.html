@@ -47,21 +47,19 @@
   <!-- ───────────────────────── HERO ───────────────────────── -->
   <section class="page-head">
     <div class="hero__meta reveal">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Section 06 · Portfolio evidence</p>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Section 06 · Work</p>
       <p class="eyebrow hero__meta-right">Five projects · 2022–2026</p>
     </div>
 
     <h1>Selected work</h1>
 
-    <p class="lede">Four hardware builds and one deployed software system. Each write-up states the result, the engineering decisions behind it, and the evidence that is still missing.</p>
-    <p class="body">This is the evidence behind the rest of the portfolio: the projects the skills, values and reflections on the other pages are drawn from, kept in full rather than summarised.</p>
+    <p class="lede">Four hardware builds, one web app.</p>
 
     <ol class="index reveal" aria-label="Projects in this portfolio">
       <li>
         <a href="#p2">
           <span class="index__num">01</span>
           <span class="index__title">Neurosole</span>
-          <span class="index__tag">Embedded sensing · wearable</span>
           <span class="index__year">2025</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
@@ -70,7 +68,6 @@
         <a href="#p5">
           <span class="index__num">02</span>
           <span class="index__title">RBR-1 Agricultural Rover</span>
-          <span class="index__tag">Robotics · ROS2 · published</span>
           <span class="index__year">2024</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
@@ -79,7 +76,6 @@
         <a href="#p1">
           <span class="index__num">03</span>
           <span class="index__title">Drowsy Driver Alert System</span>
-          <span class="index__tag">Computer vision · edge deployment</span>
           <span class="index__year">2023–2025</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
@@ -88,7 +84,6 @@
         <a href="#p3">
           <span class="index__num">04</span>
           <span class="index__title">Waste Bin Dehydrator</span>
-          <span class="index__tag">Control systems · fabrication</span>
           <span class="index__year">2022–2023</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
@@ -97,7 +92,6 @@
         <a href="#p4">
           <span class="index__num">05</span>
           <span class="index__title">UniBudget</span>
-          <span class="index__tag">Full-stack · cloud deployment</span>
           <span class="index__year">2026</span>
           <span class="index__arrow" aria-hidden="true">↗</span>
         </a>
@@ -106,321 +100,164 @@
 
     <p class="page-jump">
       <a href="#p2">Projects ↓</a>
-      <a href="#skills">Skills matrix ↓</a>
+      <a href="#skills">Skills ↓</a>
       <a href="#recognition">Recognition ↓</a>
     </p>
   </section>
 
-  <!-- ───────────────────────── THROUGHLINE ───────────────────────── -->
-  <section class="chain" aria-label="The chain shared by all three projects">
-    <p class="chain__label eyebrow">One chain, three hardware projects</p>
-    <ol class="chain__list reveal">
-      <li>
-        <span class="chain__step">Sense</span>
-        <span class="chain__detail">USB camera · FSR402 · DHT22 · DHT11 · MPU6050</span>
-      </li>
-      <li>
-        <span class="chain__step">Process</span>
-        <span class="chain__detail">Raspberry Pi 4 · ESP32 · Arduino Uno</span>
-      </li>
-      <li>
-        <span class="chain__step">Decide</span>
-        <span class="chain__detail">Confidence threshold · EAR states · sensor thresholds</span>
-      </li>
-      <li>
-        <span class="chain__step">Act</span>
-        <span class="chain__detail">Speaker · heater and fan relays · LCD · Node-RED dashboard</span>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ───────────────────────── WORK ───────────────────────── -->
+  <!-- ───────────────────────── PROJECT 01 ───────────────────────── -->
   <section class="project-section" id="p2" aria-labelledby="p2-title">
     <header class="project-band">
       <p class="project-band__num">01</p>
       <h3 class="project-band__title" id="p2-title">Neurosole</h3>
-      <p class="project-band__meta">2025 · Embedded systems · sensing</p>
+      <p class="project-band__meta">2025 · Embedded sensing</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__brief">Smart wearable footwear designed to support the assessment and diagnosis of diabetic neuropathy</p>
+        <p class="project__brief">Smart footwear that measures pressure</p>
 
         <div class="award">
           <span class="award__label">Recognition</span>
-          <p>US$4,000 Emergent Ventures grant (Mercatus Center, George Mason University) to build more prototypes for future clinical testing. Chandigarh, 2025.</p>
+          <p>US$4,000 Emergent Ventures grant.</p>
         </div>
       </div>
 
       <div class="project__body">
-        <p class="lede">Smart-footwear prototype exploring measurements that may be relevant to diabetic neuropathy assessment: plantar pressure, temperature, humidity and motion. An ESP32 collects the readings and transmits them over Wi-Fi to a Node-RED dashboard for real-time visualisation.</p>
-
-        <p class="body">Presenting these measurements together aims to give information that can inform future research into screening and assessment. Neurosole is not a standalone diagnostic device, and its readings do not guarantee a diagnosis.</p>
+        <p class="lede">An ESP32 reads pressure, temperature and motion, then sends the data to a Node-RED dashboard.</p>
 
         <dl class="figures">
           <div>
-            <dt>Live dashboard channels</dt>
+            <dt>Channels</dt>
             <dd>14</dd>
           </div>
           <div>
-            <dt>Pressure points in the shoe</dt>
-            <dd>04</dd>
-          </div>
-          <div>
-            <dt>Volunteers, prototype test</dt>
+            <dt>Volunteers</dt>
             <dd>06</dd>
           </div>
           <div>
-            <dt>Continuous battery monitoring</dt>
+            <dt>Points</dt>
+            <dd>04</dd>
+          </div>
+          <div>
+            <dt>Battery</dt>
             <dd>2h30</dd>
           </div>
         </dl>
 
-        <ul class="chips" aria-label="Platform and stack">
-          <li>ESP32</li>
-          <li>FSR402 ×4</li>
-          <li>DHT11 ×2</li>
-          <li>MPU6050</li>
-          <li>Node-RED</li>
-        </ul>
-
         <figure class="diagram">
           <div class="diagram__frame">
-            <svg viewBox="0 0 300 244" role="img" aria-label="Diagram: four pressure sensors, two temperature and humidity sensors and a gyroscope feed one ESP32, which sends readings over Wi-Fi to Node-RED, which drives a live dashboard of fourteen gauges.">
+            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: sensors feed an ESP32, which sends readings over Wi-Fi to Node-RED and a dashboard.">
               <defs>
                 <marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
                 </marker>
               </defs>
               <g class="d-box">
-                <rect x="0" y="4" width="300" height="40" rx="2"/>
-                <text x="150" y="20" text-anchor="middle" class="d-t1">Sensors in and around the shoe</text>
-                <text x="150" y="33" text-anchor="middle" class="d-t2">FSR402 ×4 · DHT11 ×2 · MPU6050</text>
+                <rect x="40" y="4" width="220" height="34" rx="2"/>
+                <text x="150" y="25" text-anchor="middle" class="d-t1">Sensors</text>
 
-                <rect x="60" y="74" width="180" height="40" rx="2"/>
-                <text x="150" y="90" text-anchor="middle" class="d-t1">ESP32 · dual-core, Wi-Fi</text>
-                <text x="150" y="103" text-anchor="middle" class="d-t2">156-line firmware sampling all channels</text>
+                <rect x="40" y="60" width="220" height="34" rx="2"/>
+                <text x="150" y="81" text-anchor="middle" class="d-t1">ESP32</text>
 
-                <rect x="60" y="144" width="180" height="40" rx="2"/>
-                <text x="150" y="160" text-anchor="middle" class="d-t1">Node-RED</text>
-                <text x="150" y="173" text-anchor="middle" class="d-t2">function node splits the payload</text>
+                <rect x="40" y="116" width="220" height="34" rx="2"/>
+                <text x="150" y="137" text-anchor="middle" class="d-t1">Node-RED</text>
 
-                <rect x="40" y="214" width="220" height="26" rx="2"/>
-                <text x="150" y="231" text-anchor="middle" class="d-t1">14 live gauges</text>
+                <rect x="40" y="172" width="220" height="24" rx="2"/>
+                <text x="150" y="188" text-anchor="middle" class="d-t1">Dashboard</text>
               </g>
               <g class="d-line">
-                <path d="M150 44 L150 74" marker-end="url(#ar2)"/>
-                <path d="M150 114 L150 144" marker-end="url(#ar2)"/>
-                <text x="158" y="133" class="d-t2">Wi-Fi</text>
-                <path d="M150 184 L150 214" marker-end="url(#ar2)"/>
+                <path d="M150 38 L150 60" marker-end="url(#ar2)"/>
+                <path d="M150 94 L150 116" marker-end="url(#ar2)"/>
+                <path d="M150 150 L150 172" marker-end="url(#ar2)"/>
               </g>
             </svg>
           </div>
-          <figcaption>One microcontroller, three sensor families, fourteen dashboard channels. Schematic drawn from the written system description.</figcaption>
         </figure>
 
-        <div class="shots shots--stack reveal">
+        <div class="shots shots--one reveal">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: top view of the Neurosole sensors">
               <img src="images/projects/neurosole-top.webp" width="1280" height="720" loading="lazy" decoding="async"
                    alt="Top view of the Neurosole prototype on a foot, with labels pointing to the pressure sensor positions, the temperature and humidity sensor, the MPU6050 gyro sensor and the Li-ion battery.">
             </button>
-            <figcaption>Top view: the pressure, temperature and humidity, and gyro sensors fitted to the shoe, with the Li-ion cell under the clear housing.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: side view of the ESP32 and charging module">
-              <img src="images/projects/neurosole-side.webp" width="1600" height="648" loading="lazy" decoding="async"
-                   alt="Side view of the prototype, with labels pointing to the ESP32 board and the TP4056 charging module inside the clear housing on the shoe.">
-            </button>
-            <figcaption>Side view: the ESP32 and the TP4056 charging module inside the clear housing on the shoe.</figcaption>
           </figure>
         </div>
 
-        <div class="block">
-          <h4>Design objectives, set by a review of nine existing tests</h4>
-          <p class="body">The nine tests I reviewed ranged from invasive to non-invasive, mostly relied on the patient's subjective feedback, and cost from a few hundred to about US$1,000. That review set three objectives:</p>
-          <ol class="points">
-            <li><strong>Non-invasive.</strong></li>
-            <li><strong>Monitor several parameters continuously</strong> and provide alerts.</li>
-            <li><strong>Affordable,</strong> with readily available components.</li>
-          </ol>
-        </div>
-
-        <dl class="facts">
-          <div><dt>Microcontroller</dt><dd>ESP32, dual-core, with Wi-Fi and BLE</dd></div>
-          <div><dt>Pressure</dt><dd>Four FSR402 force-sensitive resistors inside the shoe, at the medial plantar, lateral plantar, saphenous and tibial nerve points</dd></div>
-          <div><dt>Temperature &amp; humidity</dt><dd>Two DHT11 sensors, one inside and one outside the shoe</dd></div>
-          <div><dt>Gait</dt><dd>MPU6050 accelerometer and gyroscope: axis and acceleration readings on three axes</dd></div>
-          <div><dt>Power</dt><dd>Li-ion cell with a TP4056 charging module</dd></div>
-          <div><dt>Software</dt><dd>Arduino IDE firmware (156 lines) for sensor acquisition; Node-RED workflow and dashboard over Wi-Fi</dd></div>
-          <div><dt>Mechanical</dt><dd>Soft, flexible, breathable shoe in three functional layers</dd></div>
-        </dl>
-
-        <div class="block">
-          <h4>Key engineering contributions</h4>
-          <ol class="points">
-            <li><strong>Layered architecture.</strong> Top layer: power source, processing unit and sensors. Middle layer: embedded sensors. Bottom layer: gait detection.</li>
-            <li><strong>Many sensors, one microcontroller.</strong> Four pressure sensors, two temperature and humidity sensors and an MPU6050 are all read by one ESP32 and powered from a Li-ion cell through a TP4056 charger.</li>
-            <li><strong>Firmware and data path.</strong> A 156-line Arduino program extracts data from every sensor; the ESP32 pushes it over Wi-Fi to Node-RED, where a function node splits the payload into 14 live gauges — two temperature, two humidity, four pressure and six gyro channels.</li>
-            <li><strong>Phased development.</strong> Four phases: feasibility study and sketch; hardware–software interfacing; breadboard assembly with an independent functional test of every sensor; full integration, with battery life and sensor behaviour tested under varying conditions.</li>
-            <li><strong>Sensor placement and power.</strong> Built a compact rechargeable supply around the TP4056 module and redesigned sensor placement so the shoe stayed comfortable to wear.</li>
-          </ol>
-        </div>
-
-        <div class="block">
-          <h4>Validation — six-volunteer prototype test</h4>
-          <p class="body">Tested with six volunteers aged 16–72, body weights 52–80&nbsp;kg, to evaluate functionality across different people: whether the system could collect and display plantar pressure, temperature, humidity and gait-related readings. This was preliminary prototype testing, not a clinical trial or diagnostic validation.</p>
-
-          <div class="table-wrap">
-            <table class="spec">
-              <caption class="sr-only">Neurosole prototype test results by measure</caption>
-              <thead>
-                <tr><th scope="col">Measure</th><th scope="col">Result</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Pressure</th>
-                  <td>Raw ADC readings from 0 to 4095 represented relative changes in plantar pressure. Readings were not calibrated into physical force or pressure units. The four sensor positions produced distinguishable raw readings across all six volunteers.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Temperature</th>
-                  <td>In-shoe readings ran about 6–8&nbsp;°C above the outside sensor during general activity. Both channels are uncalibrated DHT11 sensors (±2&nbsp;°C), so this is an indicative difference, not a calibrated measurement.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Humidity</th>
-                  <td>In-shoe readings differed from the outside sensor by about 8–10%. Both channels are uncalibrated DHT11 sensors (±5% RH), so the gap is close to sensor tolerance and indicative only.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Gait</th>
-                  <td>Raw accelerometer and gyroscope channels displayed for all six subjects. No gait parameter (step time, cadence or symmetry) is computed, so this shows the sensor stream, not a validated gait measurement.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Battery</th>
-                  <td>Full recharge in 1&nbsp;h&nbsp;15&nbsp;min; 2&nbsp;h&nbsp;30&nbsp;min of continuous monitoring. One measurement each, not repeated.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>None of the volunteers was diabetic, and testing was limited to prototype functionality rather than clinical validation. Neurosole is designed to support the assessment and diagnosis of diabetic neuropathy, but its readings are not independently validated and cannot guarantee a diagnosis. No readings were compared against a reference medical instrument.</p>
-        </aside>
-
-        <div class="block">
-          <h4>Next steps</h4>
-          <ul class="points points--plain points--tight">
-            <li>Automate the ESP32's IP address update in Node-RED to remove manual set-up.</li>
-            <li>Integrate ML models for predictive alerts.</li>
-            <li>Build a mobile app for personal data views.</li>
-            <li>Add cloud analytics for long-term trend monitoring.</li>
-            <li>Collect user feedback to improve the system.</li>
-          </ul>
-        </div>
+        <p class="body">Six volunteers tested it.</p>
       </div>
     </article>
-
-    <!-- ── PROJECT 03 ── -->
   </section>
+
+  <!-- ───────────────────────── PROJECT 02 ───────────────────────── -->
   <section class="project-section" id="p5" aria-labelledby="p5-title">
     <header class="project-band">
       <p class="project-band__num">02</p>
       <h3 class="project-band__title" id="p5-title">RBR-1 Agricultural Rover</h3>
-      <p class="project-band__meta">2024 · Robotics · ROS2 · published</p>
+      <p class="project-band__meta">2024 · Robotics</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__brief">A six-wheel rover that maps a field and follows a path, built by a team of four</p>
+        <p class="project__brief">A six-wheel rover that maps a field, built by a team of four</p>
 
         <div class="award">
           <span class="award__label">Recognition</span>
-          <p>Published in the <em>International Journal of Advanced Research</em>, 13(10), October 2025, pages 187–196 (DOI 10.21474/IJAR01/21903). Four authors; I am the fourth.</p>
+          <p>IJAR 13(10), October 2025, pages 187–196. Four authors; I am fourth.</p>
         </div>
       </div>
 
       <div class="project__body">
-        <p class="lede">Farm robots that work at field scale cost more than a small farm can spend. RBR-1 is a six-wheel rover that maps the ground with LiDAR, follows a centimetre-level GPS path and carries a swappable arm, built for about US$2,200.</p>
+        <p class="lede">A rover that maps with LiDAR, follows a GPS path and carries an arm, for about US$2,200.</p>
 
         <dl class="figures">
           <div>
-            <dt>Payload carried on farmland</dt>
+            <dt>Payload</dt>
             <dd>26 kg</dd>
           </div>
           <div>
-            <dt>Runtime on one charge</dt>
+            <dt>Runtime</dt>
             <dd>5.2h</dd>
           </div>
           <div>
-            <dt>Arm load capacity</dt>
+            <dt>Arm load</dt>
             <dd>2.5 kg</dd>
           </div>
           <div>
-            <dt>Build cost</dt>
+            <dt>Cost</dt>
             <dd>~US$2,200</dd>
           </div>
         </dl>
 
-        <ul class="chips" aria-label="Platform and stack">
-          <li>Raspberry Pi 5</li>
-          <li>ROS2</li>
-          <li>RPLIDAR S2</li>
-          <li>RTK-GPS</li>
-          <li>6-DOF arm</li>
-          <li>24 V drive</li>
-        </ul>
-
         <figure class="diagram">
           <div class="diagram__frame">
-            <svg viewBox="0 0 300 250" role="img" aria-label="Diagram: a LiDAR scanner and an RTK-GPS receiver feed a Raspberry Pi 5 running ROS2, which sends drive commands through three motor drivers to six 24 volt motors and sends arm commands to an ESP32 that drives the six-axis arm.">
+            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a LiDAR scanner and an RTK-GPS receiver feed a Raspberry Pi 5 running ROS2, which drives the motors and the arm.">
               <defs>
                 <marker id="ar5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
                 </marker>
               </defs>
               <g class="d-box">
-                <rect x="0" y="4" width="140" height="34" rx="2"/>
-                <text x="70" y="19" text-anchor="middle" class="d-t1">RPLIDAR S2</text>
-                <text x="70" y="31" text-anchor="middle" class="d-t2">360° scan</text>
+                <rect x="40" y="4" width="220" height="34" rx="2"/>
+                <text x="150" y="25" text-anchor="middle" class="d-t1">Sensors</text>
 
-                <rect x="160" y="4" width="140" height="34" rx="2"/>
-                <text x="230" y="19" text-anchor="middle" class="d-t1">RTK-GPS</text>
-                <text x="230" y="31" text-anchor="middle" class="d-t2">centimetre fix</text>
+                <rect x="40" y="60" width="220" height="34" rx="2"/>
+                <text x="150" y="81" text-anchor="middle" class="d-t1">ROS2</text>
 
-                <rect x="40" y="74" width="220" height="44" rx="2"/>
-                <text x="150" y="92" text-anchor="middle" class="d-t1">Raspberry Pi 5 · ROS2</text>
-                <text x="150" y="106" text-anchor="middle" class="d-t2">SLAM · fusion · path</text>
+                <rect x="40" y="116" width="220" height="34" rx="2"/>
+                <text x="150" y="137" text-anchor="middle" class="d-t1">Motors</text>
 
-                <rect x="0" y="152" width="140" height="48" rx="2"/>
-                <text x="70" y="170" text-anchor="middle" class="d-t1">3× MDDS30</text>
-                <text x="70" y="184" text-anchor="middle" class="d-t2">six 24 V motors</text>
-
-                <rect x="160" y="152" width="140" height="48" rx="2"/>
-                <text x="230" y="170" text-anchor="middle" class="d-t1">ESP32 → arm</text>
-                <text x="230" y="184" text-anchor="middle" class="d-t2">6-DOF, 2.5 kg</text>
+                <rect x="40" y="172" width="220" height="24" rx="2"/>
+                <text x="150" y="188" text-anchor="middle" class="d-t1">Arm</text>
               </g>
               <g class="d-line">
-                <path d="M70 38 L70 60 L150 60 L150 74" marker-end="url(#ar5)"/>
-                <path d="M230 38 L230 60 L150 60" marker-end="url(#ar5)"/>
-                <path d="M110 118 L110 135 L70 135 L70 152" marker-end="url(#ar5)"/>
-                <path d="M190 118 L190 135 L230 135 L230 152" marker-end="url(#ar5)"/>
+                <path d="M150 38 L150 60" marker-end="url(#ar5)"/>
+                <path d="M150 94 L150 116" marker-end="url(#ar5)"/>
+                <path d="M150 150 L150 172" marker-end="url(#ar5)"/>
               </g>
             </svg>
           </div>
-          <figcaption>Sensor input, one computer, two outputs: the drive and the arm. Schematic drawn from the paper's system description.</figcaption>
         </figure>
-
-        <p class="body">The chassis is aluminium square tube on a rocker-bogie suspension, so all six wheels keep contact on ploughed ground. Six 24 V brushed motors run through three Cytron MDDS30 dual-channel drivers. A Raspberry Pi 5 runs ROS2 for SLAM, sensor fusion and path following, with an RPLIDAR S2 for the map, a u-blox NEO-M8N with RTK for position, a camera, and ultrasonic and soil sensors on plug-in ports. Power comes from a 24 V 40 Ah LiFePO4 pack of about 960 Wh, mounted low. The arm has six degrees of freedom on a 360° base, quick-release end-effectors for gripping, spraying, planting and sampling, and a 12 L tank.</p>
-
-        <dl class="facts">
-          <div><dt>Chassis</dt><dd>Aluminium square tube, six wheels, rocker-bogie suspension</dd></div>
-          <div><dt>Drive</dt><dd>Six 24 V brushed DC motors, three Cytron MDDS30 dual-channel drivers, encoders</dd></div>
-          <div><dt>Compute</dt><dd>Raspberry Pi 5 (8 GB) running ROS2; ESP32 and PCA9685 for the arm</dd></div>
-          <div><dt>Sensing</dt><dd>RPLIDAR S2, u-blox NEO-M8N with RTK, camera, ultrasonic and soil sensors</dd></div>
-          <div><dt>Arm</dt><dd>6-DOF on a 360° base, 2.5 kg load, swappable gripper, sprayer, planter and probe</dd></div>
-          <div><dt>Power</dt><dd>24 V 40 Ah LiFePO4, about 960 Wh, with BMS and fused distribution</dd></div>
-        </dl>
 
         <div class="shots shots--one reveal">
           <figure class="shot">
@@ -428,188 +265,104 @@
               <img src="images/projects/rover-build.webp" width="988" height="740" loading="lazy" decoding="async"
                    alt="The RBR-1 rover indoors on a tiled floor: an aluminium frame with the arm mounted on the top deck, a battery pack and wiring under it, and six black wheels with orange hubs on rocker-bogie arms.">
             </button>
-            <figcaption>The build indoors, not in a field: the arm on the top deck, the battery under it, and the six wheels on the rocker-bogie arms.</figcaption>
           </figure>
         </div>
 
-        <div class="block">
-          <h4>My part in the team</h4>
-          <p class="body">Four of us built RBR-1 as 12th-grade students at The Agrinnovators Club in Mumbai. Deev Mehta led the design, built the mechanical and electrical systems and wrote the paper. Satyamedh Hulyalkar designed and built the wheels and much of the software. Kavish Gupta assembled the arm. I worked on the early software: I wrote parts of the code framework for the arm module and tried GPS data handling for navigation. My work was in the first stage of joining hardware to software, not the whole system.</p>
-        </div>
-
-        <div class="block">
-          <h4>Trial results</h4>
-          <div class="evidence">
-            <div class="evidence__row">
-              <span class="evidence__key">Paved track</span>
-              <p>Lateral deviation under 20 cm, about 5 hours of runtime, and a mean arm placement error of 5 cm over 10 repetitions.</p>
-            </div>
-            <div class="evidence__row">
-              <span class="evidence__key">Farmland</span>
-              <p>Runtime fell to about 4 hours on loose soil. Path deviation rose to 20–35 cm, while the LiDAR map held to within 5 cm. The rover carried up to 26 kg without losing steering control.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="block block--split">
-          <h4>What was hard</h4>
-          <ul class="points points--plain">
-            <li><strong>Wheels slipping on damp soil.</strong> Traction loss pushed the rover off its path. The team changed the motor torque and the wheel tread.</li>
-            <li><strong>Gripping uneven objects.</strong> The gripper failed on shapes that were not regular. The fix was a force-adaptation step in the control software.</li>
-            <li><strong>Dust and heat.</strong> Dust disturbed the LiDAR in two runs, and two runs showed overheating or a voltage drop.</li>
-          </ul>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>These numbers come from the team's own field trials, as reported in the paper. No independent test repeated them. The paper gives the payload as 20 kg in the abstract and 26 kg in the farmland results, and I have kept both figures rather than pick one. There is no crop-yield, energy-per-hectare or cost-per-season data, and the rover is a prototype, not a product. IJAR is a general open-access journal, not a robotics venue.</p>
-        </aside>
+        <p class="body">Trial numbers are the team's own; I wrote the arm.</p>
       </div>
     </article>
   </section>
 
+  <!-- ───────────────────────── PROJECT 03 ───────────────────────── -->
   <section class="project-section" id="p1" aria-labelledby="p1-title">
     <header class="project-band">
       <p class="project-band__num">03</p>
       <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
-      <p class="project-band__meta">2023–2025 · Computer vision · edge deployment</p>
+      <p class="project-band__meta">2023–2025 · Computer vision</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__brief">A camera-and-speaker rig that watches for signs of driver fatigue, running on a Raspberry Pi</p>
+        <p class="project__brief">A camera-and-speaker rig that watches for driver fatigue</p>
 
         <div class="award">
           <span class="award__label">Recognition</span>
-          <p>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
+          <p>INSPIRE–MANAK award, ₹10,000 (2023); exhibited in Chandigarh, 2025.</p>
         </div>
       </div>
 
       <div class="project__body">
-        <p class="lede">A computer-vision prototype that detects signs of driver fatigue from a USB camera and plays an audible warning through an external speaker. Detection runs on the Raspberry&nbsp;Pi itself rather than sending images to the cloud.</p>
+        <p class="lede">A USB camera feeds a YOLOv5s model on a Raspberry Pi, which sounds a warning.</p>
 
         <dl class="figures">
           <div>
-            <dt>Webcam images hand-labelled</dt>
+            <dt>Training images</dt>
             <dd>100</dd>
           </div>
           <div>
-            <dt>Independent detection paths</dt>
+            <dt>Accuracy</dt>
+            <dd class="figures__none">Not yet</dd>
+          </div>
+          <div>
+            <dt>Paths</dt>
             <dd>02</dd>
           </div>
           <div>
-            <dt>Alert confidence threshold</dt>
-            <dd>40%</dd>
-          </div>
-          <div>
-            <dt>Accuracy, frame rate, latency</dt>
-            <dd class="figures__none">Not measured</dd>
+            <dt>Latency</dt>
+            <dd class="figures__none">—</dd>
           </div>
         </dl>
 
-        <ul class="chips" aria-label="Platform and stack">
-          <li>Raspberry Pi 4</li>
-          <li>YOLOv5s</li>
-          <li>OpenCV</li>
-          <li>Dlib 68-point</li>
-          <li>Python</li>
-        </ul>
-
         <figure class="diagram">
           <div class="diagram__frame">
-            <svg viewBox="0 0 300 238" role="img" aria-label="Diagram: a USB camera feeds two separate detection paths — a YOLOv5s classifier and a Dlib eye-aspect-ratio detector — which both lead to alert logic and an external USB speaker.">
+            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a USB camera feeds a Raspberry Pi 4 running YOLOv5s or Dlib eye state, which triggers a speaker.">
               <defs>
                 <marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
                 </marker>
               </defs>
               <g class="d-box">
-                <rect x="80" y="4" width="140" height="34" rx="2"/>
-                <text x="150" y="19" text-anchor="middle" class="d-t1">USB camera</text>
-                <text x="150" y="31" text-anchor="middle" class="d-t2">live frames</text>
+                <rect x="40" y="4" width="220" height="34" rx="2"/>
+                <text x="150" y="25" text-anchor="middle" class="d-t1">Camera</text>
 
-                <rect x="0" y="66" width="140" height="46" rx="2"/>
-                <text x="70" y="83" text-anchor="middle" class="d-t1">YOLOv5s</text>
-                <text x="70" y="95" text-anchor="middle" class="d-t2">fine-tuned, 320 × 320</text>
-                <text x="70" y="105" text-anchor="middle" class="d-t2">Awake / Drowsy</text>
+                <rect x="40" y="60" width="220" height="34" rx="2"/>
+                <text x="150" y="81" text-anchor="middle" class="d-t1">Raspberry Pi</text>
 
-                <rect x="160" y="66" width="140" height="46" rx="2"/>
-                <text x="230" y="83" text-anchor="middle" class="d-t1">Dlib + EAR</text>
-                <text x="230" y="95" text-anchor="middle" class="d-t2">6 landmarks per eye</text>
-                <text x="230" y="105" text-anchor="middle" class="d-t2">3-state classifier</text>
+                <rect x="40" y="116" width="220" height="34" rx="2"/>
+                <text x="150" y="137" text-anchor="middle" class="d-t1">Alert logic</text>
 
-                <rect x="40" y="140" width="220" height="42" rx="2"/>
-                <text x="150" y="157" text-anchor="middle" class="d-t1">Alert logic</text>
-                <text x="150" y="169" text-anchor="middle" class="d-t2">confidence &gt; 40% · consecutive counters</text>
-
-                <rect x="80" y="210" width="140" height="26" rx="2"/>
-                <text x="150" y="227" text-anchor="middle" class="d-t1">USB speaker · buzzer</text>
+                <rect x="40" y="172" width="220" height="24" rx="2"/>
+                <text x="150" y="188" text-anchor="middle" class="d-t1">Speaker</text>
               </g>
               <g class="d-line">
-                <path d="M150 38 L150 48 L70 48 L70 66" marker-end="url(#ar1)"/>
-                <path d="M150 38 L150 48 L230 48 L230 66" marker-end="url(#ar1)"/>
-                <path d="M70 112 L70 126 L150 126 L150 140" marker-end="url(#ar1)"/>
-                <path d="M230 112 L230 126 L150 126"/>
-                <path d="M150 182 L150 210" marker-end="url(#ar1)"/>
+                <path d="M150 38 L150 60" marker-end="url(#ar1)"/>
+                <path d="M150 94 L150 116" marker-end="url(#ar1)"/>
+                <path d="M150 150 L150 172" marker-end="url(#ar1)"/>
               </g>
             </svg>
           </div>
-          <figcaption>Two independent detection paths share one decision stage. Schematic drawn from the written system description.</figcaption>
         </figure>
 
-        <div class="shots shots--single reveal">
+        <div class="shots shots--one reveal">
           <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: camera, board and external speaker setup">
+            <button class="shot__open" type="button" aria-label="Enlarge: the drowsy-driver rig">
               <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
-                   alt="The prototype on a desk: a single-board computer wired to a USB webcam and a pair of external speakers, with a monitor showing the detection view behind them.">
+                   alt="The drowsy-driver prototype: a Raspberry Pi, a USB camera and an external speaker on a desk.">
             </button>
-            <figcaption>The camera, board and external speaker set up for a live detection demo.</figcaption>
           </figure>
         </div>
 
-        <dl class="facts">
-          <div><dt>Hardware</dt><dd>Raspberry Pi 4 Model B, USB webcam, external USB speaker</dd></div>
-          <div><dt>Pipeline</dt><dd>Camera → YOLOv5s <em>or</em> Dlib (separate implementations) → alert logic → audio alert</dd></div>
-          <div><dt>Output</dt><dd>VLC playback of a buzzer sound file</dd></div>
-          <div><dt>Workflow</dt><dd>Developed and tested on a Windows PC, then deployed to the Raspberry Pi</dd></div>
-        </dl>
-
-        <div class="block">
-          <h4>Key engineering contributions</h4>
-          <ol class="points">
-            <li><strong>Dataset and training.</strong> Captured and hand-labelled 100 webcam images in LabelImg (50 Awake, 50 Drowsy). Fine-tuned pretrained YOLOv5s weights at a 320 × 320 input size, batch size 16, in two runs of 5 and then 10 epochs.</li>
-            <li><strong>Decision logic kept separate from classification.</strong> YOLOv5s predicts whether the visual input belongs to the Awake or Drowsy class. The alert fires when the model predicts Drowsy (ID 1) with confidence above 40% — a tunable decision threshold, not an accuracy figure.</li>
-            <li><strong>A second, independent detector.</strong> A geometric eye-state detector built separately from the classifier, using the Eye Aspect Ratio: six Dlib facial landmarks per eye, Euclidean distances in NumPy, and a three-state classifier (above 0.25 Awake; 0.21–0.25 partially closed; 0.21 or below Closed).</li>
-            <li><strong>Reducing false state changes between frames.</strong> Consecutive-observation counters mean the eye state only changes after more than six qualifying observations, so the detector responds to sustained eye closure rather than a single frame.</li>
-            <li><strong>Edge deployment.</strong> Built and tested on Windows, then moved to the Raspberry Pi 4 Model B and made to run as a standalone application within the board's computing limits. The alert decision drives audio output through VLC on an external speaker.</li>
-          </ol>
-        </div>
-
-        <div class="block block--split">
-          <h4>What went wrong, and what I did</h4>
-          <ul class="points points--plain">
-            <li><strong>Data limits.</strong> 100 images cover few faces, viewpoints and operating conditions — enough for a proof of concept, not for deployment.</li>
-            <li><strong>Low light.</strong> The model initially struggled to detect eyes reliably in dim lighting; I added low-light images to the training dataset.</li>
-            <li><strong>Hardware faults.</strong> Failures during development were not all software. I isolated and checked connections and components instead of assuming every failure came from the model.</li>
-            <li><strong>Training instability.</strong> Training runs crashed repeatedly. Each interruption had to be debugged before the run restarted, and a mentor helped me break the problem into manageable areas.</li>
-            <li><strong>Systematic debugging.</strong> I separated possible causes into hardware connections, image processing, model inference and alert logic, so I could tell where a failure originated.</li>
-          </ul>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>This project shows a working live detection demo and a physical camera-to-speaker prototype. I have <em>not</em> yet measured detection accuracy, frame rate, false-alert rate or camera-to-audio latency, and the two pathways run as separate implementations. Benchmarking those four numbers on the Pi is the next step. This is a student prototype, not a certified automotive safety system.</p>
-        </aside>
+        <p class="body">Frame rate and latency are still unmeasured.</p>
       </div>
     </article>
-
-    <!-- ── PROJECT 02 ── -->
   </section>
+
+  <!-- ───────────────────────── PROJECT 04 ───────────────────────── -->
   <section class="project-section" id="p3" aria-labelledby="p3-title">
     <header class="project-band">
       <p class="project-band__num">04</p>
       <h3 class="project-band__title" id="p3-title">Waste Bin Dehydrator</h3>
-      <p class="project-band__meta">2022–2023 · Control systems · fabrication</p>
+      <p class="project-band__meta">2022–2023 · Control systems</p>
     </header>
 
 <article class="project">
@@ -618,279 +371,147 @@
 
         <div class="award">
           <span class="award__label">Recognition</span>
-          <p>ATL Marathon 2022–23 entry — Atal Innovation Mission, Government of India, Environment &amp; Sustainability theme.</p>
+          <p>ATL Marathon 2022–23 entry, Atal Innovation Mission.</p>
         </div>
       </div>
 
       <div class="project__body">
-        <p class="lede">Wet waste rots fast, and rotting waste is what makes street dumps and landfills such as Ghazipur and Okhla on the outskirts of New Delhi smell and harm the people near them. I built a household-sized insulated chamber that dries kitchen waste before it can rot.</p>
+        <p class="lede">An insulated chamber with a heater, a fan and a DHT22 sensor, switched by relays.</p>
 
         <dl class="figures">
           <div>
-            <dt>Drying trial on kitchen waste</dt>
+            <dt>Drying trial</dt>
             <dd>~6h</dd>
           </div>
           <div>
-            <dt>Chamber rise in ~7 minutes</dt>
+            <dt>Mass loss</dt>
+            <dd class="figures__none">—</dd>
+          </div>
+          <div>
+            <dt>Rise</dt>
             <dd>+4.8°C</dd>
           </div>
           <div>
-            <dt>Switched loads: heater and fan</dt>
+            <dt>Loads</dt>
             <dd>02</dd>
-          </div>
-          <div>
-            <dt>Moisture loss by weight</dt>
-            <dd class="figures__none">Not measured</dd>
           </div>
         </dl>
 
-        <ul class="chips" aria-label="Platform and stack">
-          <li>Arduino Uno</li>
-          <li>DHT22</li>
-          <li>Relays</li>
-          <li>16×2 LCD</li>
-          <li>12 V supply</li>
-        </ul>
-
         <figure class="diagram">
           <div class="diagram__frame">
-            <svg viewBox="0 0 300 210" role="img" aria-label="Diagram: a DHT22 sensor feeds an Arduino Uno, which drives a 16 by 2 LCD, a relay switching a heater and a relay switching a fan.">
+            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a DHT22 sensor feeds an Arduino Uno, which drives a display, a heater relay and a fan relay.">
               <defs>
                 <marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
                 </marker>
               </defs>
               <g class="d-box">
-                <rect x="0" y="4" width="130" height="38" rx="2"/>
-                <text x="65" y="20" text-anchor="middle" class="d-t1">DHT22</text>
-                <text x="65" y="32" text-anchor="middle" class="d-t2">temperature &amp; humidity</text>
+                <rect x="40" y="4" width="220" height="34" rx="2"/>
+                <text x="150" y="25" text-anchor="middle" class="d-t1">DHT22</text>
 
-                <rect x="170" y="4" width="130" height="38" rx="2"/>
-                <text x="235" y="20" text-anchor="middle" class="d-t1">16×2 LCD</text>
-                <text x="235" y="32" text-anchor="middle" class="d-t2">live readout</text>
+                <rect x="40" y="60" width="220" height="34" rx="2"/>
+                <text x="150" y="81" text-anchor="middle" class="d-t1">Arduino</text>
 
-                <rect x="60" y="74" width="180" height="40" rx="2"/>
-                <text x="150" y="90" text-anchor="middle" class="d-t1">Arduino Uno</text>
-                <text x="150" y="103" text-anchor="middle" class="d-t2">threshold logic · software cut-off</text>
+                <rect x="40" y="116" width="220" height="34" rx="2"/>
+                <text x="150" y="137" text-anchor="middle" class="d-t1">Heater</text>
 
-                <rect x="0" y="146" width="140" height="46" rx="2"/>
-                <text x="70" y="163" text-anchor="middle" class="d-t1">Relay → heater</text>
-                <text x="70" y="176" text-anchor="middle" class="d-t2">off above set temp</text>
-
-                <rect x="160" y="146" width="140" height="46" rx="2"/>
-                <text x="230" y="163" text-anchor="middle" class="d-t1">Relay → fan</text>
-                <text x="230" y="176" text-anchor="middle" class="d-t2">conditional switching</text>
+                <rect x="40" y="172" width="220" height="24" rx="2"/>
+                <text x="150" y="188" text-anchor="middle" class="d-t1">Fan</text>
               </g>
               <g class="d-line">
-                <path d="M65 42 L65 60 L150 60 L150 74" marker-end="url(#ar3)"/>
-                <path d="M150 60 L235 60 L235 42" marker-end="url(#ar3)"/>
-                <path d="M110 114 L110 130 L70 130 L70 146" marker-end="url(#ar3)"/>
-                <path d="M190 114 L190 130 L230 130 L230 146" marker-end="url(#ar3)"/>
+                <path d="M150 38 L150 60" marker-end="url(#ar3)"/>
+                <path d="M150 94 L150 116" marker-end="url(#ar3)"/>
+                <path d="M150 150 L150 172" marker-end="url(#ar3)"/>
               </g>
             </svg>
           </div>
-          <figcaption>Sensor input, one controller, two switched loads. Schematic drawn from the written system description.</figcaption>
         </figure>
 
-        <div class="shots reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: dehydrator concept drawing">
-              <img src="images/projects/dehydrator-concept.webp" width="480" height="279" loading="lazy" decoding="async"
-                   alt="Concept drawing of the dehydrator: an insulated double-walled container with a fan and air inlet, an inner chamber holding waste, a heating element, temperature and humidity sensor, Arduino, breadboard, relay, switch and power supply.">
-            </button>
-            <figcaption>The concept, as drawn for the project: insulated chamber, airflow, heating, sensing and control.</figcaption>
-          </figure>
+        <div class="shots shots--one reveal">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: waste bin dehydrator prototype">
               <img src="images/projects/dehydrator-build.webp" width="1400" height="1050" loading="lazy" decoding="async"
                    alt="The built prototype on a wooden desk: a steel bin labelled Waste Bin Dehydrator, with a breadboard, an Arduino, a 16 by 2 LCD and bundles of wiring beside it.">
             </button>
-            <figcaption>The build running: Arduino and breadboard wiring, 16×2 LCD and the steel drying chamber.</figcaption>
           </figure>
         </div>
 
-        <p class="body">In an approximately six-hour trial on 25 March 2023 using orange peels and fenugreek leaves, the waste became visibly drier and more brittle. The trial showed visible drying, although moisture loss was not measured by weight.</p>
-
-        <dl class="facts">
-          <div><dt>Controller</dt><dd>Arduino Uno</dd></div>
-          <div><dt>Sensing</dt><dd>DHT22 temperature and humidity sensor, 16×2 LCD</dd></div>
-          <div><dt>Actuation</dt><dd>Heating element and fan, each switched through a relay module</dd></div>
-          <div><dt>Power</dt><dd>12 V switched-mode power supply, DC-DC buck converter, breadboard wiring</dd></div>
-          <div><dt>Mechanical</dt><dd>Double-walled steel chamber with insulation, wire-mesh stand, ventilated lid with fan and air pipe</dd></div>
-        </dl>
-
-        <div class="block">
-          <h4>Key engineering contributions</h4>
-          <ol class="points">
-            <li><strong>Control software.</strong> The Arduino reads temperature and humidity from the DHT22 and uses predefined threshold conditions to control the heater and fan through relay modules. The heater is switched off automatically when the monitored temperature exceeds a preset threshold.</li>
-            <li><strong>Chamber design and fabrication.</strong> An inner steel container inside an outer one, insulated between, with the heater at the bottom, a mesh stand for the waste above it, and the sensor inside.</li>
-            <li><strong>Power and wiring.</strong> Stepped the 12 V supply down with a buck converter and wired controller, display and relays on a breadboard.</li>
-            <li><strong>Independent contribution.</strong> I developed the concept, designed and fabricated the chamber, selected and wired the components, programmed and debugged the Arduino, and ran the experimental trials.</li>
-          </ol>
-        </div>
-
-        <div class="block block--split">
-          <h4>What was hard</h4>
-          <ul class="points points--plain">
-            <li><strong>Parts that fit.</strong> Sourcing components that worked together physically and electrically in a compact build.</li>
-            <li><strong>Airflow.</strong> Trying different fan positions, ventilation holes and chamber layout during assembly to improve circulation.</li>
-            <li><strong>Control logic.</strong> The longest job was debugging the conditions until the relays responded correctly to sensor readings and the heater cut-off held.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <h4>Trial evidence</h4>
-          <div class="evidence">
-            <div class="evidence__row">
-              <span class="evidence__key">25.03.2023</span>
-              <p>Six-hour drying trial. Before: fenugreek leaves and orange peels in the inner container. After: dried orange peel and fenugreek leaves. Visible drying documented; mass loss not measured.</p>
-            </div>
-            <div class="evidence__row">
-              <span class="evidence__key">30.03.2023</span>
-              <p>Warm-up run: chamber rose from 31.7&nbsp;°C to 36.5&nbsp;°C while relative humidity fell from 44.8% to 34.1% in about seven minutes.</p>
-            </div>
-          </div>
-          <p class="note">Reading the data honestly: relative humidity also falls when air warms, so that drop shows the chamber heating, not the waste losing water. The six-hour trial provided visible evidence of drying, but the amount of moisture removed was not quantified.</p>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>I did not weigh the waste before and after, measure energy use or cost, or test repeatability. The software cut-off is an operating control, not a safety device; a home-ready version needs an independent thermal cut-off and enclosed wiring. The next version would weigh samples to give percentage mass loss, log timestamped sensor and relay states across a full cycle, and measure heater and fan power.</p>
-        </aside>
+        <p class="body">A six-hour trial dried the waste; loss not weighed.</p>
       </div>
     </article>
-
-    <!-- ── PROJECT 04 ── -->
   </section>
+
+  <!-- ───────────────────────── PROJECT 05 ───────────────────────── -->
   <section class="project-section" id="p4" aria-labelledby="p4-title">
     <header class="project-band">
       <p class="project-band__num">05</p>
       <h3 class="project-band__title" id="p4-title">UniBudget</h3>
-      <p class="project-band__meta">2026 · Full-stack · cloud deployment</p>
+      <p class="project-band__meta">2026 · Full-stack</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__brief">A student budgeting web app: log spending by category and see what is left for the month</p>
+        <p class="project__brief">A student budgeting app: log spending and see what is left</p>
 
         <div class="award">
           <span class="award__label">Recognition</span>
-          <p>No award for this project. It was a University of Limerick CS4421 course build, and its eleven architecture decision records are the evidence.</p>
+          <p>No award; a University of Limerick CS4421 course build.</p>
         </div>
       </div>
 
       <div class="project__body">
-        <p class="lede">A student budgeting web app: log spending by category and see what is left for the month. Accounts are per-user, so it renders personalised pages at request time, keeps its data in PostgreSQL, and ships through a pipeline that was drilled rather than merely described.</p>
-
-        <p class="body">It began as a static Astro build on S3 and CloudFront. Static hosting is cheap and fast, and it cannot run sessions, per-user queries or a health endpoint — so the application moved to server-rendered Astro in a container while the blog stayed a separate static build. That split, two artefacts from one repository, is the spine of the whole design.</p>
+        <p class="lede">A server-rendered app with per-user accounts, PostgreSQL data and a gated AWS release.</p>
 
         <dl class="figures">
           <div>
-            <dt>Vitest tests across 33 files</dt>
+            <dt>Tests</dt>
             <dd>306</dd>
           </div>
           <div>
-            <dt>Architecture decision records</dt>
-            <dd>11</dd>
-          </div>
-          <div>
-            <dt>Automatic rollback in drill run 2</dt>
+            <dt>Rollback drill</dt>
             <dd>3m10s</dd>
           </div>
           <div>
-            <dt>CloudWatch alarms deployed</dt>
-            <dd>05</dd>
+            <dt>Records</dt>
+            <dd>11</dd>
+          </div>
+          <div>
+            <dt>Files</dt>
+            <dd>33</dd>
           </div>
         </dl>
 
-        <ul class="chips" aria-label="Platform and stack">
-          <li>Astro</li>
-          <li>Node SSR</li>
-          <li>PostgreSQL</li>
-          <li>Docker</li>
-          <li>ECS Fargate</li>
-          <li>GitHub Actions</li>
-        </ul>
-
         <figure class="diagram">
           <div class="diagram__frame">
-            <svg viewBox="0 0 300 286" role="img" aria-label="Diagram: a browser reaches CloudFront over HTTPS, which forwards to a private load balancer, then to a containerised Astro server-rendered app on ECS Fargate, which queries Supabase PostgreSQL over verified TLS. Liveness answers from the process alone; readiness runs a bounded query. A static blog is built as a separate artefact.">
+            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a browser reaches CloudFront, which forwards to a load balancer and ECS tasks, which read PostgreSQL.">
               <defs>
                 <marker id="ar4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
                 </marker>
               </defs>
               <g class="d-box">
-                <rect x="40" y="0" width="220" height="32" rx="2"/>
-                <text x="150" y="20" text-anchor="middle" class="d-t1">Browser</text>
+                <rect x="40" y="4" width="220" height="34" rx="2"/>
+                <text x="150" y="25" text-anchor="middle" class="d-t1">Browser</text>
 
-                <rect x="40" y="54" width="220" height="44" rx="2"/>
-                <text x="150" y="72" text-anchor="middle" class="d-t1">CloudFront · HTTPS</text>
-                <text x="150" y="85" text-anchor="middle" class="d-t2">private ALB origin only</text>
+                <rect x="40" y="60" width="220" height="34" rx="2"/>
+                <text x="150" y="81" text-anchor="middle" class="d-t1">CloudFront</text>
 
-                <rect x="40" y="118" width="220" height="46" rx="2"/>
-                <text x="150" y="136" text-anchor="middle" class="d-t1">Astro SSR · Fargate</text>
-                <text x="150" y="149" text-anchor="middle" class="d-t2">/api/live · liveness, no DB</text>
+                <rect x="40" y="116" width="220" height="34" rx="2"/>
+                <text x="150" y="137" text-anchor="middle" class="d-t1">ECS</text>
 
-                <rect x="40" y="184" width="220" height="46" rx="2"/>
-                <text x="150" y="202" text-anchor="middle" class="d-t1">Supabase PostgreSQL</text>
-                <text x="150" y="215" text-anchor="middle" class="d-t2">/api/health · SELECT 1</text>
-              </g>
-              <g class="d-box d-box--dash">
-                <rect x="0" y="252" width="300" height="32" rx="2"/>
-                <text x="150" y="272" text-anchor="middle" class="d-t1">Static blog · second build</text>
+                <rect x="40" y="172" width="220" height="24" rx="2"/>
+                <text x="150" y="188" text-anchor="middle" class="d-t1">PostgreSQL</text>
               </g>
               <g class="d-line">
-                <path d="M150 32 L150 54" marker-end="url(#ar4)"/>
-                <path d="M150 98 L150 118" marker-end="url(#ar4)"/>
-                <path d="M150 164 L150 184" marker-end="url(#ar4)"/>
+                <path d="M150 38 L150 60" marker-end="url(#ar4)"/>
+                <path d="M150 94 L150 116" marker-end="url(#ar4)"/>
+                <path d="M150 150 L150 172" marker-end="url(#ar4)"/>
               </g>
             </svg>
           </div>
-          <figcaption>Request path from the ADRs: browser → CloudFront → private ALB → server-rendered container → PostgreSQL. Liveness and readiness answer different questions; the blog is a separate static artefact (dashed).</figcaption>
         </figure>
 
-        <div class="award">
-          <span class="award__label">Status</span>
-          <p>Repository public; deployed environment retired. The blog's CloudFront domain no longer resolves (checked November 2026). The code, eleven ADRs and the drill evidence remain.</p>
-        </div>
-
-        <dl class="facts">
-          <div><dt>Application</dt><dd>Astro with the <em>@astrojs/node</em> standalone adapter, server-rendered per request; PostgreSQL for users, sessions, transactions and budgets</dd></div>
-          <div><dt>Data access</dt><dd>Supabase PostgreSQL through a dedicated <em>unibudget_app</em> role, <em>verify-full</em> TLS and a CA certificate read from AWS Secrets Manager</dd></div>
-          <div><dt>Runtime</dt><dd>CloudFront (HTTPS) in front of a private Application Load Balancer, then a multi-stage Docker image on ECS Fargate; ECR images are immutable and semver-tagged</dd></div>
-          <div><dt>Infrastructure</dt><dd>AWS CDK application in <em>hello-cdk/</em>; structured JSON logs, metric filters and five CloudWatch alarms feeding an SNS topic</dd></div>
-          <div><dt>Delivery</dt><dd>GitHub Actions: check, lint, tests, Docker build and CDK synth on every change; a gated manual deploy that migrates before it rolls out and verifies the result after</dd></div>
-          <div><dt>Repository</dt><dd><a href="https://github.com/ShauryaKarmakar/cs4421-astro-blog">github.com/ShauryaKarmakar/cs4421-astro-blog</a></dd></div>
-        </dl>
-
-        <div class="block">
-          <h4>Key engineering contributions</h4>
-          <ol class="points">
-            <li><strong>Two artefacts, one repository.</strong> The app and the blog build from separate Astro configs, and the static build is verified to contain no server bundle, API route, middleware or session code — the deploy fails if a required page is missing or server code leaks in. Static hosting could not carry per-user pages, so the split had to be explicit rather than hopeful.</li>
-            <li><strong>Split liveness from readiness.</strong> <em>/api/live</em> answers from the process alone and never touches the database; <em>/api/health</em> asserts the application role and runs a bounded <em>SELECT 1</em> on a 2&nbsp;s/2.5&nbsp;s pool. A database outage therefore drains the target group instead of killing healthy tasks — checked locally with the database removed: live 200, health 503.</li>
-            <li><strong>Made failure modes explicit.</strong> The application fails closed if it connects as any role other than <em>unibudget_app</em>. CloudFront reaches the ALB and the ALB accepts only the CloudFront prefix list; TLS to PostgreSQL is <em>verify-full</em>; request logs carry a <em>requestId</em> but never query strings, cookies, bodies, messages or stacks, and paths are capped at 512 characters.</li>
-            <li><strong>Ordered the migration before the rollout.</strong> A separate migration runner uses its own credential, records checksums, refuses drifted or incompatible schemas and removes Supabase Data API access from the tables. It runs before the new tasks do, because rolling an image back does not reverse a schema change.</li>
-            <li><strong>Drilled the rollback instead of assuming it.</strong> ECS rolling deployment with the circuit breaker enabled. Drill run 1 was partial; run 2 in an isolated account rolled back automatically on the <em>Request5xx</em> alarm in 3&nbsp;min&nbsp;10&nbsp;s, with alarm history, ECS events and health-check output committed as evidence.</li>
-            <li><strong>Kept the test suite honest.</strong> 306 Vitest tests in 33 files, including PostgreSQL integration tests that run against a disposable <em>postgres:16</em> container and skip — visibly, not silently — when no database is present, plus 37 CDK assertions, <em>astro check</em> and ESLint gates in CI.</li>
-            <li><strong>Gated the release on evidence.</strong> The workflow requires an annotated semver tag, runs the tests before building anything, checks ECR retention, then verifies the running image digest, <em>/api/health</em>, <em>/login</em>, a real blog slug and an unknown-slug 404 — and fails the release if <em>/login</em> does not return a well-formed <em>X-Request-Id</em>.</li>
-          </ol>
-        </div>
-
-        <div class="block block--split">
-          <h4>Open items I would finish next</h4>
-          <ul class="points points--plain">
-            <li><strong>Least privilege is proposed, not applied.</strong> ADR 0010 defines a scoped GitHub OIDC deploy role, but the deployed role still carried <em>AdministratorAccess</em>.</li>
-            <li><strong>The production rollback alarm is unexercised.</strong> Both drills ran in an isolated account; the alarm now deployed to production has not tripped on real traffic.</li>
-            <li><strong>One release was outstanding.</strong> At the time of the completion report, production still served a pre-fix image that returned 500 on a blog slug; <em>v1.1.0</em> had been built and verified but not yet released. Blue/green was explicitly out of scope.</li>
-            <li><strong>Recovery targets were undecided.</strong> The daily backup workflow and restore runbook were verified with synthetic data, but RPO/RTO and inbox receipt of an alarm email were still open questions.</li>
-          </ul>
-        </div>
-
-        <aside class="callout">
-          <span class="callout__label">Evidence &amp; scope</span>
-          <p>The repository is public and holds all eleven ADRs, the CDK stack, the CI/CD workflows and the committed drill evidence, so these claims can be checked rather than taken on trust. The figures come from the project's own SDLC completion report (25 October 2026, with 26 October updates) and its drill results, not an independent audit. The deployed environment has since been torn down — the blog's CloudFront domain no longer resolves when checked in November 2026 — so nothing here is a live service. This was a University of Limerick CS4421 project, and no user, load or cost figures are claimed.</p>
-        </aside>
+        <p class="body">The deployment is retired.</p>
       </div>
     </article>
   </section>
@@ -900,131 +521,88 @@
     <div class="section-head">
       <span class="section-head__num">Skills</span>
       <h2>Skills matrix</h2>
-      <p class="section-head__note">The three hardware prototypes follow one chain: collect information from the physical world, process it in software, decide, and trigger an output. UniBudget takes the fourth column because its work is software and cloud infrastructure rather than hardware.</p>
     </div>
 
-    <p class="table-hint">Scroll sideways to compare all four projects →</p>
     <div class="table-wrap">
       <table class="matrix">
         <caption class="sr-only">Skills demonstrated across the four projects</caption>
         <thead>
           <tr>
             <th scope="col">Skill</th>
-            <th scope="col">Drowsy Driver Alert</th>
+            <th scope="col">Drowsy Driver</th>
             <th scope="col">Neurosole</th>
-            <th scope="col">Waste Bin Dehydrator</th>
+            <th scope="col">Dehydrator</th>
             <th scope="col">UniBudget</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Hardware–software integration</th>
-            <td>Two detection paths: camera → YOLOv5s → alert logic → speaker; or camera → Dlib eye state → alert logic → speaker.</td>
-            <td>Three-layer footwear prototype linking sensors, ESP32, battery and dashboard.</td>
-            <td>Sensor, controller, relays, heater, fan and insulated chamber designed together.</td>
+            <th scope="row">Integration</th>
+            <td>Camera to speaker</td>
+            <td>Sensors to dashboard</td>
+            <td>Chamber and relays</td>
             <td class="matrix__none">—</td>
           </tr>
           <tr>
-            <th scope="row">Embedded programming</th>
-            <td>Deployment and tuning on Raspberry Pi 4.</td>
-            <td>ESP32 firmware sampling FSR402, DHT11 and MPU6050, sent over Wi-Fi.</td>
-            <td>Arduino control loop with relay switching and a software cut-off.</td>
+            <th scope="row">Embedded</th>
+            <td>Raspberry Pi</td>
+            <td>ESP32</td>
+            <td>Arduino</td>
             <td class="matrix__none">—</td>
           </tr>
           <tr>
-            <th scope="row">Programming, ML &amp; data</th>
-            <td>Python, OpenCV, PyTorch; custom YOLOv5s model; NumPy landmark geometry.</td>
-            <td>Node-RED data flow and a live dashboard.</td>
-            <td>Live LCD readout of sensor values.</td>
-            <td>TypeScript and JavaScript on Astro, plus SQL against PostgreSQL for users, sessions, transactions and budgets.</td>
+            <th scope="row">Code</th>
+            <td>YOLOv5s</td>
+            <td>Node-RED</td>
+            <td>Threshold logic</td>
+            <td>TypeScript, SQL</td>
           </tr>
           <tr>
-            <th scope="row">Sensor data &amp; decision logic</th>
-            <td>Confidence threshold; three-state eye classifier; temporal counters against noise.</td>
-            <td>14 sensor channels on a dual-core ESP32; readings taken in sequence, not sampled in lockstep.</td>
-            <td>Threshold-based heater and fan control.</td>
+            <th scope="row">Delivery</th>
             <td class="matrix__none">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Testing &amp; measurement</th>
-            <td>States what is still unmeasured: accuracy, frame rate, false alerts, latency.</td>
-            <td>Independent testing of each sensor, then integration; six-volunteer prototype test; battery endurance.</td>
-            <td>Six-hour drying trial with before-and-after observations, plus chamber temperature and humidity logged in a separate warm-up test.</td>
-            <td>306 Vitest tests across 33 files, PostgreSQL integration tests on a disposable <em>postgres:16</em> container, 37 CDK assertions, and <em>astro check</em>/ESLint gates in CI.</td>
-          </tr>
-          <tr>
-            <th scope="row">Problem solving &amp; learning</th>
-            <td>Built two detection methods; moved from desktop to edge.</td>
-            <td>Recovered from a Wi-Fi blocker; switched to incremental integration.</td>
-            <td>Iterated airflow and control logic during the build.</td>
-            <td>Split one repository into a static blog and a server-rendered app; split liveness from readiness so a database outage drains targets instead of killing healthy tasks.</td>
-          </tr>
-          <tr>
-            <th scope="row">Collaboration &amp; communication</th>
-            <td>Presented the prototype at a state-level exhibition and competition.</td>
-            <td>Shaped by a doctor's advice on which parameters to measure, and by six volunteer testers; US$4,000 Emergent Ventures grant.</td>
-            <td>Developed and submitted for ATL Marathon 2023.</td>
-            <td>Eleven architecture decision records and an SDLC completion report that names the open items instead of hiding them.</td>
-          </tr>
-          <tr>
-            <th scope="row">Cloud infrastructure &amp; delivery</th>
-            <td class="matrix__span" colspan="3">— Not part of the three hardware builds.</td>
-            <td class="matrix__last">AWS CDK in TypeScript: CloudFront, a private ALB, ECS Fargate, immutable ECR images and five CloudWatch alarms into SNS. A gated GitHub Actions release migrates, rolls out and verifies; rollback drilled in 3&nbsp;min&nbsp;10&nbsp;s.</td>
+            <td class="matrix__none">—</td>
+            <td class="matrix__none">—</td>
+            <td class="matrix__last">AWS CDK, CI</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note">An em dash marks a skill that build did not call for.</p>
   </section>
 
   <!-- ───────────────────────── RECOGNITION ───────────────────────── -->
   <section id="recognition" class="section section--recognition">
     <div class="section-head">
       <span class="section-head__num">Section 06 · Recognition</span>
-      <h2>Recognition &amp; evidence</h2>
-      <p class="section-head__note">Awards, exhibitions and third-party mentions behind the work above. This is the second half of section 06, kept apart from the project write-ups so the outside judgement on the work is easy to find.</p>
+      <h2>Recognition</h2>
     </div>
 
     <ul class="recognition">
       <li class="recognition__item reveal">
         <span class="recognition__year">2025</span>
-        <h3>IJAR publication — RBR-1 rover</h3>
-        <p>Co-author of “RBR-1: Design and Development of a Multi-Purpose Autonomous Rover with Modular Arm, SLAM-Based Navigation, and Integrated Sensor Systems for Smart Agriculture”, <em>International Journal of Advanced Research</em> 13(10), October 2025, pages 187–196.</p>
+        <h3>IJAR publication</h3>
       </li>
       <li class="recognition__item reveal">
         <span class="recognition__year">2023</span>
-        <h3>INSPIRE–MANAK award</h3>
-        <p>₹10,000 award for the drowsy-driver project, an initiative of the Department of Science &amp; Technology, Government of India. Recognised officially by Vivek High School.</p>
+        <h3>INSPIRE–MANAK</h3>
       </li>
       <li class="recognition__item reveal">
         <span class="recognition__year">2025</span>
-        <h3>State Level Exhibition &amp; Project Competition</h3>
-        <p>Presented the drowsy-driver prototype in Chandigarh, 5–8 August 2025.</p>
-      </li>
-      <li class="recognition__item reveal">
-        <span class="recognition__year">2025</span>
-        <h3>Emergent Ventures grant — US$4,000</h3>
-        <p>Grant from Emergent Ventures, affiliated with the Mercatus Center at George Mason University, to build more Neurosole prototypes for future clinical testing.</p>
+        <h3>Emergent Ventures</h3>
       </li>
       <li class="recognition__item reveal">
         <span class="recognition__year">2022–23</span>
-        <h3>ATL Marathon 2023</h3>
-        <p>Developed and submitted the Waste Bin Dehydrator for ATL Marathon 2023, organised by the Atal Innovation Mission under the Government of India's Environment &amp; Sustainability theme.</p>
-      </li>
-      <li class="recognition__item reveal">
-        <span class="recognition__year">Press</span>
-        <h3>Atal Innovation Mission, Tinker Champs</h3>
-        <p>Featured in AIM's <em>Tinker Champs</em> publication, highlighting engineering projects and contributions to student innovation.</p>
+        <h3>ATL Marathon</h3>
       </li>
     </ul>
   </section>
 
   <!-- ───────────────────────── CLOSING ───────────────────────── -->
   <section class="closing">
-    <p class="eyebrow closing__label">End of section 06 · Projects and recognition</p>
-    <p class="closing__text reveal">Each of these projects taught me that a working demo is the start of engineering, not the end. At ISE, I want to close those gaps by becoming a stronger software developer: improving how I design, test and build software in real projects and within teams.</p>
+    <p class="eyebrow closing__label">End of section 06</p>
+    <p class="closing__text reveal">A demo is the start.</p>
     <p class="closing__sign reveal">Shaurya Karmakar <span>·</span> Immersive Software Engineering, University of Limerick</p>
   </section>
+
 
 </main>
 
