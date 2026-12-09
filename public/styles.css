@@ -4030,3 +4030,71 @@ main.journey { padding: 0; }
 
 .shots--one { grid-template-columns: minmax(0, 1fr); }
 .shots--one .shot { max-width: 760px; margin-inline: auto; }
+
+/* ── Contact links: one calm, consistent button style ──────── */
+
+.contact-links {
+  gap: 10px;
+  align-items: stretch;
+}
+
+.contact-links li {
+  display: inline-flex;
+  padding: 0;
+  border: 1px solid rgba(241, 245, 253, 0.22);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--ink-2);
+  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.contact-links li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-links li a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contact-links__arrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-3);
+  transition: color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.contact-links li:hover {
+  border-color: rgba(81, 137, 255, 0.55);
+  background: rgba(81, 137, 255, 0.1);
+  color: var(--ink);
+}
+
+.contact-links li:hover .contact-links__arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+@media (max-width: 560px) {
+  .contact-links { gap: 8px; }
+  .contact-links li { font-size: 13.5px; }
+  .contact-links li a { min-height: 44px; padding: 0 16px; gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-links li,
+  .contact-links__arrow { transition: none; }
+  .contact-links li:hover .contact-links__arrow { transform: none; }
+}
