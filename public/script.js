@@ -434,7 +434,7 @@
       // Travel grows for ever, so every stop comes towards the reader and
       // then recycles far away: the street only ever moves forward.
       var z = NEAR - PERIOD + ((phase + i * SPACING) % PERIOD);
-      var zr = Math.round(z / 6) * 6;          // 6 px steps are invisible
+      var zr = Math.round(z / 2) * 2;          // 2 px steps are invisible
 
       if (zr !== lastZ[i]) {
         stops[i].style.setProperty("--z", zr);
@@ -442,14 +442,16 @@
       }
 
       // A stop that has faded out is not painted at all.
-      var hide = z < -4600;
+      var hide = z < -6150;
       if (hide !== lastHide[i]) {
         stops[i].style.visibility = hide ? "hidden" : "visible";
         lastHide[i] = hide;
       }
 
+      // Stops fade in from behind the building at the end of the street and
+      // fade out as they pass the reader, so nothing ever pops.
       var visible = 1;
-      if (z < -5400) visible = Math.max(0, 1 - (-z - 5400) / 1600);
+      if (z < -5000) visible = Math.max(0, 1 - (-z - 5000) / 1100);
       if (z > -520) visible = Math.max(0, 1 - (z + 520) / 640);
 
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
@@ -512,9 +514,10 @@
       sign.addEventListener("pointerleave", function () { targetSpeed = 300; });
     });
 
-    // A wheel nudge moves the street forward by hand.
+    // A wheel nudge speeds the street up for a moment, then it eases back.
+    // The street only ever moves forward, whichever way the wheel turns.
     window.addEventListener("wheel", function (event) {
-      travel += Math.abs(event.deltaY) * 0.55;
+      speed = Math.min(1100, speed + Math.abs(event.deltaY) * 0.9);
     }, { passive: true });
 
     window.addEventListener("resize", place);
