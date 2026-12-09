@@ -4804,3 +4804,71 @@ main.journey { padding: 0; }
 @media (max-width: 560px) {
   .page-jump { gap: 8px 14px; font-size: 9.5px; }
 }
+
+/* ── Each project is its own section with a title band ────── */
+
+.project-section {
+  max-width: var(--max);
+  margin: 0 auto;
+  border-top: 1px solid var(--rule);
+}
+
+.project-band {
+  padding-block: clamp(40px, 5vw, 68px) clamp(6px, 1vw, 12px);
+}
+
+.project-band__num {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.project-band__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.project-band__meta {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.project-band__award {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  max-width: 78ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.project-band__award span {
+  display: inline-block;
+  margin-right: 10px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-section .project {
+  border-bottom: 0;
+  padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 84px);
+}
+
+@media (max-width: 780px) {
+  .project-band__title { font-size: clamp(28px, 7vw, 40px); }
+  .project-band__award { font-size: 13px; }
+}
