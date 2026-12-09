@@ -404,6 +404,8 @@
   var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
   var signs = Array.prototype.slice.call(street.querySelectorAll(".street__signs .sign"));
   var dashes = street.querySelector(".street__dashes");
+  var world = street.querySelector(".street__world");
+  var sky = street.querySelector(".street__sky");
   if (!stops.length || !signs.length) return;
 
   var SPACING = 1100;            // distance between intersections
@@ -418,6 +420,8 @@
   var targetSpeed = 300;
   var lastFrame = 0;
   var entering = false;
+  var enterSide = 0;     // +1 when the sign stands on the left, -1 on the right
+  var enterT = 0;        // 0 at the click, 1 at the end of the dive
 
   // Last values written, so a frame only touches the DOM when something
   // actually changed. This keeps the animation cheap.
@@ -558,8 +562,21 @@
       lastFrame = now;
 
       speed += (targetSpeed - speed) * 0.06;
-      if (!entering) travel += speed * dt;
+      // A click ramps the street forward, so the reader dives into the
+      // alley while the world turns to the side of the sign.
+      travel += (entering ? 2600 : speed) * dt;
       place();
+
+      // The turn: the eye moves to the side of the sign, so the whole
+      // street swings the other way, and the flat sky slides with it.
+      if (entering && enterT < 1) {
+        enterT = Math.min(1, enterT + dt / 0.9);
+        var e = 1 - Math.pow(1 - enterT, 3);
+        street.style.perspectiveOrigin =
+          (50 - enterSide * 17 * e).toFixed(2) + "% 46%";
+        if (sky) sky.style.transform =
+          "translate3d(" + (enterSide * 70 * e).toFixed(1) + "px, 0, 0)";
+      }
 
       if (fpsEl) {
         fpsFrames++;
@@ -594,10 +611,23 @@
       setTop();
       place();
     });
+
+    // Coming back with the Back button: the turn must be undone, or the
+    // street stays swung to one side with the signs hidden.
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      entering = false;
+      enterT = 0;
+      street.classList.remove("is-entering", "is-enter-left", "is-enter-right");
+      street.style.perspectiveOrigin = "";
+      if (sky) sky.style.transform = "";
+      place();
+    });
   }
 
-  // Click: dive toward the intersection, then open the section.
-  signs.forEach(function (sign) {
+  // Click: turn to the side the sign stands on, dive down that alley,
+  // then open the section page.
+  signs.forEach(function (sign, index) {
     sign.addEventListener("click", function (event) {
       var href = sign.getAttribute("href");
       if (!href) return;
@@ -609,8 +639,11 @@
       }
 
       entering = true;
+      enterSide = index % 2 === 0 ? 1 : -1;
+      enterT = 0;
       street.classList.add("is-entering");
-      window.setTimeout(function () { window.location.href = href; }, 480);
+      street.classList.add(enterSide === 1 ? "is-enter-left" : "is-enter-right");
+      window.setTimeout(function () { window.location.href = href; }, 950);
     });
   });
 })();
