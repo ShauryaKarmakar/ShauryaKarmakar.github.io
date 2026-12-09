@@ -488,14 +488,35 @@
       if (z > -1700) signVisible = Math.min(1, (z + 1700) / 500);
       if (z > -300) signVisible = Math.min(signVisible, Math.max(0, (-100 - z) / 200));
 
+      // A sign at zero opacity is not moved at all. It used to be moved each
+      // frame with the rest, and every write of a new scale made the browser
+      // draw its text again. That was the stutter: five silent boxes were
+      // being redrawn beside the one the reader can see.
+      if (signVisible <= 0) {
+        if (lastSign[i] !== "off") {
+          signs[i].style.opacity = "0";
+          signs[i].style.pointerEvents = "none";
+          signs[i].classList.remove("is-live");
+          lastSign[i] = "off";
+        }
+        continue;
+      }
+
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
       var side = (i % 2 === 0) ? -sideSpan : sideSpan;
 
+      // The scale is rounded to steps of 0.02. A new scale value makes the
+      // browser draw the box and its text again, so a value that changed
+      // every frame cost a full redraw each frame. Steps of 0.02 cannot be
+      // seen. The position is kept at half-pixel steps, so the box still
+      // slides, and a slide alone is cheap: the drawn box is reused.
+      var snapped = Math.round(scale * 50) / 50;
+
       // The sign stands on the road at its own intersection, so its base
       // follows the road surface and it grows upward as it comes closer.
-      var x = Math.round(midX + side * scale);
-      var y = Math.round(horizon + 170 * scale);
-      var s = scale.toFixed(2);
+      var x = Math.round((midX + side * scale) * 2) / 2;
+      var y = Math.round((horizon + 170 * scale) * 2) / 2;
+      var s = snapped.toFixed(2);
       var o = signVisible.toFixed(2);
       var key = x + ":" + y + ":" + s + ":" + o;
 
@@ -503,8 +524,10 @@
         var sign = signs[i];
         sign.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%, -100%) scale(" + s + ")";
         sign.style.opacity = o;
-        sign.style.zIndex = String(Math.round(1000 + z));
-        sign.style.pointerEvents = signVisible < 0.06 ? "none" : "auto";
+        if (lastSign[i] === "off") {
+          sign.style.pointerEvents = "auto";
+          sign.classList.add("is-live");
+        }
         lastSign[i] = key;
       }
     }

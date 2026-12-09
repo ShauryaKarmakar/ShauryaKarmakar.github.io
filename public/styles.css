@@ -5308,3 +5308,29 @@ main.journey { padding: 0; }
   .street__hud { top: calc(var(--street-top, 96px) + 14px); }
   .street__fps { top: calc(var(--street-top, 96px) + 14px); }
 }
+
+/* ── The signs must not stutter ───────────────────────────
+   Two things made the section boxes lag while the street itself ran
+   smoothly. Each frame gave the box a new scale, so the browser had to
+   draw the text again at the new size. And the drop shadow had a 70 px
+   blur, which had to be drawn again at that new size too.
+
+   The script now rounds the scale to steps of 0.02, and the shadow is
+   small. The box keeps its border and its blue left edge, so it still
+   reads as a card in front of the street. */
+
+.street__signs .stop__sign {
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.85);
+  will-change: auto;
+  backface-visibility: hidden;
+}
+
+/* Only the sign that is on screen gets its own layer */
+.street__signs .stop__sign.is-live {
+  will-change: transform, opacity;
+}
+
+.street__signs .stop__sign:hover,
+.street__signs .stop__sign:focus-visible {
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.9), 0 0 22px -12px rgba(81, 137, 255, 0.5);
+}
