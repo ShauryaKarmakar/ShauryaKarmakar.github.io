@@ -4875,3 +4875,67 @@ main.journey { padding: 0; }
 
 /* A single photograph gets the full width of the evidence column */
 .project .shots--one { grid-template-columns: minmax(0, 1fr); }
+
+/* ── Street view: signs close enough to read ──────────────── */
+
+.street { perspective: 2400px; }
+
+.stop__sign {
+  left: -180px;
+  width: 360px;
+  transform: translate3d(var(--sx, 0), 0, 160px);
+}
+
+.stop__sign:hover { transform: translate3d(var(--sx, 0), 0, 240px); }
+
+.stop__name { font-size: 29px; }
+
+.stop:nth-of-type(odd) .stop__sign { --sx: -190px; }
+.stop:nth-of-type(even) .stop__sign { --sx: 190px; }
+
+@media (max-width: 860px) {
+  .stop__sign { left: -150px; width: 300px; }
+  .stop:nth-of-type(odd) .stop__sign { --sx: -130px; }
+  .stop:nth-of-type(even) .stop__sign { --sx: 130px; }
+  .stop__name { font-size: 25px; }
+}
+
+/* Reduced motion and narrow screens: no 3D travel, so the six sections
+   become a plain list that scrolls like a normal page. */
+
+.street-page.street-still { overflow: auto; }
+
+.street.is-still {
+  position: relative;
+  inset: auto;
+  min-height: 100svh;
+  perspective: none;
+  display: grid;
+  align-content: start;
+  gap: clamp(26px, 5vw, 46px);
+  padding: clamp(30px, 7vw, 64px) clamp(20px, 4vw, 56px) clamp(44px, 8vw, 76px);
+}
+
+.street.is-still .street__world,
+.street.is-still .street__fore,
+.street.is-still .street__haze { display: none; }
+
+.street.is-still .street__hud {
+  position: static;
+  max-width: 40ch;
+}
+
+.street.is-still .street__title { font-size: clamp(34px, 7vw, 56px); }
+
+.street.is-still .street__map {
+  position: static;
+  width: min(460px, 100%);
+  border-top-color: var(--rule-strong);
+}
+
+.street.is-still .street__map a {
+  font-size: 12px;
+  padding: 12px 4px;
+}
+
+.street.is-still .street__map-num { font-size: 11px; }

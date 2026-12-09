@@ -398,13 +398,14 @@
   if (!street) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var still = reduce || window.innerWidth <= 720;
   var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
   var road = street.querySelector(".street__road");
   if (!stops.length) return;
 
-  var SPACING = 1500;            // distance between intersections
+  var SPACING = 1250;            // distance between intersections
   var PERIOD = SPACING * stops.length;
-  var NEAR = -420;               // closest a stop sits before it recycles
+  var NEAR = 200;                // recycle point, behind the reader
   var travel = 0;
   var speed = 300;
   var targetSpeed = 300;
@@ -414,27 +415,30 @@
   var place = function () {
     for (var i = 0; i < stops.length; i++) {
       var raw = -SPACING * i + travel;
-      var wrapped = (((raw - NEAR) % PERIOD) + PERIOD) % PERIOD;
+      var wrapped = ((raw % PERIOD) + PERIOD) % PERIOD;
       var z = NEAR - wrapped;
 
       stops[i].style.setProperty("--z", Math.round(z));
 
       var visible = 1;
       if (z < -5400) visible = Math.max(0, 1 - (-z - 5400) / 1600);
-      if (z > -820) visible = Math.max(0, 1 - (z + 820) / 380);
+      if (z > -520) visible = Math.max(0, 1 - (z + 520) / 420);
       stops[i].style.opacity = visible.toFixed(3);
     }
 
     if (road) road.style.setProperty("--dash-y", Math.round(travel % 228) + "px");
   };
 
-  if (reduce) {
-    // No travel: spread the six intersections so every sign can be read.
-    for (var i = 0; i < stops.length; i++) {
-      stops[i].style.setProperty("--z", -(760 + i * 1150));
-      stops[i].style.opacity = "1";
-    }
+  if (still) {
+    // No travel and no 3D: the six sections are listed instead.
     street.classList.add("is-still");
+    document.body.classList.add("street-still");
+    var hint = street.querySelector(".street__hint");
+    if (hint) {
+      hint.textContent = reduce
+        ? "Reduced motion is on, so the street stays still. Pick a section from the list."
+        : "Six sections, one sign each. Pick one from the list.";
+    }
   } else {
     place();
 
@@ -470,7 +474,7 @@
       if (!href) return;
       event.preventDefault();
 
-      if (reduce || entering) {
+      if (still || entering) {
         window.location.href = href;
         return;
       }
