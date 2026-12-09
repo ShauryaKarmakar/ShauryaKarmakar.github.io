@@ -5,6 +5,30 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
+  // ── Arriving on this page ───────────────────────────────────
+  // The page you left faded to the violet field first. This page then
+  // started hidden, in the same violet, and fades up from it. A small head
+  // script sets the first class before the first paint, so nothing jumps
+  // into view between the two pages.
+  if (root.classList.contains("nav-arrive")) {
+    try { sessionStorage.removeItem("navfade"); } catch (err) { /* private mode */ }
+
+    if (reduce) {
+      root.classList.remove("nav-arrive");
+    } else {
+      // Two frames: the violet is on screen for a moment, then the page
+      // fades up over it.
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          root.classList.add("nav-arrive-out");
+          window.setTimeout(function () {
+            root.classList.remove("nav-arrive", "nav-arrive-out");
+          }, 900);
+        });
+      });
+    }
+  }
+
   // ── Scroll progress bar in the top bar ──────────────────────
   // Written directly on scroll so it keeps working in tabs where
   // requestAnimationFrame is throttled.
@@ -35,6 +59,13 @@
     veil.innerHTML =
       '<span class="veil__mark"><span class="veil__bar"></span>Shaurya Karmakar</span>';
     document.body.appendChild(veil);
+
+    // The street dives for nearly a second before it leaves, so it plays the
+    // veil itself. It also tells the next page to fade up from the violet.
+    window.siteVeil = function () {
+      veil.classList.add("is-on");
+      try { sessionStorage.setItem("navfade", "1"); } catch (err) { /* private mode */ }
+    };
 
     var leaving = false;
 
@@ -73,7 +104,7 @@
 
       event.preventDefault();
       leaving = true;
-      veil.classList.add("is-on");
+      window.siteVeil();
 
       window.setTimeout(function () {
         window.location.href = url.href;
@@ -822,7 +853,12 @@
       enterT = 0;
       street.classList.add("is-entering");
       street.classList.add(enterSide === 1 ? "is-enter-left" : "is-enter-right");
-      window.setTimeout(function () { window.location.href = href; }, 950);
+
+      // The dive is under way before the veil covers it, so the change of
+      // page reads as one move: the street goes dark violet, and the next
+      // page comes up from that same violet.
+      if (window.siteVeil) window.setTimeout(window.siteVeil, 520);
+      window.setTimeout(function () { window.location.href = href; }, 990);
     });
   });
 })();
