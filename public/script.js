@@ -407,7 +407,7 @@
 
   var SPACING = 1100;            // distance between intersections
   var PERIOD = SPACING * stops.length;
-  var NEAR = 120;                // a stop passes this point and recycles
+  var NEAR = 1400;               // a block recycles only after it has fully passed
   var PERSPECTIVE = 1600;        // matches the CSS perspective
   var HORIZON = 0.46;            // matches perspective-origin
   var SIDE = 150;                // sideways offset of a sign
@@ -423,6 +423,7 @@
   var lastZ = [];
   var lastSign = [];
   var lastHide = [];
+  var lastStopOpacity = [];
   var lastDash = -1;
 
   var place = function () {
@@ -442,17 +443,27 @@
       }
 
       // A stop that has faded out is not painted at all.
-      var hide = z < -6150;
+      var hide = z < -5150;
       if (hide !== lastHide[i]) {
         stops[i].style.visibility = hide ? "hidden" : "visible";
         lastHide[i] = hide;
       }
 
-      // Stops fade in from behind the building at the end of the street and
-      // fade out as they pass the reader, so nothing ever pops.
+      // A block fades in from behind the building at the end of the street.
+      // It never fades at the near end: it stays whole until it has passed
+      // the reader, then it recycles out of sight.
       var visible = 1;
-      if (z < -5000) visible = Math.max(0, 1 - (-z - 5000) / 1100);
-      if (z > -520) visible = Math.max(0, 1 - (z + 520) / 640);
+      if (z < -4100) visible = Math.max(0, 1 - (-z - 4100) / 1100);
+
+      var oStop = visible.toFixed(2);
+      if (oStop !== lastStopOpacity[i]) {
+        stops[i].style.opacity = oStop;
+        lastStopOpacity[i] = oStop;
+      }
+
+      // The sign is a billboard, so it fades as it passes the reader.
+      var signVisible = visible;
+      if (z > -300) signVisible = Math.min(signVisible, Math.max(0, 1 - (z + 300) / 500));
 
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
       var side = (i % 2 === 0) ? -SIDE : SIDE;
@@ -462,7 +473,7 @@
       var x = Math.round(midX + side * scale);
       var y = Math.round(horizon + 170 * scale);
       var s = scale.toFixed(2);
-      var o = visible.toFixed(2);
+      var o = signVisible.toFixed(2);
       var key = x + ":" + y + ":" + s + ":" + o;
 
       if (key !== lastSign[i]) {
@@ -470,7 +481,7 @@
         sign.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%, -100%) scale(" + s + ")";
         sign.style.opacity = o;
         sign.style.zIndex = String(Math.round(1000 + z));
-        sign.style.pointerEvents = visible < 0.06 ? "none" : "auto";
+        sign.style.pointerEvents = signVisible < 0.06 ? "none" : "auto";
         lastSign[i] = key;
       }
     }
