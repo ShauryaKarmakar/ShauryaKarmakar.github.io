@@ -5149,3 +5149,62 @@ main.journey { padding: 0; }
 }
 
 .street.is-still .street__map-num { font-size: 11px; }
+
+/* ── The sun at the end of the street ──────────────────────
+   One painted gradient set on the sky layer: the sun costs nothing
+   per frame, because the sky never moves. */
+
+.street__sky {
+  background:
+    radial-gradient(circle at 50% 25%,
+      #fff6e4 0 22px,
+      rgba(255, 240, 210, 0.95) 23px 27px,
+      rgba(255, 226, 176, 0.45) 28px 44px,
+      rgba(255, 204, 146, 0.16) 52px 96px,
+      transparent 150px),
+    radial-gradient(760px 360px at 50% 26%, rgba(255, 194, 130, 0.18), transparent 72%),
+    radial-gradient(560px 240px at 50% 36%, rgba(81, 137, 255, 0.2), transparent 72%),
+    radial-gradient(900px 320px at 50% 46%, rgba(46, 197, 255, 0.1), transparent 74%);
+}
+
+/* ── The block that closes the street stands on the road ── */
+
+.street__end {
+  transform: translate3d(0, -830px, -6200px);
+}
+
+/* ── The road reaches the reader, so no block floats ────── */
+
+.street__road {
+  transform: translate3d(0, 170px, 1500px) rotateX(-90deg);
+}
+
+/* ── Cheaper paint ────────────────────────────────────────
+   The glow bars across each intersection are gone: they were large
+   painted planes that flickered at the front of the view. The walls
+   lose their huge inset shadow, and each block is its own layer. */
+
+.stop__lane { display: none; }
+
+.stop__wall { box-shadow: none; }
+
+.stop { will-change: transform; }
+
+.street__signs { will-change: auto; }
+
+/* ── The floor runs to the end block ─────────────────────
+   The road, the dashes, the pavements and the ground used to stop
+   well short of the block that closes the street, which left a dark
+   seam between the road and the buildings. They now reach it. */
+
+.street__ground { height: 8000px; }
+.street__road { height: 8000px; }
+.street__dashes { height: 8000px; }
+.street__walk { height: 8000px; }
+
+/* Each wall is its own layer, so a moving block does not repaint the
+   whole street. The texture is rasterised once and scaled by the GPU. */
+.stop__wall { will-change: transform; backface-visibility: hidden; }
+
+/* No sun behind the plain list: the still view is a document, not a scene */
+.street.is-still .street__sky { display: none; }

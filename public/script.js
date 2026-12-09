@@ -461,9 +461,12 @@
         lastStopOpacity[i] = oStop;
       }
 
-      // The sign is a billboard, so it fades as it passes the reader.
-      var signVisible = visible;
-      if (z > -300) signVisible = Math.min(signVisible, Math.max(0, 1 - (z + 300) / 500));
+      // One sign at a time: it shows up as its own intersection comes
+      // near, then fades as it passes the reader. A second sign further
+      // down the street would read as a dark box between the blocks.
+      var signVisible = 0;
+      if (z > -1700) signVisible = Math.min(1, (z + 1700) / 500);
+      if (z > -300) signVisible = Math.min(signVisible, Math.max(0, (-100 - z) / 200));
 
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
       var side = (i % 2 === 0) ? -SIDE : SIDE;
