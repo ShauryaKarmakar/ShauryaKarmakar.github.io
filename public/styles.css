@@ -4976,7 +4976,7 @@ main.journey { padding: 0; }
 /* ── Buildings of different heights and lengths ───────────── */
 
 .stop__wall {
-  top: calc(170px - var(--wh, 640px));
+  top: calc(165px - var(--wh, 640px));
   width: var(--ww, 1100px);
   height: var(--wh, 640px);
 }
@@ -4997,7 +4997,7 @@ main.journey { padding: 0; }
   width: 2600px;
   height: 3600px;
   margin-left: -1300px;
-  transform: translate3d(0, 195px, 900px) rotateX(-90deg);
+  transform: translate3d(0, 195px, 1500px) rotateX(-90deg);
 }
 
 /* The near end of each building, so a block has a corner and a face */
@@ -5014,7 +5014,7 @@ main.journey { padding: 0; }
 
 /* Each surface sits at its own height, so nothing fights for the same plane */
 .street__road {
-  transform: translate3d(0, 172px, 900px) rotateX(-90deg);
+  transform: translate3d(0, 172px, 1500px) rotateX(-90deg);
   background: linear-gradient(180deg, #1a2742 0%, #101a2d 16%, #0b1424 62%, #091120 100%);
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
 }
@@ -5029,7 +5029,7 @@ main.journey { padding: 0; }
   height: 6000px;
   margin-left: -450px;
   transform-origin: 50% 0;
-  transform: translate3d(0, 169px, 900px) rotateX(-90deg) translateY(var(--dash-y, 0px));
+  transform: translate3d(0, 169px, 1500px) rotateX(-90deg) translateY(var(--dash-y, 0px));
   background: repeating-linear-gradient(180deg, rgba(241, 245, 253, 0.55) 0 56px, transparent 56px 172px) 50% 0 / 4px 100% no-repeat;
 }
 
@@ -5038,15 +5038,15 @@ main.journey { padding: 0; }
   position: absolute;
   left: 50%;
   top: 48%;
-  width: 270px;
+  width: 510px;
   height: 6000px;
   transform-origin: 50% 0;
-  transform: translate3d(0, 165px, 900px) rotateX(-90deg);
+  transform: translate3d(0, 165px, 1500px) rotateX(-90deg);
   background: linear-gradient(180deg, #1c2842 0%, #141e33 45%, #0d1524 100%);
 }
 
 .street__walk--l {
-  margin-left: -720px;
+  margin-left: -960px;
   border-right: 3px solid rgba(241, 245, 253, 0.16);
 }
 
