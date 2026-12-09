@@ -4630,3 +4630,138 @@ main.journey { padding: 0; }
   .street__hud { transition: none; }
   .stop__sign { backdrop-filter: none; }
 }
+
+/* ============================================================
+   Skills matrix — calmer frame, larger type
+   ============================================================ */
+
+.table-wrap {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper-2) 62%, transparent);
+  padding: 0;
+}
+
+.matrix {
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.matrix th[scope="col"] {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--ink);
+  padding: 18px 20px 15px 0;
+  border-bottom: 1px solid var(--rule-strong);
+  vertical-align: bottom;
+  line-height: 1.35;
+}
+
+.matrix th[scope="col"]:first-child {
+  padding-left: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.matrix tbody th[scope="row"] {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  width: 20%;
+  padding: 18px 24px 18px 20px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
+.matrix td {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.matrix thead th:first-child,
+.matrix tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--paper-2);
+  box-shadow: 14px 0 18px -16px rgba(0, 0, 0, 0.9);
+}
+
+.matrix tbody tr:last-child th[scope="row"],
+.matrix tbody tr:last-child td { border-bottom: 0; }
+
+.matrix tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.matrix tbody tr:hover td {
+  background: rgba(81, 137, 255, 0.07);
+}
+
+.matrix tbody tr:hover th[scope="row"] {
+  background: color-mix(in srgb, var(--paper-2) 86%, var(--accent));
+}
+
+.matrix__none {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.matrix__span {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .table-wrap {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .matrix { min-width: 0; }
+
+  .matrix tr { padding: 22px 0 8px; }
+
+  .matrix tbody th[scope="row"] {
+    position: static;
+    width: auto;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 0 12px;
+    border-right: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .matrix td {
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0 0 18px;
+  }
+
+  .matrix td::before {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    margin-bottom: 4px;
+  }
+
+  .matrix tbody tr:nth-child(even) td { background: transparent; }
+}
