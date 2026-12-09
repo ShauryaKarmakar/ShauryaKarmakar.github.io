@@ -5208,3 +5208,103 @@ main.journey { padding: 0; }
 
 /* No sun behind the plain list: the still view is a document, not a scene */
 .street.is-still .street__sky { display: none; }
+
+/* ── Debug frame counter ──────────────────────────────────
+   A small badge in the corner. Green means smooth. It only
+   exists to measure the street, so it is not a link and it
+   never takes a click. */
+
+.street__fps {
+  position: absolute;
+  top: clamp(74px, 10vh, 108px);
+  right: clamp(14px, 3vw, 40px);
+  z-index: 30;
+  margin: 0;
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: rgba(6, 10, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.street__fps.is-smooth { color: #6ee7a8; border-color: rgba(110, 231, 168, 0.45); }
+.street__fps.is-ok { color: #f2c66d; border-color: rgba(242, 198, 109, 0.45); }
+.street.is-still .street__fps { display: none; }
+
+/* ── The street on a phone ───────────────────────────────
+   The 3D view now runs on narrow screens. The sign, the title
+   and the map get smaller so the road and the buildings stay
+   in view between them. */
+
+@media (max-width: 720px) {
+  .street { perspective: 900px; perspective-origin: 50% 44%; }
+
+  /* The top bar can take two lines on a phone, so the title starts
+     below it rather than behind it. */
+  .street__hud {
+    top: clamp(112px, 16vh, 150px);
+    max-width: 62vw;
+  }
+
+  .street__eyebrow { font-size: 9px; letter-spacing: 0.16em; }
+
+  .street__title { font-size: clamp(27px, 8vw, 42px); }
+
+  /* Two classes, because the base sign rule uses two as well. */
+  .street__signs .stop__sign {
+    width: 250px;
+    padding: 13px 14px 12px;
+    gap: 3px;
+  }
+
+  .stop__name { font-size: 20px; }
+  .stop__enter { font-size: 8.5px; letter-spacing: 0.14em; }
+
+  /* Two columns of three: the map takes half the height it did. */
+  .street__map {
+    left: clamp(14px, 5vw, 30px);
+    right: auto;
+    bottom: clamp(14px, 3vh, 30px);
+    width: min(340px, 90vw);
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+
+  .street__map a {
+    grid-template-columns: 20px 1fr;
+    gap: 4px;
+    padding: 8px 2px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .street__map-go { display: none; }
+}
+
+@media (max-width: 380px) {
+  .street__signs .stop__sign { width: 210px; }
+  .stop__name { font-size: 18px; }
+  .street__map a { font-size: 9px; }
+}
+
+/* The counter also starts below the top bar, clear of the title */
+@media (max-width: 720px) {
+  .street__fps {
+    top: clamp(112px, 16vh, 150px);
+    right: 14px;
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+}
+
+/* The title and the counter sit under the real top bar height,
+   which the script writes to --street-top. */
+@media (max-width: 720px) {
+  .street__hud { top: calc(var(--street-top, 96px) + 14px); }
+  .street__fps { top: calc(var(--street-top, 96px) + 14px); }
+}

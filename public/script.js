@@ -399,7 +399,8 @@
   if (!street) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var still = reduce || window.innerWidth <= 720;
+  // The street runs on phones as well. Only a reduced-motion setting stops it.
+  var still = reduce;
   var stops = Array.prototype.slice.call(street.querySelectorAll(".stop"));
   var signs = Array.prototype.slice.call(street.querySelectorAll(".street__signs .sign"));
   var dashes = street.querySelector(".street__dashes");
@@ -426,10 +427,29 @@
   var lastStopOpacity = [];
   var lastDash = -1;
 
+  // Debug frame counter: frames drawn each second, shown on the page.
+  var fpsEl = street.querySelector(".street__fps");
+  var fpsFrames = 0;
+  var fpsSince = 0;
+
+  // The top bar can take two lines on a phone, so the title and the
+  // counter start below its real height, not a guessed one.
+  var topbar = document.querySelector(".topbar");
+  var setTop = function () {
+    if (topbar) street.style.setProperty("--street-top", topbar.offsetHeight + "px");
+  };
+  setTop();
+
   var place = function () {
     var phase = ((travel % PERIOD) + PERIOD) % PERIOD;
     var midX = window.innerWidth / 2;
     var horizon = window.innerHeight * HORIZON;
+
+    // On a narrow screen the sign must stay inside the viewport, so its
+    // sideways step is smaller.
+    var sideSpan = window.innerWidth <= 720
+      ? Math.min(SIDE, Math.round(window.innerWidth * 0.16))
+      : SIDE;
 
     for (var i = 0; i < stops.length; i++) {
       // Travel grows for ever, so every stop comes towards the reader and
@@ -469,7 +489,7 @@
       if (z > -300) signVisible = Math.min(signVisible, Math.max(0, (-100 - z) / 200));
 
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
-      var side = (i % 2 === 0) ? -SIDE : SIDE;
+      var side = (i % 2 === 0) ? -sideSpan : sideSpan;
 
       // The sign stands on the road at its own intersection, so its base
       // follows the road surface and it grows upward as it comes closer.
@@ -518,6 +538,19 @@
       if (!entering) travel += speed * dt;
       place();
 
+      if (fpsEl) {
+        fpsFrames++;
+        if (!fpsSince) fpsSince = now;
+        else if (now - fpsSince >= 500) {
+          var fps = Math.round((fpsFrames * 1000) / (now - fpsSince));
+          fpsEl.textContent = fps + " fps";
+          fpsEl.className = "street__fps" +
+            (fps >= 50 ? " is-smooth" : fps >= 30 ? " is-ok" : " is-slow");
+          fpsFrames = 0;
+          fpsSince = now;
+        }
+      }
+
       window.requestAnimationFrame(tick);
     };
 
@@ -534,7 +567,10 @@
       speed = Math.min(1100, speed + Math.abs(event.deltaY) * 0.9);
     }, { passive: true });
 
-    window.addEventListener("resize", place);
+    window.addEventListener("resize", function () {
+      setTop();
+      place();
+    });
   }
 
   // Click: dive toward the intersection, then open the section.
