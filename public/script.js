@@ -427,6 +427,7 @@
   // actually changed. This keeps the animation cheap.
   var lastZ = [];
   var lastSign = [];
+  var lastBoost = [];
   var lastHide = [];
   var lastStopOpacity = [];
   var lastDash = -1;
@@ -465,6 +466,49 @@
     return lines;
   };
 
+  // Every picture on a card is filled once, at the size the card was laid
+  // out at. Twice the device pixels means the card is only ever drawn
+  // smaller than the picture.
+  var fillCanvas = function (canvas, width, height, dpr) {
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.textBaseline = "alphabetic";
+    return ctx;
+  };
+
+  // A faint colour loses its edge on a very small line, so the label is
+  // drawn at full strength.
+  var solid = function (colour) {
+    return colour.replace(/^rgba\(([^,]+),([^,]+),([^,]+),[^)]+\)$/, "rgb($1,$2,$3)");
+  };
+
+  // Draws one line of the card: the number, the name, or the label.
+  var drawText = function (ctx, el, left, top, width, full) {
+    var text = el.textContent.trim();
+    if (!text) return;
+    var cs = window.getComputedStyle(el);
+    if (cs.textTransform === "uppercase") text = text.toUpperCase();
+    var size = parseFloat(cs.fontSize);
+    var lh = parseFloat(cs.lineHeight);
+    if (!lh || lh < size) lh = size * 1.2;
+
+    ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    try {
+      ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+    } catch (err) { /* older browsers have no letter spacing */ }
+    ctx.fillStyle = full ? solid(cs.color) : cs.color;
+
+    var lines = wrapText(ctx, text, width);
+    for (var i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], left, top + (lh - size) / 2 + size * 0.8 + i * lh);
+    }
+  };
+
   var paintSign = function (sign) {
     var num = sign.querySelector(".stop__num");
     var name = sign.querySelector(".stop__name");
@@ -489,47 +533,52 @@
       sign.insertBefore(canvas, sign.firstChild);
     }
 
-    // Twice the device pixels: the box is only ever drawn smaller than this.
     var dpr = Math.min(3, (window.devicePixelRatio || 1) * 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
+    var ctx = fillCanvas(canvas, width, height, dpr);
 
-    var ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-    ctx.textBaseline = "alphabetic";
-
-    [num, name, enter].forEach(function (el) {
+    var drawOnCard = function (el) {
       if (!el) return;
-      var text = el.textContent.trim();
       var r = el.getBoundingClientRect();
-      if (!text || r.width < 1) return;
-
-      var cs = window.getComputedStyle(el);
-      if (cs.textTransform === "uppercase") text = text.toUpperCase();
-      var size = parseFloat(cs.fontSize);
-      var lh = parseFloat(cs.lineHeight);
-      if (!lh || lh < size) lh = size * 1.2;
-
-      ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      try {
-        ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
-      } catch (err) { /* older browsers have no letter spacing */ }
-      ctx.fillStyle = cs.color;
-
-      var lines = wrapText(ctx, text, r.width / k + 0.5);
-      var left = (r.left - box.left) / k;
-      var top = (r.top - box.top) / k;
-      for (var i = 0; i < lines.length; i++) {
-        ctx.fillText(lines[i], left, top + (lh - size) / 2 + size * 0.8 + i * lh);
-      }
+      if (!el.textContent.trim() || r.width < 1) return;
+      drawText(ctx, el, (r.left - box.left) / k, (r.top - box.top) / k,
+        r.width / k + 0.5, false);
 
       // The text stays in the page for a screen reader and for the layout,
       // but it is not painted any more: the picture above is what shows.
       el.style.opacity = "0";
-    });
+    };
+    drawOnCard(num);
+    drawOnCard(name);
+
+    // The "Enter ↗" label is the smallest line on the card, so it gets its
+    // own picture. The script can then hold that picture at a readable size
+    // while the sign is far away, and it draws no text to do it.
+    var label = sign.querySelector(".sign__label");
+    var er = enter ? enter.getBoundingClientRect() : null;
+    if (enter && er && er.width >= 1) {
+      if (!label) {
+        label = document.createElement("canvas");
+        label.className = "sign__label";
+        label.setAttribute("aria-hidden", "true");
+        sign.appendChild(label);
+      }
+      var lw = Math.ceil(er.width / k) + 4;
+      var lh = Math.ceil(er.height / k) + 4;
+      label.style.display = "";
+      label.style.left = Math.round((er.left - box.left) / k) - 2 + "px";
+      label.style.top = Math.round((er.top - box.top) / k) - 2 + "px";
+      var lctx = fillCanvas(label, lw, lh, dpr);
+      drawText(lctx, enter, 2, 2, lw - 4, true);
+      enter.style.opacity = "0";
+      sign.__labelSize = parseFloat(window.getComputedStyle(enter).fontSize) || 10;
+    } else if (label) {
+      label.style.display = "none";
+      sign.__labelSize = 0;
+    }
+    sign.__label = label || null;
+
+    // Remembered, so a resize only draws a card that really changed size.
+    sign.__paint = width + "x" + height + "x" + (window.devicePixelRatio || 1);
   };
 
   var place = function () {
@@ -623,6 +672,22 @@
         }
         lastSign[i] = key;
       }
+
+      // A far sign draws its "Enter" label very small. The label picture
+      // grows (up to 1.7×) while the sign is far away, so the words stay
+      // readable, and it returns to its own size as the sign arrives. This
+      // is a picture, so no text is drawn again.
+      var label = signs[i].__label;
+      if (label && signs[i].__labelSize) {
+        // The label picture grows from its left edge, so the words stay
+        // where they are and only get bigger.
+        var boost = Math.min(1.7, Math.max(1, 8 / (signs[i].__labelSize * scale)));
+        boost = Math.max(1, Math.round(boost * 50) / 50);
+        if (boost !== lastBoost[i]) {
+          label.style.transform = boost === 1 ? "" : "scale(" + boost.toFixed(2) + ")";
+          lastBoost[i] = boost;
+        }
+      }
     }
 
     var dash = Math.round(travel % 172);
@@ -704,9 +769,26 @@
       speed = Math.min(1500, speed + Math.abs(event.deltaY) * 1.8);
     }, { passive: true });
 
+    // A new window width, a turned phone or a zoom change lays the cards out
+    // at a new size. Every picture is then drawn again, or the text is left
+    // at the old size and no longer fits its card. The redraw waits for the
+    // layout to settle, so a drag of the window edge does not redraw on every
+    // step. A card whose size did not change is left as it is.
+    var repaintTimer = 0;
+    var repaint = function () {
+      for (var i = 0; i < signs.length; i++) {
+        var size = signs[i].offsetWidth + "x" + signs[i].offsetHeight + "x" +
+          (window.devicePixelRatio || 1);
+        if (signs[i].__paint !== size) paintSign(signs[i]);
+      }
+      place();
+    };
+
     window.addEventListener("resize", function () {
       setTop();
       place();
+      window.clearTimeout(repaintTimer);
+      repaintTimer = window.setTimeout(repaint, 140);
     });
 
     // Coming back with the Back button: the turn must be undone, or the

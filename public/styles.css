@@ -5764,3 +5764,13 @@ a:focus-visible { outline-color: var(--accent); }
 
 /* Signs always stack by depth, never by the order they sit in the page */
 .street__signs .stop__sign { z-index: 1; }
+
+/* The "Enter ↗" label has its own picture, because it is the smallest
+   line on the card. The script grows that picture a little while the sign
+   is far away, so the words stay readable at a distance. */
+.sign__label {
+  position: absolute;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
+}
