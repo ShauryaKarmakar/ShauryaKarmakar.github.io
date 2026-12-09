@@ -48,12 +48,12 @@
   <section class="page-head">
     <div class="hero__meta reveal">
       <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Section 06 · Portfolio evidence</p>
-      <p class="eyebrow hero__meta-right">Four projects · 2022–2026</p>
+      <p class="eyebrow hero__meta-right">Five projects · 2022–2026</p>
     </div>
 
     <h1>Selected work</h1>
 
-    <p class="lede">Three hardware prototypes and one deployed software system. Each write-up states the result, the engineering decisions behind it, and the evidence that is still missing.</p>
+    <p class="lede">Four hardware builds and one deployed software system. Each write-up states the result, the engineering decisions behind it, and the evidence that is still missing.</p>
     <p class="body">This is the evidence behind the rest of the portfolio: the projects the skills, values and reflections on the other pages are drawn from, kept in full rather than summarised.</p>
 
     <ol class="index reveal" aria-label="Projects in this portfolio">
@@ -67,8 +67,17 @@
         </a>
       </li>
       <li>
-        <a href="#p1">
+        <a href="#p5">
           <span class="index__num">02</span>
+          <span class="index__title">RBR-1 Agricultural Rover</span>
+          <span class="index__tag">Robotics · ROS2 · published</span>
+          <span class="index__year">2024</span>
+          <span class="index__arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="#p1">
+          <span class="index__num">03</span>
           <span class="index__title">Drowsy Driver Alert System</span>
           <span class="index__tag">Computer vision · edge deployment</span>
           <span class="index__year">2023–2025</span>
@@ -77,7 +86,7 @@
       </li>
       <li>
         <a href="#p3">
-          <span class="index__num">03</span>
+          <span class="index__num">04</span>
           <span class="index__title">Waste Bin Dehydrator</span>
           <span class="index__tag">Control systems · fabrication</span>
           <span class="index__year">2022–2023</span>
@@ -86,7 +95,7 @@
       </li>
       <li>
         <a href="#p4">
-          <span class="index__num">04</span>
+          <span class="index__num">05</span>
           <span class="index__title">UniBudget</span>
           <span class="index__tag">Full-stack · cloud deployment</span>
           <span class="index__year">2026</span>
@@ -130,7 +139,7 @@
     <div class="section-head">
       <span class="section-head__num">Section 06 · Projects</span>
       <h2>Four builds, in full</h2>
-      <p class="section-head__note">Neurosole first, then the two earlier hardware builds, then the newest software system. Each case study states the problem, the build, the result, and the evidence that is still missing.</p>
+      <p class="section-head__note">Neurosole first, then the rover, then the two earlier hardware builds, then the newest software system. Each case study states the problem, the build, the result, and the evidence that is still missing.</p>
     </div>
   </section>
 
@@ -318,9 +327,140 @@
 
     <!-- ── PROJECT 03 ── -->
   </section>
-  <section class="project-section" id="p1" aria-labelledby="p1-title">
+  <section class="project-section" id="p5" aria-labelledby="p5-title">
     <header class="project-band">
       <p class="project-band__num">02</p>
+      <h3 class="project-band__title" id="p5-title">RBR-1 Agricultural Rover</h3>
+      <p class="project-band__meta">2024 · Robotics · ROS2 · published</p>
+      <p class="project-band__award"><span>Recognition</span>Published in the <em>International Journal of Advanced Research</em>, 13(10), October 2025, pages 187–196 (DOI 10.21474/IJAR01/21903). Four authors; I am the fourth.</p>
+    </header>
+
+<article class="project">
+      <div class="project__aside">
+        <p class="project__sub">A six-wheel rover that maps a field and follows a path, built by a team of four</p>
+
+        <ul class="chips" aria-label="Platform and stack">
+          <li>Raspberry Pi 5</li>
+          <li>ROS2</li>
+          <li>RPLIDAR S2</li>
+          <li>RTK-GPS</li>
+          <li>6-DOF arm</li>
+          <li>24 V drive</li>
+        </ul>
+
+        <figure class="diagram">
+          <div class="diagram__frame">
+            <svg viewBox="0 0 300 250" role="img" aria-label="Diagram: a LiDAR scanner and an RTK-GPS receiver feed a Raspberry Pi 5 running ROS2, which sends drive commands through three motor drivers to six 24 volt motors and sends arm commands to an ESP32 that drives the six-axis arm.">
+              <defs>
+                <marker id="ar5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <g class="d-box">
+                <rect x="0" y="4" width="140" height="34" rx="2"/>
+                <text x="70" y="19" text-anchor="middle" class="d-t1">RPLIDAR S2</text>
+                <text x="70" y="31" text-anchor="middle" class="d-t2">360° scan</text>
+
+                <rect x="160" y="4" width="140" height="34" rx="2"/>
+                <text x="230" y="19" text-anchor="middle" class="d-t1">RTK-GPS</text>
+                <text x="230" y="31" text-anchor="middle" class="d-t2">centimetre fix</text>
+
+                <rect x="40" y="74" width="220" height="44" rx="2"/>
+                <text x="150" y="92" text-anchor="middle" class="d-t1">Raspberry Pi 5 · ROS2</text>
+                <text x="150" y="106" text-anchor="middle" class="d-t2">SLAM · fusion · path</text>
+
+                <rect x="0" y="152" width="140" height="48" rx="2"/>
+                <text x="70" y="170" text-anchor="middle" class="d-t1">3× MDDS30</text>
+                <text x="70" y="184" text-anchor="middle" class="d-t2">six 24 V motors</text>
+
+                <rect x="160" y="152" width="140" height="48" rx="2"/>
+                <text x="230" y="170" text-anchor="middle" class="d-t1">ESP32 → arm</text>
+                <text x="230" y="184" text-anchor="middle" class="d-t2">6-DOF, 2.5 kg</text>
+              </g>
+              <g class="d-line">
+                <path d="M70 38 L70 60 L150 60 L150 74" marker-end="url(#ar5)"/>
+                <path d="M230 38 L230 60 L150 60" marker-end="url(#ar5)"/>
+                <path d="M110 118 L110 135 L70 135 L70 152" marker-end="url(#ar5)"/>
+                <path d="M190 118 L190 135 L230 135 L230 152" marker-end="url(#ar5)"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Sensor input, one computer, two outputs: the drive and the arm. Schematic drawn from the paper's system description.</figcaption>
+        </figure>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">Farm robots that work at field scale cost more than a small farm can spend. RBR-1 is a six-wheel rover that maps the ground with LiDAR, follows a centimetre-level GPS path and carries a swappable arm, built for about US$2,200.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Payload carried on farmland</dt>
+            <dd>26 kg</dd>
+          </div>
+          <div>
+            <dt>Runtime on one charge</dt>
+            <dd>5.2h</dd>
+          </div>
+          <div>
+            <dt>Arm load capacity</dt>
+            <dd>2.5 kg</dd>
+          </div>
+          <div>
+            <dt>Build cost</dt>
+            <dd>~US$2,200</dd>
+          </div>
+        </dl>
+
+        <p class="body">The chassis is aluminium square tube on a rocker-bogie suspension, so all six wheels keep contact on ploughed ground. Six 24 V brushed motors run through three Cytron MDDS30 dual-channel drivers. A Raspberry Pi 5 runs ROS2 for SLAM, sensor fusion and path following, with an RPLIDAR S2 for the map, a u-blox NEO-M8N with RTK for position, a camera, and ultrasonic and soil sensors on plug-in ports. Power comes from a 24 V 40 Ah LiFePO4 pack of about 960 Wh, mounted low. The arm has six degrees of freedom on a 360° base, quick-release end-effectors for gripping, spraying, planting and sampling, and a 12 L tank.</p>
+
+        <dl class="facts">
+          <div><dt>Chassis</dt><dd>Aluminium square tube, six wheels, rocker-bogie suspension</dd></div>
+          <div><dt>Drive</dt><dd>Six 24 V brushed DC motors, three Cytron MDDS30 dual-channel drivers, encoders</dd></div>
+          <div><dt>Compute</dt><dd>Raspberry Pi 5 (8 GB) running ROS2; ESP32 and PCA9685 for the arm</dd></div>
+          <div><dt>Sensing</dt><dd>RPLIDAR S2, u-blox NEO-M8N with RTK, camera, ultrasonic and soil sensors</dd></div>
+          <div><dt>Arm</dt><dd>6-DOF on a 360° base, 2.5 kg load, swappable gripper, sprayer, planter and probe</dd></div>
+          <div><dt>Power</dt><dd>24 V 40 Ah LiFePO4, about 960 Wh, with BMS and fused distribution</dd></div>
+        </dl>
+
+        <div class="block">
+          <h4>My part in the team</h4>
+          <p class="body">Four of us built RBR-1 as 12th-grade students at The Agrinnovators Club in Mumbai. Deev Mehta led the design, built the mechanical and electrical systems and wrote the paper. Satyamedh Hulyalkar designed and built the wheels and much of the software. Kavish Gupta assembled the arm. I worked on the early software: I wrote parts of the code framework for the arm module and tried GPS data handling for navigation. My work was in the first stage of joining hardware to software, not the whole system.</p>
+        </div>
+
+        <div class="block">
+          <h4>Trial results</h4>
+          <div class="evidence">
+            <div class="evidence__row">
+              <span class="evidence__key">Paved track</span>
+              <p>Lateral deviation under 20 cm, about 5 hours of runtime, and a mean arm placement error of 5 cm over 10 repetitions.</p>
+            </div>
+            <div class="evidence__row">
+              <span class="evidence__key">Farmland</span>
+              <p>Runtime fell to about 4 hours on loose soil. Path deviation rose to 20–35 cm, while the LiDAR map held to within 5 cm. The rover carried up to 26 kg without losing steering control.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block block--split">
+          <h4>What was hard</h4>
+          <ul class="points points--plain">
+            <li><strong>Wheels slipping on damp soil.</strong> Traction loss pushed the rover off its path. The team changed the motor torque and the wheel tread.</li>
+            <li><strong>Gripping uneven objects.</strong> The gripper failed on shapes that were not regular. The fix was a force-adaptation step in the control software.</li>
+            <li><strong>Dust and heat.</strong> Dust disturbed the LiDAR in two runs, and two runs showed overheating or a voltage drop.</li>
+          </ul>
+        </div>
+
+        <aside class="callout">
+          <span class="callout__label">Evidence &amp; scope</span>
+          <p>These numbers come from the team's own field trials, as reported in the paper. No independent test repeated them. The paper gives the payload as 20 kg in the abstract and 26 kg in the farmland results, and I have kept both figures rather than pick one. There is no crop-yield, energy-per-hectare or cost-per-season data, and the rover is a prototype, not a product. IJAR is a general open-access journal, not a robotics venue.</p>
+        </aside>
+      </div>
+    </article>
+  </section>
+
+  <section class="project-section" id="p1" aria-labelledby="p1-title">
+    <header class="project-band">
+      <p class="project-band__num">03</p>
       <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
       <p class="project-band__meta">2023–2025 · Computer vision · edge deployment</p>
       <p class="project-band__award"><span>Recognition</span>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
@@ -451,7 +591,7 @@
   </section>
   <section class="project-section" id="p3" aria-labelledby="p3-title">
     <header class="project-band">
-      <p class="project-band__num">03</p>
+      <p class="project-band__num">04</p>
       <h3 class="project-band__title" id="p3-title">Waste Bin Dehydrator</h3>
       <p class="project-band__meta">2022–2023 · Control systems · fabrication</p>
       <p class="project-band__award"><span>Recognition</span>ATL Marathon 2022–23 entry — Atal Innovation Mission, Government of India, Environment &amp; Sustainability theme.</p>
@@ -604,7 +744,7 @@
   </section>
   <section class="project-section" id="p4" aria-labelledby="p4-title">
     <header class="project-band">
-      <p class="project-band__num">04</p>
+      <p class="project-band__num">05</p>
       <h3 class="project-band__title" id="p4-title">UniBudget</h3>
       <p class="project-band__meta">2026 · Full-stack · cloud deployment</p>
     </header>
@@ -821,6 +961,11 @@
     </div>
 
     <ul class="recognition">
+      <li class="recognition__item reveal">
+        <span class="recognition__year">2025</span>
+        <h3>IJAR publication — RBR-1 rover</h3>
+        <p>Co-author of “RBR-1: Design and Development of a Multi-Purpose Autonomous Rover with Modular Arm, SLAM-Based Navigation, and Integrated Sensor Systems for Smart Agriculture”, <em>International Journal of Advanced Research</em> 13(10), October 2025, pages 187–196.</p>
+      </li>
       <li class="recognition__item reveal">
         <span class="recognition__year">2023</span>
         <h3>INSPIRE–MANAK award</h3>
