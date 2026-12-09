@@ -509,18 +509,16 @@
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
       var side = (i % 2 === 0) ? -sideSpan : sideSpan;
 
-      // The scale is rounded to steps of 0.02. A new scale value makes the
-      // browser draw the box and its text again, so a value that changed
-      // every frame cost a full redraw each frame. Steps of 0.02 cannot be
-      // seen. The position is kept at half-pixel steps, so the box still
-      // slides, and a slide alone is cheap: the drawn box is reused.
-      var snapped = Math.round(scale * 50) / 50;
+      // The growth moves in steps of 0.001, which is less than half a pixel
+      // of the box. Steps of 2% were easy to see as a jump, and the three
+      // decimals below hold the value there.
+      var snapped = Math.round(scale * 1000) / 1000;
 
       // The sign stands on the road at its own intersection, so its base
       // follows the road surface and it grows upward as it comes closer.
       var x = Math.round((midX + side * scale) * 2) / 2;
       var y = Math.round((horizon + 170 * scale) * 2) / 2;
-      var s = snapped.toFixed(2);
+      var s = snapped.toFixed(3);
       var o = signVisible.toFixed(2);
       var key = x + ":" + y + ":" + s + ":" + o;
 
@@ -604,7 +602,7 @@
     // A wheel nudge speeds the street up for a moment, then it eases back.
     // The street only ever moves forward, whichever way the wheel turns.
     window.addEventListener("wheel", function (event) {
-      speed = Math.min(1100, speed + Math.abs(event.deltaY) * 0.9);
+      speed = Math.min(1500, speed + Math.abs(event.deltaY) * 1.8);
     }, { passive: true });
 
     window.addEventListener("resize", function () {
