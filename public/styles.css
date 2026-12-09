@@ -5322,6 +5322,7 @@ main.journey { padding: 0; }
   box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.85);
   will-change: auto;
   backface-visibility: hidden;
+  contain: layout style;
 }
 
 /* Only the sign that is on screen gets its own layer */
