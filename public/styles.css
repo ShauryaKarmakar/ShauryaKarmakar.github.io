@@ -4872,3 +4872,6 @@ main.journey { padding: 0; }
   .project-band__title { font-size: clamp(28px, 7vw, 40px); }
   .project-band__award { font-size: 13px; }
 }
+
+/* A single photograph gets the full width of the evidence column */
+.project .shots--one { grid-template-columns: minmax(0, 1fr); }
