@@ -418,6 +418,13 @@
   var lastFrame = 0;
   var entering = false;
 
+  // Last values written, so a frame only touches the DOM when something
+  // actually changed. This keeps the animation cheap.
+  var lastZ = [];
+  var lastSign = [];
+  var lastHide = [];
+  var lastDash = -1;
+
   var place = function () {
     var phase = ((travel % PERIOD) + PERIOD) % PERIOD;
     var midX = window.innerWidth / 2;
@@ -427,28 +434,50 @@
       // Travel grows for ever, so every stop comes towards the reader and
       // then recycles far away: the street only ever moves forward.
       var z = NEAR - PERIOD + ((phase + i * SPACING) % PERIOD);
+      var zr = Math.round(z / 6) * 6;          // 6 px steps are invisible
 
-      stops[i].style.setProperty("--z", Math.round(z));
+      if (zr !== lastZ[i]) {
+        stops[i].style.setProperty("--z", zr);
+        lastZ[i] = zr;
+      }
+
+      // A stop that has faded out is not painted at all.
+      var hide = z < -4600;
+      if (hide !== lastHide[i]) {
+        stops[i].style.visibility = hide ? "hidden" : "visible";
+        lastHide[i] = hide;
+      }
 
       var visible = 1;
       if (z < -5400) visible = Math.max(0, 1 - (-z - 5400) / 1600);
       if (z > -520) visible = Math.max(0, 1 - (z + 520) / 640);
 
       var scale = PERSPECTIVE / (PERSPECTIVE - z);
-      var sign = signs[i];
       var side = (i % 2 === 0) ? -SIDE : SIDE;
 
       // The sign stands on the road at its own intersection, so its base
       // follows the road surface and it grows upward as it comes closer.
-      sign.style.left = Math.round(midX + side * scale) + "px";
-      sign.style.top = Math.round(horizon + 170 * scale) + "px";
-      sign.style.transform = "translate(-50%, -100%) scale(" + scale.toFixed(3) + ")";
-      sign.style.opacity = visible.toFixed(3);
-      sign.style.zIndex = String(Math.round(1000 + z));
-      sign.style.pointerEvents = visible < 0.06 ? "none" : "auto";
+      var x = Math.round(midX + side * scale);
+      var y = Math.round(horizon + 170 * scale);
+      var s = scale.toFixed(2);
+      var o = visible.toFixed(2);
+      var key = x + ":" + y + ":" + s + ":" + o;
+
+      if (key !== lastSign[i]) {
+        var sign = signs[i];
+        sign.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%, -100%) scale(" + s + ")";
+        sign.style.opacity = o;
+        sign.style.zIndex = String(Math.round(1000 + z));
+        sign.style.pointerEvents = visible < 0.06 ? "none" : "auto";
+        lastSign[i] = key;
+      }
     }
 
-    if (road) road.style.setProperty("--dash-y", Math.round(travel % 228) + "px");
+    var dash = Math.round(travel % 228);
+    if (road && dash !== lastDash) {
+      road.style.setProperty("--dash-y", dash + "px");
+      lastDash = dash;
+    }
   };
 
   if (still) {
