@@ -4765,3 +4765,42 @@ main.journey { padding: 0; }
 
   .matrix tbody tr:nth-child(even) td { background: transparent; }
 }
+
+/* ============================================================
+   Work page — projects and recognition as two halves
+   ============================================================ */
+
+.page-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 28px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-jump a {
+  color: var(--ink-3);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.page-jump a:hover,
+.page-jump a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.section--recognition {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: clamp(46px, 6vw, 84px);
+  background: linear-gradient(180deg, rgba(81, 137, 255, 0.055), transparent 260px);
+}
+
+@media (max-width: 560px) {
+  .page-jump { gap: 8px 14px; font-size: 9.5px; }
+}
