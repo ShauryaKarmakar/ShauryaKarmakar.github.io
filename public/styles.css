@@ -5580,3 +5580,187 @@ main.journey { padding: 0; }
               0 16px 30px -16px rgba(0, 0, 0, 0.9),
               0 0 26px -8px rgba(86, 232, 255, 0.55);
 }
+
+/* ── One box in front, never a box behind it ──────────────
+   The card was 93% solid, so the faint sign further down the street
+   showed through it. The card is now solid. The script also gives the
+   nearer sign the higher stacking order. */
+
+.street__signs .stop__sign {
+  background: #1a092c;
+}
+
+.street__signs .stop__sign:hover,
+.street__signs .stop__sign:focus-visible {
+  background: #280d40;
+}
+
+/* The text is a bitmap inside the card, drawn at full size by the script.
+   It takes no clicks and it is never laid out again. */
+.sign__bitmap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── The sun, sitting on the horizon ─────────────────────
+   Three things made it read as a sticker: it floated above the
+   horizon line, its stripes were solid plum instead of gaps to the
+   sky, and its colour ran flat pink from edge to edge. It now stands
+   on the horizon, the stripes are real gaps, and the colour runs from
+   warm white at the top to deep pink at the bottom, the way a low sun
+   looks over a violet sky. */
+
+.street__sky::before {
+  left: 50%;
+  top: 48%;
+  width: 236px;
+  height: 236px;
+  margin: 0 0 0 -118px;
+  transform: translateY(-100%);
+  background: linear-gradient(180deg,
+    #fff6cf 0%,
+    #ffd97e 18%,
+    #ffab63 40%,
+    #ff7a72 62%,
+    #ff4f8e 82%,
+    #f22a86 100%);
+  box-shadow: none;
+  filter: drop-shadow(0 0 70px rgba(255, 79, 142, 0.42));
+  -webkit-mask-image: repeating-linear-gradient(180deg,
+    #000 0 48%,
+    transparent 48% 51.5%,
+    #000 51.5% 57%,
+    transparent 57% 61.5%,
+    #000 61.5% 68.5%,
+    transparent 68.5% 74%,
+    #000 74% 82%,
+    transparent 82% 88.5%,
+    #000 88.5% 100%);
+  mask-image: repeating-linear-gradient(180deg,
+    #000 0 48%,
+    transparent 48% 51.5%,
+    #000 51.5% 57%,
+    transparent 57% 61.5%,
+    #000 61.5% 68.5%,
+    transparent 68.5% 74%,
+    #000 74% 82%,
+    transparent 82% 88.5%,
+    #000 88.5% 100%);
+}
+
+@media (max-width: 720px) {
+  .street__sky::before {
+    width: 156px;
+    height: 156px;
+    margin: 0 0 0 -78px;
+    filter: drop-shadow(0 0 44px rgba(255, 79, 142, 0.4));
+  }
+}
+
+/* ============================================================
+   Retrowave, whole site
+   The street had the sunset; the other pages were still navy. All
+   pages now share one palette: deep violet paper, hot pink accent,
+   cyan as the second light. Light text on dark keeps the contrast
+   of every page.
+   ============================================================ */
+
+:root {
+  --paper: #0a0416;
+  --paper-2: #130726;
+  --paper-3: #1d0a32;
+  --ink: #fcf2ff;
+  --ink-2: #d9c6ea;
+  --ink-3: #a98fc0;
+  --rule: rgba(255, 111, 178, 0.17);
+  --rule-strong: rgba(255, 111, 178, 0.36);
+  --accent: #ff5fb0;
+  --accent-soft: rgba(255, 95, 176, 0.16);
+  --accent-2: #56e8ff;
+}
+
+html { background: var(--paper); }
+
+/* Violet sky above, deep violet below, with a low sun glow at the top */
+body::before {
+  background:
+    radial-gradient(780px 430px at 50% -14%, rgba(255, 79, 142, 0.26), transparent 72%),
+    radial-gradient(620px 380px at 90% 0%, rgba(86, 232, 255, 0.11), transparent 74%),
+    radial-gradient(900px 520px at 6% 4%, rgba(163, 72, 222, 0.17), transparent 76%),
+    linear-gradient(180deg, #170735 0%, #0c0420 46%, #07020f 100%);
+}
+
+.topbar {
+  background: rgba(12, 4, 26, 0.87);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1px 0 rgba(86, 232, 255, 0.07);
+}
+
+.topbar__id { color: var(--ink); }
+
+.dot,
+.eyebrow .pulse {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 95, 176, 0.9);
+}
+
+.eyebrow .pulse { animation-name: pulse-pink; }
+
+@keyframes pulse-pink {
+  0% { box-shadow: 0 0 0 0 rgba(255, 95, 176, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 95, 176, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 95, 176, 0); }
+}
+
+.topbar__progress {
+  background: linear-gradient(90deg, #ff5fb0, #a06bff 55%, #56e8ff);
+}
+
+.topbar__nav a:hover,
+.topbar__nav a:focus-visible { border-bottom-color: var(--accent); }
+
+.topbar__nav a.is-active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+  text-shadow: 0 0 14px rgba(255, 95, 176, 0.6);
+}
+
+/* Pink and cyan engineering grid behind the front door */
+.hero::before {
+  background-image:
+    linear-gradient(to right, rgba(255, 95, 176, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(86, 232, 255, 0.07) 1px, transparent 1px);
+}
+
+.index a:hover,
+.index a:focus-visible {
+  background: linear-gradient(90deg, rgba(255, 95, 176, 0.16), rgba(255, 95, 176, 0) 72%);
+}
+
+a:focus-visible { outline-color: var(--accent); }
+
+/* The two navigator buttons take the pink edge and the cyan glow */
+.pager a:hover,
+.pager a:focus-visible,
+.cv__download:hover,
+.cv__download:focus-visible {
+  border-color: rgba(255, 95, 176, 0.55);
+  box-shadow: 0 0 24px -12px rgba(86, 232, 255, 0.6);
+}
+
+.chips li {
+  border-color: var(--rule);
+  background: rgba(255, 95, 176, 0.06);
+}
+
+.footer { border-top: 1px solid var(--rule); }
+
+.chips li:hover {
+  border-color: rgba(255, 95, 176, 0.5);
+  background: rgba(255, 95, 176, 0.12);
+}
+
+/* Signs always stack by depth, never by the order they sit in the page */
+.street__signs .stop__sign { z-index: 1; }

@@ -444,6 +444,94 @@
   };
   setTop();
 
+  // A sign's text is drawn once into its own bitmap, at the size it has
+  // when it is closest. Growing the box then only scales that picture, so
+  // the browser never draws the text again while the sign travels. That is
+  // what removed the last step from the growth.
+  var wrapText = function (ctx, text, width) {
+    var words = text.split(" ");
+    var lines = [];
+    var line = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (line && ctx.measureText(test).width > width) {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  var paintSign = function (sign) {
+    var num = sign.querySelector(".stop__num");
+    var name = sign.querySelector(".stop__name");
+    var enter = sign.querySelector(".stop__enter");
+    if (!num || !name) return;
+
+    // The sign is already scaled to its place in the street, so the box it
+    // shows on screen is not the size it was laid out at. The bitmap is
+    // drawn at the laid-out size, and the ratio below puts the text back
+    // on the card at that size.
+    var box = sign.getBoundingClientRect();
+    var width = sign.offsetWidth;
+    var height = sign.offsetHeight;
+    if (box.width < 2 || box.height < 2 || !width || !height) return;
+    var k = box.width / width;
+
+    var canvas = sign.querySelector(".sign__bitmap");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.className = "sign__bitmap";
+      canvas.setAttribute("aria-hidden", "true");
+      sign.insertBefore(canvas, sign.firstChild);
+    }
+
+    // Twice the device pixels: the box is only ever drawn smaller than this.
+    var dpr = Math.min(3, (window.devicePixelRatio || 1) * 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.textBaseline = "alphabetic";
+
+    [num, name, enter].forEach(function (el) {
+      if (!el) return;
+      var text = el.textContent.trim();
+      var r = el.getBoundingClientRect();
+      if (!text || r.width < 1) return;
+
+      var cs = window.getComputedStyle(el);
+      if (cs.textTransform === "uppercase") text = text.toUpperCase();
+      var size = parseFloat(cs.fontSize);
+      var lh = parseFloat(cs.lineHeight);
+      if (!lh || lh < size) lh = size * 1.2;
+
+      ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      try {
+        ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+      } catch (err) { /* older browsers have no letter spacing */ }
+      ctx.fillStyle = cs.color;
+
+      var lines = wrapText(ctx, text, r.width / k + 0.5);
+      var left = (r.left - box.left) / k;
+      var top = (r.top - box.top) / k;
+      for (var i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], left, top + (lh - size) / 2 + size * 0.8 + i * lh);
+      }
+
+      // The text stays in the page for a screen reader and for the layout,
+      // but it is not painted any more: the picture above is what shows.
+      el.style.opacity = "0";
+    });
+  };
+
   var place = function () {
     var phase = ((travel % PERIOD) + PERIOD) % PERIOD;
     var midX = window.innerWidth / 2;
@@ -525,6 +613,9 @@
       if (key !== lastSign[i]) {
         var sign = signs[i];
         sign.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%, -100%) scale(" + s + ")";
+        // The nearer sign is always the one on top, so a sign far down the
+        // street can never paint over the box in front of it.
+        sign.style.zIndex = String(Math.round(snapped * 1000));
         sign.style.opacity = o;
         if (lastSign[i] === "off") {
           sign.style.pointerEvents = "auto";
@@ -552,6 +643,14 @@
         : "Six sections, one sign each. Pick one from the list.";
     }
   } else {
+    // Draw each sign's text once, then again when the fonts arrive.
+    signs.forEach(paintSign);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        signs.forEach(paintSign);
+      });
+    }
+
     place();
 
     var tick = function (now) {
