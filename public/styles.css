@@ -4876,6 +4876,34 @@ main.journey { padding: 0; }
 /* A single photograph gets the full width of the evidence column */
 .project .shots--one { grid-template-columns: minmax(0, 1fr); }
 
+/* Left column: the short summary and what the project won */
+
+.project__brief {
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.45vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.project__aside .award {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.project__aside .award p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* The schematic was drawn for a narrow column: keep it that size */
+.project__body .diagram { max-width: 430px; }
+
+.project__body .chips { margin-block: 18px 22px; }
+
 /* ── Street view: signs close enough to read ──────────────── */
 
 .street { perspective: 2400px; }

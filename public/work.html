@@ -105,7 +105,7 @@
     </ol>
 
     <p class="page-jump">
-      <a href="#work">Projects ↓</a>
+      <a href="#p2">Projects ↓</a>
       <a href="#skills">Skills matrix ↓</a>
       <a href="#recognition">Recognition ↓</a>
     </p>
@@ -135,25 +135,46 @@
   </section>
 
   <!-- ───────────────────────── WORK ───────────────────────── -->
-  <section id="work" class="section">
-    <div class="section-head">
-      <span class="section-head__num">Section 06 · Projects</span>
-      <h2>Four builds, in full</h2>
-      <p class="section-head__note">Neurosole first, then the rover, then the two earlier hardware builds, then the newest software system. Each case study states the problem, the build, the result, and the evidence that is still missing.</p>
-    </div>
-  </section>
-
   <section class="project-section" id="p2" aria-labelledby="p2-title">
     <header class="project-band">
       <p class="project-band__num">01</p>
       <h3 class="project-band__title" id="p2-title">Neurosole</h3>
       <p class="project-band__meta">2025 · Embedded systems · sensing</p>
-      <p class="project-band__award"><span>Recognition</span>US$4,000 Emergent Ventures grant (Mercatus Center, George Mason University) to build more prototypes for future clinical testing. Chandigarh, 2025.</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__sub">Smart wearable footwear designed to support the assessment and diagnosis of diabetic neuropathy</p>
+        <p class="project__brief">Smart wearable footwear designed to support the assessment and diagnosis of diabetic neuropathy</p>
+
+        <div class="award">
+          <span class="award__label">Recognition</span>
+          <p>US$4,000 Emergent Ventures grant (Mercatus Center, George Mason University) to build more prototypes for future clinical testing. Chandigarh, 2025.</p>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">Smart-footwear prototype exploring measurements that may be relevant to diabetic neuropathy assessment: plantar pressure, temperature, humidity and motion. An ESP32 collects the readings and transmits them over Wi-Fi to a Node-RED dashboard for real-time visualisation.</p>
+
+        <p class="body">Presenting these measurements together aims to give information that can inform future research into screening and assessment. Neurosole is not a standalone diagnostic device, and its readings do not guarantee a diagnosis.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Live dashboard channels</dt>
+            <dd>14</dd>
+          </div>
+          <div>
+            <dt>Pressure points in the shoe</dt>
+            <dd>04</dd>
+          </div>
+          <div>
+            <dt>Volunteers, prototype test</dt>
+            <dd>06</dd>
+          </div>
+          <div>
+            <dt>Continuous battery monitoring</dt>
+            <dd>2h30</dd>
+          </div>
+        </dl>
 
         <ul class="chips" aria-label="Platform and stack">
           <li>ESP32</li>
@@ -197,31 +218,6 @@
           </div>
           <figcaption>One microcontroller, three sensor families, fourteen dashboard channels. Schematic drawn from the written system description.</figcaption>
         </figure>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">Smart-footwear prototype exploring measurements that may be relevant to diabetic neuropathy assessment: plantar pressure, temperature, humidity and motion. An ESP32 collects the readings and transmits them over Wi-Fi to a Node-RED dashboard for real-time visualisation.</p>
-
-        <p class="body">Presenting these measurements together aims to give information that can inform future research into screening and assessment. Neurosole is not a standalone diagnostic device, and its readings do not guarantee a diagnosis.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Live dashboard channels</dt>
-            <dd>14</dd>
-          </div>
-          <div>
-            <dt>Pressure points in the shoe</dt>
-            <dd>04</dd>
-          </div>
-          <div>
-            <dt>Volunteers, prototype test</dt>
-            <dd>06</dd>
-          </div>
-          <div>
-            <dt>Continuous battery monitoring</dt>
-            <dd>2h30</dd>
-          </div>
-        </dl>
 
         <div class="shots shots--stack reveal">
           <figure class="shot">
@@ -332,12 +328,39 @@
       <p class="project-band__num">02</p>
       <h3 class="project-band__title" id="p5-title">RBR-1 Agricultural Rover</h3>
       <p class="project-band__meta">2024 · Robotics · ROS2 · published</p>
-      <p class="project-band__award"><span>Recognition</span>Published in the <em>International Journal of Advanced Research</em>, 13(10), October 2025, pages 187–196 (DOI 10.21474/IJAR01/21903). Four authors; I am the fourth.</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__sub">A six-wheel rover that maps a field and follows a path, built by a team of four</p>
+        <p class="project__brief">A six-wheel rover that maps a field and follows a path, built by a team of four</p>
+
+        <div class="award">
+          <span class="award__label">Recognition</span>
+          <p>Published in the <em>International Journal of Advanced Research</em>, 13(10), October 2025, pages 187–196 (DOI 10.21474/IJAR01/21903). Four authors; I am the fourth.</p>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">Farm robots that work at field scale cost more than a small farm can spend. RBR-1 is a six-wheel rover that maps the ground with LiDAR, follows a centimetre-level GPS path and carries a swappable arm, built for about US$2,200.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Payload carried on farmland</dt>
+            <dd>26 kg</dd>
+          </div>
+          <div>
+            <dt>Runtime on one charge</dt>
+            <dd>5.2h</dd>
+          </div>
+          <div>
+            <dt>Arm load capacity</dt>
+            <dd>2.5 kg</dd>
+          </div>
+          <div>
+            <dt>Build cost</dt>
+            <dd>~US$2,200</dd>
+          </div>
+        </dl>
 
         <ul class="chips" aria-label="Platform and stack">
           <li>Raspberry Pi 5</li>
@@ -387,29 +410,6 @@
           </div>
           <figcaption>Sensor input, one computer, two outputs: the drive and the arm. Schematic drawn from the paper's system description.</figcaption>
         </figure>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">Farm robots that work at field scale cost more than a small farm can spend. RBR-1 is a six-wheel rover that maps the ground with LiDAR, follows a centimetre-level GPS path and carries a swappable arm, built for about US$2,200.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Payload carried on farmland</dt>
-            <dd>26 kg</dd>
-          </div>
-          <div>
-            <dt>Runtime on one charge</dt>
-            <dd>5.2h</dd>
-          </div>
-          <div>
-            <dt>Arm load capacity</dt>
-            <dd>2.5 kg</dd>
-          </div>
-          <div>
-            <dt>Build cost</dt>
-            <dd>~US$2,200</dd>
-          </div>
-        </dl>
 
         <p class="body">The chassis is aluminium square tube on a rocker-bogie suspension, so all six wheels keep contact on ploughed ground. Six 24 V brushed motors run through three Cytron MDDS30 dual-channel drivers. A Raspberry Pi 5 runs ROS2 for SLAM, sensor fusion and path following, with an RPLIDAR S2 for the map, a u-blox NEO-M8N with RTK for position, a camera, and ultrasonic and soil sensors on plug-in ports. Power comes from a 24 V 40 Ah LiFePO4 pack of about 960 Wh, mounted low. The arm has six degrees of freedom on a 360° base, quick-release end-effectors for gripping, spraying, planting and sampling, and a 12 L tank.</p>
 
@@ -473,11 +473,40 @@
       <p class="project-band__num">03</p>
       <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
       <p class="project-band__meta">2023–2025 · Computer vision · edge deployment</p>
-      <p class="project-band__award"><span>Recognition</span>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
+        <p class="project__brief">A camera-and-speaker rig that watches for signs of driver fatigue, running on a Raspberry Pi</p>
+
+        <div class="award">
+          <span class="award__label">Recognition</span>
+          <p>INSPIRE–MANAK award, ₹10,000 (2023), an initiative of the Department of Science &amp; Technology, Government of India. Exhibited at the State Level Exhibition and Project Competition, Chandigarh, 5–8 August 2025.</p>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">A computer-vision prototype that detects signs of driver fatigue from a USB camera and plays an audible warning through an external speaker. Detection runs on the Raspberry&nbsp;Pi itself rather than sending images to the cloud.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Webcam images hand-labelled</dt>
+            <dd>100</dd>
+          </div>
+          <div>
+            <dt>Independent detection paths</dt>
+            <dd>02</dd>
+          </div>
+          <div>
+            <dt>Alert confidence threshold</dt>
+            <dd>40%</dd>
+          </div>
+          <div>
+            <dt>Accuracy, frame rate, latency</dt>
+            <dd class="figures__none">Not measured</dd>
+          </div>
+        </dl>
+
         <ul class="chips" aria-label="Platform and stack">
           <li>Raspberry Pi 4</li>
           <li>YOLOv5s</li>
@@ -527,29 +556,6 @@
           </div>
           <figcaption>Two independent detection paths share one decision stage. Schematic drawn from the written system description.</figcaption>
         </figure>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">A computer-vision prototype that detects signs of driver fatigue from a USB camera and plays an audible warning through an external speaker. Detection runs on the Raspberry&nbsp;Pi itself rather than sending images to the cloud.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Webcam images hand-labelled</dt>
-            <dd>100</dd>
-          </div>
-          <div>
-            <dt>Independent detection paths</dt>
-            <dd>02</dd>
-          </div>
-          <div>
-            <dt>Alert confidence threshold</dt>
-            <dd>40%</dd>
-          </div>
-          <div>
-            <dt>Accuracy, frame rate, latency</dt>
-            <dd class="figures__none">Not measured</dd>
-          </div>
-        </dl>
 
         <div class="shots shots--single reveal">
           <figure class="shot">
@@ -604,12 +610,39 @@
       <p class="project-band__num">04</p>
       <h3 class="project-band__title" id="p3-title">Waste Bin Dehydrator</h3>
       <p class="project-band__meta">2022–2023 · Control systems · fabrication</p>
-      <p class="project-band__award"><span>Recognition</span>ATL Marathon 2022–23 entry — Atal Innovation Mission, Government of India, Environment &amp; Sustainability theme.</p>
     </header>
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__sub">An Arduino-controlled dryer for wet kitchen waste</p>
+        <p class="project__brief">An Arduino-controlled dryer for wet kitchen waste</p>
+
+        <div class="award">
+          <span class="award__label">Recognition</span>
+          <p>ATL Marathon 2022–23 entry — Atal Innovation Mission, Government of India, Environment &amp; Sustainability theme.</p>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">Wet waste rots fast, and rotting waste is what makes street dumps and landfills such as Ghazipur and Okhla on the outskirts of New Delhi smell and harm the people near them. I built a household-sized insulated chamber that dries kitchen waste before it can rot.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Drying trial on kitchen waste</dt>
+            <dd>~6h</dd>
+          </div>
+          <div>
+            <dt>Chamber rise in ~7 minutes</dt>
+            <dd>+4.8°C</dd>
+          </div>
+          <div>
+            <dt>Switched loads: heater and fan</dt>
+            <dd>02</dd>
+          </div>
+          <div>
+            <dt>Moisture loss by weight</dt>
+            <dd class="figures__none">Not measured</dd>
+          </div>
+        </dl>
 
         <ul class="chips" aria-label="Platform and stack">
           <li>Arduino Uno</li>
@@ -658,29 +691,6 @@
           </div>
           <figcaption>Sensor input, one controller, two switched loads. Schematic drawn from the written system description.</figcaption>
         </figure>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">Wet waste rots fast, and rotting waste is what makes street dumps and landfills such as Ghazipur and Okhla on the outskirts of New Delhi smell and harm the people near them. I built a household-sized insulated chamber that dries kitchen waste before it can rot.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Drying trial on kitchen waste</dt>
-            <dd>~6h</dd>
-          </div>
-          <div>
-            <dt>Chamber rise in ~7 minutes</dt>
-            <dd>+4.8°C</dd>
-          </div>
-          <div>
-            <dt>Switched loads: heater and fan</dt>
-            <dd>02</dd>
-          </div>
-          <div>
-            <dt>Moisture loss by weight</dt>
-            <dd class="figures__none">Not measured</dd>
-          </div>
-        </dl>
 
         <div class="shots reveal">
           <figure class="shot">
@@ -761,7 +771,37 @@
 
 <article class="project">
       <div class="project__aside">
-        <p class="project__sub">A student budgeting web app: log spending by category and see what is left for the month</p>
+        <p class="project__brief">A student budgeting web app: log spending by category and see what is left for the month</p>
+
+        <div class="award">
+          <span class="award__label">Recognition</span>
+          <p>No award for this project. It was a University of Limerick CS4421 course build, and its eleven architecture decision records are the evidence.</p>
+        </div>
+      </div>
+
+      <div class="project__body">
+        <p class="lede">A student budgeting web app: log spending by category and see what is left for the month. Accounts are per-user, so it renders personalised pages at request time, keeps its data in PostgreSQL, and ships through a pipeline that was drilled rather than merely described.</p>
+
+        <p class="body">It began as a static Astro build on S3 and CloudFront. Static hosting is cheap and fast, and it cannot run sessions, per-user queries or a health endpoint — so the application moved to server-rendered Astro in a container while the blog stayed a separate static build. That split, two artefacts from one repository, is the spine of the whole design.</p>
+
+        <dl class="figures">
+          <div>
+            <dt>Vitest tests across 33 files</dt>
+            <dd>306</dd>
+          </div>
+          <div>
+            <dt>Architecture decision records</dt>
+            <dd>11</dd>
+          </div>
+          <div>
+            <dt>Automatic rollback in drill run 2</dt>
+            <dd>3m10s</dd>
+          </div>
+          <div>
+            <dt>CloudWatch alarms deployed</dt>
+            <dd>05</dd>
+          </div>
+        </dl>
 
         <ul class="chips" aria-label="Platform and stack">
           <li>Astro</li>
@@ -771,11 +811,6 @@
           <li>ECS Fargate</li>
           <li>GitHub Actions</li>
         </ul>
-
-        <div class="award">
-          <span class="award__label">Status</span>
-          <p>Repository public; deployed environment retired. The blog's CloudFront domain no longer resolves (checked November 2026). The code, eleven ADRs and the drill evidence remain.</p>
-        </div>
 
         <figure class="diagram">
           <div class="diagram__frame">
@@ -814,31 +849,11 @@
           </div>
           <figcaption>Request path from the ADRs: browser → CloudFront → private ALB → server-rendered container → PostgreSQL. Liveness and readiness answer different questions; the blog is a separate static artefact (dashed).</figcaption>
         </figure>
-      </div>
 
-      <div class="project__body">
-        <p class="lede">A student budgeting web app: log spending by category and see what is left for the month. Accounts are per-user, so it renders personalised pages at request time, keeps its data in PostgreSQL, and ships through a pipeline that was drilled rather than merely described.</p>
-
-        <p class="body">It began as a static Astro build on S3 and CloudFront. Static hosting is cheap and fast, and it cannot run sessions, per-user queries or a health endpoint — so the application moved to server-rendered Astro in a container while the blog stayed a separate static build. That split, two artefacts from one repository, is the spine of the whole design.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Vitest tests across 33 files</dt>
-            <dd>306</dd>
-          </div>
-          <div>
-            <dt>Architecture decision records</dt>
-            <dd>11</dd>
-          </div>
-          <div>
-            <dt>Automatic rollback in drill run 2</dt>
-            <dd>3m10s</dd>
-          </div>
-          <div>
-            <dt>CloudWatch alarms deployed</dt>
-            <dd>05</dd>
-          </div>
-        </dl>
+        <div class="award">
+          <span class="award__label">Status</span>
+          <p>Repository public; deployed environment retired. The blog's CloudFront domain no longer resolves (checked November 2026). The code, eleven ADRs and the drill evidence remain.</p>
+        </div>
 
         <dl class="facts">
           <div><dt>Application</dt><dd>Astro with the <em>@astrojs/node</em> standalone adapter, server-rendered per request; PostgreSQL for users, sessions, transactions and budgets</dd></div>
