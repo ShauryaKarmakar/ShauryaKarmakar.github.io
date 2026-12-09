@@ -15,12 +15,16 @@
 
     if (reduce) {
       root.classList.remove("nav-arrive");
+      root.style.backgroundColor = "";
     } else {
-      // Two frames: the violet is on screen for a moment, then the page
-      // fades up over it.
+      // Two frames: the cover is on screen and the page is painted under it,
+      // then the cover lifts and the page is simply there.
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
           root.classList.add("nav-arrive-out");
+          // The cover is solid at this moment, so the colour from the head
+          // script can go without a flicker.
+          root.style.backgroundColor = "";
           window.setTimeout(function () {
             root.classList.remove("nav-arrive", "nav-arrive-out");
           }, 900);

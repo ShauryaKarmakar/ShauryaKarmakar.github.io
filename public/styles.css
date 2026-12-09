@@ -5766,33 +5766,53 @@ a:focus-visible { outline-color: var(--accent); }
 .street__signs .stop__sign { z-index: 1; }
 
 /* ── Arriving on a page ────────────────────────────────────
-   The page you left faded to the violet field. The new page starts
-   hidden, in the same violet, and fades up from it, so the move reads as
-   one change of light instead of a reload. A small script in the head of
-   each page sets the first class before the first paint. */
+   The page you left ended under the violet cover. The new page starts
+   under the very same cover, painted over it, so the two pages meet with
+   no change of colour at all. The cover then lifts and the page is simply
+   there. A small script in the head of each page sets the first class
+   before the first paint, and a colour as well, so even the first frame is
+   violet and never white. */
 
-html.nav-arrive body { opacity: 0; }
-
-html.nav-arrive-out body {
+html.nav-arrive::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  background: var(--veil-bg);
   opacity: 1;
-  transition: opacity 0.5s var(--ease-soft);
+  will-change: opacity;
 }
 
-/* The veil is the colour the next page fades up from, so its glow now
-   matches the pink light at the top of every page, not the old navy.
-   The hint below lets the browser fade it on its own, while the street
-   still has the main thread busy. */
+html.nav-arrive-out::before {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-soft);
+}
+
+/* One cover, used twice: by the veil on the page you leave, and by the
+   cover on the page you arrive at. The two must match to the pixel, so
+   they read from the same value. Its glow is the pink and violet light of
+   the retrowave palette, not the old navy. */
+:root {
+  --veil-bg:
+    radial-gradient(620px 420px at 50% 36%, rgba(255, 79, 142, 0.17), transparent 70%),
+    radial-gradient(520px 320px at 50% 0%, rgba(163, 72, 222, 0.14), transparent 74%),
+    var(--paper);
+}
+
 .veil {
   will-change: opacity;
   /* The veil used to fade its visibility too, and that held it hidden for
      the first half of the fade. The cover then seemed to start late. The
      cover is now visible at once and only its opacity animates. */
   transition: opacity 0.3s ease;
-  background:
-    radial-gradient(620px 420px at 50% 36%, rgba(255, 79, 142, 0.17), transparent 70%),
-    radial-gradient(520px 320px at 50% 0%, rgba(163, 72, 222, 0.14), transparent 74%),
-    var(--paper);
+  background: var(--veil-bg);
 }
+
+/* The name on the veil goes before the page opens, because the cover on the
+   next page has no name. Without this the words would vanish in one step. */
+.veil__mark { transition: opacity 0.26s ease; }
+.veil.is-on .veil__mark { opacity: 0; }
 
 /* The "Enter ↗" label has its own picture, because it is the smallest
    line on the card. The script grows that picture a little while the sign

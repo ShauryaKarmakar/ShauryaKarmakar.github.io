@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(sessionStorage.getItem("navfade")==="1"){document.documentElement.classList.add("nav-arrive");setTimeout(function(){document.documentElement.classList.remove("nav-arrive");},1500);}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("navfade")==="1"){var d=document.documentElement;d.classList.add("nav-arrive");d.style.backgroundColor="#060a14";setTimeout(function(){d.classList.remove("nav-arrive","nav-arrive-out");d.style.backgroundColor="";},1500);}}catch(e){}</script>
 <title>Street view — Shaurya Karmakar</title>
 <meta name="description" content="A street of six intersections, one for each section of the portfolio: profile, values, learning from others, industry, beyond the course and selected work.">
 <meta property="og:type" content="website">
