@@ -457,13 +457,8 @@
   var lastStopOpacity = [];
   var lastDash = -1;
 
-  // Debug frame counter: frames drawn each second, shown on the page.
-  var fpsEl = street.querySelector(".street__fps");
-  var fpsFrames = 0;
-  var fpsSince = 0;
-
-  // The top bar can take two lines on a phone, so the title and the
-  // counter start below its real height, not a guessed one.
+  // The top bar can take two lines on a phone, so the title starts
+  // below its real height, not a guessed one.
   var topbar = document.querySelector(".topbar");
   var setTop = function () {
     if (topbar) street.style.setProperty("--street-top", topbar.offsetHeight + "px");
@@ -763,19 +758,6 @@
           (50 - enterSide * 17 * e).toFixed(2) + "% 46%";
         if (sky) sky.style.transform =
           "translate3d(" + (enterSide * 70 * e).toFixed(1) + "px, 0, 0)";
-      }
-
-      if (fpsEl) {
-        fpsFrames++;
-        if (!fpsSince) fpsSince = now;
-        else if (now - fpsSince >= 500) {
-          var fps = Math.round((fpsFrames * 1000) / (now - fpsSince));
-          fpsEl.textContent = fps + " fps";
-          fpsEl.className = "street__fps" +
-            (fps >= 50 ? " is-smooth" : fps >= 30 ? " is-ok" : " is-slow");
-          fpsFrames = 0;
-          fpsSince = now;
-        }
       }
 
       window.requestAnimationFrame(tick);
