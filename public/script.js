@@ -275,9 +275,9 @@
         // lines themselves and cannot come loose from them.
         var lit = function (px, py, bright) {
           var g = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
-          g.addColorStop(0, "rgba(234, 253, 255, " + bright + ")");
-          g.addColorStop(0.3, "rgba(150, 243, 255, " + (bright * 0.62).toFixed(2) + ")");
-          g.addColorStop(0.65, "rgba(120, 238, 255, " + (bright * 0.25).toFixed(2) + ")");
+          g.addColorStop(0, "rgba(240, 254, 255, " + bright + ")");
+          g.addColorStop(0.3, "rgba(178, 250, 255, " + (bright * 0.75).toFixed(2) + ")");
+          g.addColorStop(0.65, "rgba(130, 240, 255, " + (bright * 0.34).toFixed(2) + ")");
           g.addColorStop(1, "rgba(120, 238, 255, 0)");
           return g;
         };
@@ -314,16 +314,19 @@
           if (!isNaN(px) && !isNaN(py) && px > -1000) {
             // The same two paths, stroked again with the light: a thin core
             // and a wider halo, both only where the cursor is.
-            ctx.lineWidth = 1;
+            // Thick and bright at the core, a wide band round it, and a
+            // soft bloom past that. All three are the same curves, so the
+            // thicker line is thicker on the grid line itself.
+            ctx.lineWidth = 2;
             ctx.strokeStyle = lit(px, py, 1);
             ctx.stroke(uprights);
             ctx.stroke(waves);
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = lit(px, py, 0.3);
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = lit(px, py, 0.46);
             ctx.stroke(uprights);
             ctx.stroke(waves);
-            ctx.lineWidth = 11;
-            ctx.strokeStyle = lit(px, py, 0.12);
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = lit(px, py, 0.18);
             ctx.stroke(uprights);
             ctx.stroke(waves);
           }
