@@ -2066,12 +2066,12 @@ body::after {
   background:
     radial-gradient(
       360px 360px at var(--px, 50%) var(--py, 32%),
-      rgba(81, 137, 255, 0.17),
+      rgba(255, 95, 176, 0.16),
       transparent 72%
     ),
     radial-gradient(
       780px 780px at var(--px, 50%) var(--py, 32%),
-      rgba(46, 197, 255, 0.06),
+      rgba(160, 107, 255, 0.09),
       transparent 74%
     );
 }
@@ -5874,6 +5874,10 @@ a:focus-visible { outline-color: var(--accent); }
   color: transparent;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 34px rgba(255, 95, 176, 0.35);
+  /* A pink copy and a cyan copy, a little off either side: the colour
+     split of the old video signal. Drawn from the shape of the letters,
+     so the white fill stays white. */
+  filter: drop-shadow(2px 0 0 rgba(255, 95, 176, 0.5)) drop-shadow(-2px 0 0 rgba(86, 232, 255, 0.45));
 }
 
 /* The italic slant belongs to that lettering. */
@@ -5894,7 +5898,9 @@ a:focus-visible { outline-color: var(--accent); }
 /* ── The engineering grid, flat behind every masthead ───────
    The street's road grid, without its depth. A plane tipped away under
    a masthead that is taller than the screen slides out of the frame, so
-   the grid stays flat here and the light of the palette does the rest. */
+   the grid stays flat here and the light of the palette does the rest.
+   The cells are 64px, the same as the grid that runs under the whole
+   page, so the two read as one room. */
 
 .page-head { position: relative; }
 
@@ -5909,21 +5915,21 @@ a:focus-visible { outline-color: var(--accent); }
   bottom: -10px;
   pointer-events: none;
   background-image:
-    radial-gradient(56% 64% at 30% 12%, rgba(255, 95, 176, 0.18), transparent 72%),
-    linear-gradient(to right, rgba(86, 232, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.12) 1px, transparent 1px);
-  background-size: auto, 88px 88px, 88px 88px;
-  -webkit-mask-image: radial-gradient(82% 76% at 46% 16%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(82% 76% at 46% 16%, #000 0%, transparent 78%);
+    radial-gradient(56% 64% at 30% 12%, rgba(255, 95, 176, 0.2), transparent 72%),
+    linear-gradient(to right, rgba(86, 232, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.26) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+  -webkit-mask-image: radial-gradient(90% 86% at 46% 16%, #000 0%, transparent 86%);
+  mask-image: radial-gradient(90% 86% at 46% 16%, #000 0%, transparent 86%);
 }
 
 /* The front door's grid is a little stronger than it was, so the page
    reads as the same place as the street. */
 .hero::before {
   background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.12) 1px, transparent 1px);
-  background-size: 88px 88px, 88px 88px;
+    linear-gradient(to right, rgba(86, 232, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.26) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
 }
 
 /* ── Scanlines and the dark edge of the tube ─────────────────
@@ -6054,4 +6060,92 @@ html:has(body.street-page)::after { display: none; }
 html {
   scrollbar-color: rgba(255, 95, 176, 0.75) #0a0416;
   scrollbar-width: thin;
+}
+
+/* ============================================================
+   Retrowave II - the grid under the whole page, and a burning horizon
+   One fixed layer sits behind all the content of every page. It holds
+   the page grid, and the grid slides a little against the cursor. A
+   brighter copy of the same grid is lit around the pointer, so the room
+   turns as you move. At the foot of the screen the horizon burns behind
+   slats of pink. It is all CSS, so not one word is added to a page.
+   ============================================================ */
+
+.grid-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.15) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
+  /* The offset grows with the distance from the middle of the window, in
+     the opposite direction, so the grid reads as a floor under the page. */
+  background-position:
+    calc((var(--px, 50vw) - 50vw) * -0.09)
+    calc((var(--py, 50vh) - 50vh) * -0.09);
+}
+
+/* The same grid, brighter, lit only around the pointer. Same cell size and
+   the same offset, so the lines meet exactly and only the light moves. */
+.grid-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(120, 244, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 122, 190, 0.46) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
+  background-position:
+    calc((var(--px, 50vw) - 50vw) * -0.09)
+    calc((var(--py, 50vh) - 50vh) * -0.09);
+  -webkit-mask-image: radial-gradient(300px 300px at var(--px, 50vw) var(--py, 50vh), #000 8%, transparent 76%);
+  mask-image: radial-gradient(300px 300px at var(--px, 50vw) var(--py, 50vh), #000 8%, transparent 76%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.has-pointer-light .grid-field::after { opacity: 1; }
+
+/* The horizon: a sun going down behind the slats, at the bottom of
+   every screen. It sits under the content, never over it. */
+.grid-field::before {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: min(34vh, 320px);
+  background-image:
+    repeating-linear-gradient(180deg,
+      rgba(255, 95, 176, 0.14) 0 1px,
+      transparent 1px 11px),
+    radial-gradient(68% 130% at 50% 128%,
+      rgba(255, 77, 158, 0.24) 0%,
+      rgba(150, 58, 190, 0.12) 46%,
+      transparent 72%);
+  -webkit-mask-image: linear-gradient(to top, #000 14%, transparent 88%);
+  mask-image: linear-gradient(to top, #000 14%, transparent 88%);
+}
+
+/* The street draws its own scene and keeps it clear. */
+html:has(body.street-page) .grid-field { display: none; }
+
+/* A neon edge along the bottom of the bar. */
+.topbar {
+  border-bottom-color: rgba(255, 95, 176, 0.32);
+  box-shadow: 0 1px 0 rgba(86, 232, 255, 0.2),
+              0 18px 44px -34px rgba(255, 95, 176, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-field::after { display: none; }
+  .grid-field {
+    background-position: 0 0;
+  }
+  .overture__name,
+  .hero__name,
+  .page-head h1 { filter: none; }
 }
