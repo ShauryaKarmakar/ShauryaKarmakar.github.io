@@ -225,10 +225,10 @@
 
     // The street draws its own scene and keeps the grid away.
     if (field && !document.body.classList.contains("street-page")) {
-      var RISE = 5;         // pixels above and below the rest
-      var WAVE = 1100;      // pixels from one crest to the next
-      var RATE = 1 / 14;    // crests that pass a point each second
-      var BANDS = 18;
+      var RISE = 14;        // pixels above and below the rest
+      var WAVE = 460;       // pixels from one crest to the next
+      var RATE = 1 / 6;     // crests that pass a point each second
+      var BANDS = 32;       // strips the grid is cut into, top to bottom
       var strips = [];
 
       var build = function () {
