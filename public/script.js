@@ -158,28 +158,28 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  // ── Grid slide ──────────────────────────────────────────────
-  // The page grid follows the cursor with a short ease, so the lines
-  // trail a moment behind the pointer instead of snapping to it. The CSS
-  // reads the two values and moves the grid layers. A window set to
-  // reduced motion, or a touch screen with no pointer, gets no slide:
-  // nothing is set for it, so the grids hold still.
+  // ── Grid wave ──────────────────────────────────────────────
+  // The wave of violet lines follows the cursor with a short ease, so it
+  // trails a moment behind the pointer instead of snapping to it. The CSS
+  // reads the two values and holds the wave there. A window set to reduced
+  // motion, or a touch screen with no pointer, gets no wave: nothing is
+  // set for it, so the grid stays plain.
   if (!reduce && window.matchMedia("(hover: hover)").matches) {
     var pointerX = window.innerWidth / 2;
     var pointerY = window.innerHeight / 2;
-    var slideX = pointerX;
-    var slideY = pointerY;
+    var waveX = pointerX;
+    var waveY = pointerY;
     var following = false;
     var seen = false;
 
-    var slide = function () {
-      slideX += (pointerX - slideX) * 0.14;
-      slideY += (pointerY - slideY) * 0.14;
-      root.style.setProperty("--px", Math.round(slideX) + "px");
-      root.style.setProperty("--py", Math.round(slideY) + "px");
+    var step = function () {
+      waveX += (pointerX - waveX) * 0.14;
+      waveY += (pointerY - waveY) * 0.14;
+      root.style.setProperty("--px", Math.round(waveX) + "px");
+      root.style.setProperty("--py", Math.round(waveY) + "px");
 
-      if (Math.abs(pointerX - slideX) > 0.5 || Math.abs(pointerY - slideY) > 0.5) {
-        window.requestAnimationFrame(slide);
+      if (Math.abs(pointerX - waveX) > 0.5 || Math.abs(pointerY - waveY) > 0.5) {
+        window.requestAnimationFrame(step);
       } else {
         following = false;
       }
@@ -190,19 +190,19 @@
       pointerY = event.clientY;
 
       if (!seen) {
-        // First sighting: start the grid at the cursor, so it is right even
+        // First sighting: put the wave at the cursor, so it is right even
         // in windows where animation frames are throttled.
         seen = true;
-        slideX = pointerX;
-        slideY = pointerY;
-        root.style.setProperty("--px", Math.round(slideX) + "px");
-        root.style.setProperty("--py", Math.round(slideY) + "px");
+        waveX = pointerX;
+        waveY = pointerY;
+        root.style.setProperty("--px", Math.round(waveX) + "px");
+        root.style.setProperty("--py", Math.round(waveY) + "px");
         return;
       }
 
       if (!following) {
         following = true;
-        window.requestAnimationFrame(slide);
+        window.requestAnimationFrame(step);
       }
     }, { passive: true });
   }

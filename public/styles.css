@@ -2055,15 +2055,6 @@ section[id] {
    There is no glow that follows the pointer now. The grid lines move
    instead; see Retrowave II at the foot of this file. */
 
-/* The engineering grid breathes very slowly behind the masthead */
-.hero::before {
-  animation: grid-breathe 14s ease-in-out infinite;
-}
-
-@keyframes grid-breathe {
-  0%, 100% { opacity: 0.7; }
-  50%      { opacity: 1; }
-}
 
 /* ── Section headings: words rise out of a mask ───────────── */
 
@@ -5873,42 +5864,9 @@ a:focus-visible { outline-color: var(--accent); }
                0 0 3px rgba(255, 214, 240, 0.45);
 }
 
-/* ── The engineering grid, flat behind every masthead ───────
-   The street's road grid, without its depth. A plane tipped away under
-   a masthead that is taller than the screen slides out of the frame, so
-   the grid stays flat here and the light of the palette does the rest.
-   The cells are 64px, the same as the grid that runs under the whole
-   page, so the two read as one room. */
-
-.page-head { position: relative; }
-
-.overture::before,
-.page-head::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -40px;
-  left: -6%;
-  right: -6%;
-  bottom: -10px;
-  pointer-events: none;
-  background-image:
-    radial-gradient(56% 64% at 30% 12%, rgba(255, 95, 176, 0.2), transparent 72%),
-    linear-gradient(to right, rgba(86, 232, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.26) 1px, transparent 1px);
-  background-size: auto, 64px 64px, 64px 64px;
-  -webkit-mask-image: radial-gradient(90% 86% at 46% 16%, #000 0%, transparent 86%);
-  mask-image: radial-gradient(90% 86% at 46% 16%, #000 0%, transparent 86%);
-}
-
-/* The front door's grid is a little stronger than it was, so the page
-   reads as the same place as the street. */
-.hero::before {
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.26) 1px, transparent 1px);
-  background-size: 64px 64px, 64px 64px;
-}
+/* ── No grid of its own behind the masthead ─────────────────
+   There is one set of lines on the site, the one under the whole page.
+   The masthead draws no second grid now, so the sheet stays one sheet. */
 
 /* ── Scanlines and the dark edge of the tube ─────────────────
    The television of the time, drawn over the whole site. It is one
@@ -6041,20 +5999,20 @@ html {
 }
 
 /* ============================================================
-   Retrowave II - grids that move with the cursor
-   One fixed layer sits behind all the content of every page. The grid
-   lines themselves are the parallax: they slide against the cursor, and
-   no glow follows the pointer any more. Under them lies a second grid,
-   laid flat and tipped away at the foot of every screen, and a sun goes
-   down behind slats on the horizon. It is all CSS, so not one word is
-   added to a page.
+   Retrowave II - one grid, and a wave under the cursor
+   The site draws one set of lines and no more: a 64px grid under the
+   whole page. Where the cursor goes, a round window of the same grid
+   opens over it. Inside that window the lines turn violet and take a
+   halo of their own, and the window is turned about the cursor, so the
+   lines meet the page lines exactly under the pointer and drift apart
+   with distance. That bend travels with the pointer: the sheet rolls
+   under it. The sun still goes down behind slats at the foot of the
+   screen. It is all CSS, so not one word is added to a page.
    ============================================================ */
 
 .grid-field {
   position: fixed;
-  /* The layer is wider than the window in every direction, so the grid
-     still covers the screen when it slides. */
-  inset: -120px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -6062,24 +6020,15 @@ html {
     linear-gradient(to right, rgba(86, 232, 255, 0.19) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 95, 176, 0.17) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px;
-  /* The slide is a move of the whole layer, not a redraw of its
-     background. The graphics card does it, so the page keeps its speed.
-     The offset grows with the distance from the middle of the window, in
-     the opposite direction. */
-  transform: translate3d(
-    calc((var(--px, 50vw) - 50vw) * -0.12),
-    calc((var(--py, 50vh) - 50vh) * -0.12),
-    0);
 }
 
-/* The horizon: a sun going down behind slats, under both grids. It
-   paints first, so the floor lies over its light. */
+/* The horizon: a sun going down behind slats, under the grid. */
 .grid-field::before {
   content: "";
   position: absolute;
-  left: -120px;
-  right: -120px;
-  bottom: -120px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: min(32vh, 300px);
   background-image:
     repeating-linear-gradient(180deg,
@@ -6091,67 +6040,79 @@ html {
       transparent 72%);
   -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 86%);
   mask-image: linear-gradient(to top, #000 12%, transparent 86%);
-  /* The horizon holds its place while the grids slide: this move undoes
-     the move of the layer above it. */
-  transform: translate3d(
-    calc((var(--px, 50vw) - 50vw) * 0.12),
-    calc((var(--py, 50vh) - 50vh) * 0.12),
-    0);
 }
 
-/* The road: the same grid laid flat and tipped away at the foot of the
-   screen. It slides harder than the page grid, so the two depths pull
-   apart as the cursor crosses the window. */
+/* The wave. A 460px window of the same grid, held at the cursor. The
+   four pictures are the two thin lines of the grid in violet, and two
+   soft bands set 3px back so the halo sits on the line and not around
+   it. Turning the window about its own middle keeps the middle in step
+   with the page grid; the lean and the size do the rest. */
 .grid-field::after {
   content: "";
   position: absolute;
-  left: -22%;
-  right: -22%;
-  bottom: -120px;
-  height: min(30vh, 260px);
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 380px;
   background-image:
-    linear-gradient(to right, rgba(255, 95, 176, 0.36) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(86, 232, 255, 0.26) 1px, transparent 1px);
-  background-size: 72px 72px, 72px 72px;
-  /* It slides harder than the page grid, so the two depths pull apart.
-     The layer above already moves by 0.12, so this move adds the rest. */
+    linear-gradient(to right, rgba(206, 146, 255, 1) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(206, 146, 255, 1) 1.5px, transparent 1.5px),
+    linear-gradient(to right,
+      rgba(148, 74, 255, 0) 0,
+      rgba(148, 74, 255, 0.55) 1px,
+      rgba(148, 74, 255, 0.45) 2.5px,
+      rgba(148, 74, 255, 0) 9px,
+      transparent 9px),
+    linear-gradient(to bottom,
+      rgba(148, 74, 255, 0) 0,
+      rgba(148, 74, 255, 0.55) 1px,
+      rgba(148, 74, 255, 0.45) 2.5px,
+      rgba(148, 74, 255, 0) 9px,
+      transparent 9px);
+  background-size: 64px 64px, 64px 64px, 64px 64px, 64px 64px;
+  /* The window moves, so its lines are held in step with the page grid
+     by shifting the picture back by the same amount. */
+  background-position:
+    calc(190px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
+    calc(190px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
+    calc(186px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
+    calc(190px - var(--px, -9999px)) calc(186px - var(--py, -9999px));
   transform: translate3d(
-    calc((var(--px, 50vw) - 50vw) * -0.16),
-    calc((var(--py, 50vh) - 50vh) * -0.16),
-    0) perspective(560px) rotateX(64deg);
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 58%);
-  mask-image: linear-gradient(to top, #000 0%, transparent 58%);
+    calc(var(--px, -9999px) - 190px),
+    calc(var(--py, -9999px) - 190px),
+    0) scale(1.14) skewX(3deg);
+  transform-origin: 50% 50%;
+  /* The lines are gone well inside the box, so no edge of the box can
+     show: the wave fades out as a soft round crest. */
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%,
+    #000 6%, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.4) 48%, transparent 72%);
+  mask-image: radial-gradient(closest-side at 50% 50%,
+    #000 6%, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.4) 48%, transparent 72%);
 }
 
 /* The street draws its own scene and keeps it clear. */
 html:has(body.street-page) .grid-field { display: none; }
 
-/* A neon edge along the bottom of the bar, with a fine grid inside it. */
+/* A neon edge along the bottom of the bar. */
 .topbar {
   border-bottom-color: rgba(255, 95, 176, 0.32);
   box-shadow: 0 1px 0 rgba(86, 232, 255, 0.2),
               0 18px 44px -34px rgba(255, 95, 176, 0.9);
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px, 22px 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The script sets no pointer value when motion is reduced, so every
-     offset above stays at nought and the grids hold still. */
+  /* No wave to follow anything: the window is not drawn at all. */
+  .grid-field::after { display: none; }
   .overture__name,
   .hero__name,
   .page-head h1 { filter: none; }
 }
 
 /* ============================================================
-   Retrowave III - a grid in every part of the page
-   The masthead was the only place with a grid. Now the panels, the
-   cards, the fact tables and the foot of the page carry one too, so
-   the whole page stands in the same room. The sky goes violet, stars
-   come out, and the small labels burn pink.
+   Retrowave III - the colour and the light of the theme
+   The night goes violet, stars come out, small labels burn pink and
+   the panels keep their dark fill. Only one set of lines is drawn on
+   the site, the one under the page.
    ============================================================ */
 
 /* ── Deep violet night, pink rules ──────────────────────────── */
@@ -6168,29 +6129,6 @@ html:has(body.street-page) .grid-field { display: none; }
   --accent-soft: rgba(255, 95, 176, 0.16);
 }
 
-/* ── Grids inside the page ───────────────────────────────────
-   32px for panels, 24px for the small cards: the same family as the
-   page grid, one step finer. */
-
-.project,
-.chapter,
-.pager,
-.footer {
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.065) 1px, transparent 1px);
-  background-size: 32px 32px, 32px 32px;
-}
-
-.value,
-.speaker,
-.callout {
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px;
-}
-
 /* The words of a section heading carry the same chrome finish as the
    masthead. The script splits them into spans, so the picture is set on
    the spans themselves. */
@@ -6205,25 +6143,6 @@ html:has(body.street-page) .grid-field { display: none; }
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-}
-
-.skills > div,
-.evidence__row {
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.065) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px;
-}
-
-/* The fact cells keep their dark fill, with the grid laid over it. */
-.stats__item,
-.figures > div,
-.chain__list li {
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.07) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 95, 176, 0.05) 0%, rgba(19, 7, 38, 0.92) 60%);
-  background-size: 24px 24px, 24px 24px, auto;
 }
 
 /* ── Stars over the sky ─────────────────────────────────────*/ 
