@@ -243,7 +243,7 @@
         var TILT = 0.004;   // a little phase per line, so the lines do not
                             // move as one slab
         var STEP = 8;       // pixels between points along a line
-        var GLOW = 96;      // radius of the light under the cursor
+        var GLOW = 66;      // radius of the light under the cursor
 
         var upright = "rgba(86, 232, 255, 0.12)";
         var cross = "rgba(255, 95, 176, 0.1)";
@@ -263,6 +263,25 @@
           ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         };
         size();
+
+        // A touch screen has no cursor. The light follows the finger while
+        // it is down and fades out after it lifts, so a phone shows the
+        // same light on the lines under the finger.
+        var touchX = -9999;
+        var touchY = -9999;
+        var touchFade = 0;
+        var lastTouch = 0;
+        var lastFrame = 0;
+
+        var follow = function (event) {
+          if (event.pointerType === "mouse" || event.pointerType === "pen") return;
+          touchX = event.clientX;
+          touchY = event.clientY;
+          touchFade = 1;
+          lastTouch = performance.now();
+        };
+        document.addEventListener("pointerdown", follow, { passive: true });
+        document.addEventListener("pointermove", follow, { passive: true });
 
         // Where a cross line sits at this moment: the wave runs across the
         // screen, and each line is a little later than the one above it.
@@ -287,6 +306,8 @@
               canvas.height !== Math.round(window.innerHeight * ratio)) size();
 
           var t = now / 1000;
+          var dt = lastFrame ? Math.min(now - lastFrame, 60) : 16;
+          lastFrame = now;
           ctx.clearRect(0, 0, w, h);
 
           var uprights = new Path2D();
@@ -311,24 +332,43 @@
 
           var px = parseFloat(root.style.getPropertyValue("--px"));
           var py = parseFloat(root.style.getPropertyValue("--py"));
+          var light = 1;
+
+          if (touchFade > 0) {
+            px = touchX;
+            py = touchY;
+            light = touchFade;
+            // The glow waits a moment after the finger lifts, then fades.
+            if (now - lastTouch > 400) {
+              touchFade = Math.max(0, touchFade - dt / 300);
+            }
+          }
+
           if (!isNaN(px) && !isNaN(py) && px > -1000) {
-            // The same two paths, stroked again with the light: a thin core
-            // and a wider halo, both only where the cursor is.
-            // Thick and bright at the core, a wide band round it, and a
-            // soft bloom past that. All three are the same curves, so the
-            // thicker line is thicker on the grid line itself.
+            // The light is kept inside a small disc round the point, so it
+            // lights the few lines that pass through it and no more.
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(px, py, GLOW, 0, Math.PI * 2);
+            ctx.clip();
+
+            // The same two paths, stroked again with the light: a thick
+            // core, a band round it and a soft bloom, all in the same
+            // curves as the lines themselves.
             ctx.lineWidth = 3;
-            ctx.strokeStyle = lit(px, py, 1);
+            ctx.strokeStyle = lit(px, py, light);
             ctx.stroke(uprights);
             ctx.stroke(waves);
             ctx.lineWidth = 9;
-            ctx.strokeStyle = lit(px, py, 0.58);
+            ctx.strokeStyle = lit(px, py, 0.58 * light);
             ctx.stroke(uprights);
             ctx.stroke(waves);
             ctx.lineWidth = 20;
-            ctx.strokeStyle = lit(px, py, 0.24);
+            ctx.strokeStyle = lit(px, py, 0.24 * light);
             ctx.stroke(uprights);
             ctx.stroke(waves);
+
+            ctx.restore();
           }
 
           window.requestAnimationFrame(draw);
