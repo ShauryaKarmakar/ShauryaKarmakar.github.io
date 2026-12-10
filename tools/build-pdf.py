@@ -107,7 +107,7 @@ COVER = """<!doctype html>
     <li>Professional &amp; industry <span>— Career Connect and public engagement</span></li>
     <li>Beyond the classroom <span>— three contributions with letters</span></li>
     <li>How I developed this year <span>— three activities and records</span></li>
-    <li>Where am I going next? <span>— five goals and resources</span></li>
+    <li>Where am I going next? <span>— five goals, self-assessment, resources</span></li>
     <li>Selected work <span>— five projects</span></li>
     <li>Curriculum vitae</li>
   </ol>
