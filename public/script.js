@@ -867,6 +867,20 @@
 
     walk();
 
+    // The top bar is tall on the first view and shrinks on the first scroll,
+    // and a taller font can grow it again. Either change moves the boxes, so
+    // the bar itself is watched: the street is placed again the moment its
+    // height changes, even when the page is not scrolling.
+    if ("ResizeObserver" in window && topbar) {
+      var barWatch = new ResizeObserver(function () {
+        setTop();
+        walk();
+      });
+      // The bar grows by its padding, which a content box does not report,
+      // so the whole box is watched.
+      barWatch.observe(topbar, { box: "border-box" });
+    }
+
     // A new window width, a turned phone or a zoom change lays the cards out
     // at a new size. Every picture is then drawn again, or the text is left
     // at the old size and no longer fits its card. The redraw waits for the
