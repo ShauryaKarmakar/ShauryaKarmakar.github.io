@@ -819,11 +819,14 @@
         : "Six sections, one sign each. Pick one from the list.";
     }
   } else {
-    // Draw each sign's text once, then again when the fonts arrive.
+    // Draw each sign's text once, then again when the fonts arrive. The
+    // real font can make the top bar taller, so the street is placed again
+    // at that moment and its boxes are measured again with it.
     signs.forEach(paintSign);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
         signs.forEach(paintSign);
+        walk();
       });
     }
 
@@ -831,18 +834,19 @@
     // street the reader stands, so the street moves forward with the page
     // and stops when the page stops. No frame loop runs: the street is
     // placed once per scroll, and never between scrolls.
-    // A box is measured rather than guessed, so a phone with a moving
-    // toolbar still lines its boxes up with the street.
+    //
+    // The first box does not start at the very top of the page: the top bar
+    // is above it, and on a phone that bar changes height. So the box is
+    // measured on every scroll, not once at load, and the steps cannot
+    // drift out of line when the bar moves.
     var boxEl = document.querySelector(".street__step");
-    var boxTop = 0;
-    // The first box does not start at the very top of the page (the top bar
-    // is above it), so its own place is measured, not assumed.
-    var measure = function () {
-      if (boxEl) boxTop = boxEl.getBoundingClientRect().top + (window.pageYOffset || 0);
-    };
     var boxNow = function () {
-      var h = (boxEl && boxEl.offsetHeight) || window.innerHeight || 1;
-      return ((window.pageYOffset || 0) - boxTop) / h;
+      if (!boxEl) return 0;
+      var r = boxEl.getBoundingClientRect();
+      var h = r.height || window.innerHeight || 1;
+      // The box top is measured against the screen, so how far the reader
+      // has walked is simply its distance above the top of the screen.
+      return -r.top / h;
     };
 
     var walked = -1;
@@ -853,8 +857,6 @@
       walked = Math.round(box * 1000) / 1000;
       place();
     };
-
-    measure();
 
     window.addEventListener("scroll", function () {
       // A thousandth of a box is under a pixel of street, so a scroll that
@@ -882,7 +884,6 @@
 
     window.addEventListener("resize", function () {
       setTop();
-      measure();
       walk();
       window.clearTimeout(repaintTimer);
       repaintTimer = window.setTimeout(repaint, 140);
