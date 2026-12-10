@@ -6042,18 +6042,54 @@ html {
   mask-image: linear-gradient(to top, #000 12%, transparent 86%);
 }
 
-/* The wave. A 460px window of the same grid, held at the cursor. The
-   four pictures are the two thin lines of the grid in violet, and two
-   soft bands set 3px back so the halo sits on the line and not around
-   it. Turning the window about its own middle keeps the middle in step
-   with the page grid; the lean and the size do the rest. */
-.grid-field::after {
-  content: "";
-  position: absolute;
+/* ── The wave ────────────────────────────────────────────────
+   A wide window of the same grid, held at the cursor. It is a wide
+   oval, and it is pulled in across and pushed out along, so the flat
+   lines bow through it like water lifting under a passing crest.
+
+   The window and its lines are moved and turned with transforms only.
+   Nothing is drawn again as the pointer moves, so the graphics card
+   does the work: the page keeps a still picture and the card slides it.
+   The lines stay in step with the page grid because the grid repeats
+   every 64px: the window shifts its picture back by the remainder of
+   its own offset, and a jump of one whole cell cannot be seen. */
+
+.grid-wave {
+  position: fixed;
   top: 0;
   left: 0;
-  width: 380px;
-  height: 380px;
+  width: 700px;
+  height: 320px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(
+    calc(var(--px, -9999px) - 350px),
+    calc(var(--py, -9999px) - 160px),
+    0) scale(1.12, 0.76) skewX(3.2deg) rotate(0.55deg);
+  /* The crest sits low in the oval, so the lines below it hold their
+     place and the lines above it lift: a crest passing, not a swell in
+     every direction. */
+  transform-origin: 50% 82%;
+  /* The lines are gone well inside the oval, so no edge of the box can
+     show. */
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%,
+    #000 12%, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.4) 66%, transparent 88%);
+  mask-image: radial-gradient(closest-side at 50% 50%,
+    #000 12%, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.4) 66%, transparent 88%);
+}
+
+/* The lines of the wave: the two thin lines of the grid in violet, and
+   two soft bands set 3px back, so the halo sits on the line itself. The
+   box is a little larger than the window, because its picture slides a
+   part of a cell to stay in step. */
+.grid-wave::before {
+  content: "";
+  position: absolute;
+  left: -70px;
+  top: -70px;
+  width: 860px;
+  height: 440px;
   background-image:
     linear-gradient(to right, rgba(206, 146, 255, 1) 1.5px, transparent 1.5px),
     linear-gradient(to bottom, rgba(206, 146, 255, 1) 1.5px, transparent 1.5px),
@@ -6070,28 +6106,22 @@ html {
       rgba(148, 74, 255, 0) 9px,
       transparent 9px);
   background-size: 64px 64px, 64px 64px, 64px 64px, 64px 64px;
-  /* The window moves, so its lines are held in step with the page grid
-     by shifting the picture back by the same amount. */
-  background-position:
-    calc(190px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
-    calc(190px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
-    calc(186px - var(--px, -9999px)) calc(190px - var(--py, -9999px)),
-    calc(190px - var(--px, -9999px)) calc(186px - var(--py, -9999px));
+  background-position: -3px 0, 0 -3px, 0 0, 0 0;
   transform: translate3d(
-    calc(var(--px, -9999px) - 190px),
-    calc(var(--py, -9999px) - 190px),
-    0) scale(1.14) skewX(3deg);
-  transform-origin: 50% 50%;
-  /* The lines are gone well inside the box, so no edge of the box can
-     show: the wave fades out as a soft round crest. */
-  -webkit-mask-image: radial-gradient(closest-side at 50% 50%,
-    #000 6%, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.4) 48%, transparent 72%);
-  mask-image: radial-gradient(closest-side at 50% 50%,
-    #000 6%, rgba(0, 0, 0, 0.85) 26%, rgba(0, 0, 0, 0.4) 48%, transparent 72%);
+    mod(420px - var(--px, 0px), 64px),
+    mod(230px - var(--py, 0px), 64px),
+    0);
+}
+
+/* Older browsers cannot do the sum that keeps the lines in step, so they
+   get the plain grid and no wave. */
+@supports not (width: mod(64px, 64px)) {
+  .grid-wave { display: none; }
 }
 
 /* The street draws its own scene and keeps it clear. */
-html:has(body.street-page) .grid-field { display: none; }
+html:has(body.street-page) .grid-field,
+html:has(body.street-page) .grid-wave { display: none; }
 
 /* A neon edge along the bottom of the bar. */
 .topbar {
@@ -6102,7 +6132,7 @@ html:has(body.street-page) .grid-field { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   /* No wave to follow anything: the window is not drawn at all. */
-  .grid-field::after { display: none; }
+  .grid-wave { display: none; }
   .overture__name,
   .hero__name,
   .page-head h1 { filter: none; }
