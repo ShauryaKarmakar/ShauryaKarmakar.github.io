@@ -294,9 +294,13 @@
         // lines themselves and cannot come loose from them.
         var lit = function (px, py, bright) {
           var g = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
+          // The light is spent well before the edge of the disc it is
+          // drawn in, so a line fades away and never ends at a cut.
           g.addColorStop(0, "rgba(248, 254, 255, " + bright + ")");
-          g.addColorStop(0.35, "rgba(198, 252, 255, " + (bright * 0.88).toFixed(2) + ")");
-          g.addColorStop(0.72, "rgba(140, 244, 255, " + (bright * 0.46).toFixed(2) + ")");
+          g.addColorStop(0.3, "rgba(198, 252, 255, " + (bright * 0.8).toFixed(2) + ")");
+          g.addColorStop(0.55, "rgba(150, 246, 255, " + (bright * 0.42).toFixed(2) + ")");
+          g.addColorStop(0.75, "rgba(130, 242, 255, " + (bright * 0.14).toFixed(2) + ")");
+          g.addColorStop(0.9, "rgba(120, 238, 255, " + (bright * 0.03).toFixed(2) + ")");
           g.addColorStop(1, "rgba(120, 238, 255, 0)");
           return g;
         };
