@@ -6249,25 +6249,34 @@ html:has(body.street-page) .grid-wave { display: none; }
 
 body::before {
   background:
-    radial-gradient(1.2px 1.2px at 22% 26%, rgba(255, 255, 255, 0.50), transparent 100%),
-    radial-gradient(1px 1px at 68% 14%, rgba(186, 240, 255, 0.42), transparent 100%),
-    radial-gradient(1.4px 1.4px at 84% 58%, rgba(255, 214, 240, 0.38), transparent 100%),
-    radial-gradient(1.1px 1.1px at 11% 64%, rgba(255, 255, 255, 0.44), transparent 100%),
-    radial-gradient(1px 1px at 48% 79%, rgba(214, 236, 255, 0.38), transparent 100%),
-    radial-gradient(1.3px 1.3px at 93% 36%, rgba(255, 225, 245, 0.40), transparent 100%),
-    radial-gradient(0.9px 0.9px at 35% 7%, rgba(255, 255, 255, 0.34), transparent 100%),
-    radial-gradient(1.5px 1.5px at 62% 45%, rgba(255, 247, 255, 0.42), transparent 100%),
-    radial-gradient(1px 1px at 4% 88%, rgba(198, 224, 255, 0.36), transparent 100%),
-    radial-gradient(1.2px 1.2px at 74% 68%, rgba(255, 255, 255, 0.40), transparent 100%),
+    radial-gradient(2px 2px at 22% 26%, rgba(255, 255, 255, 0.78), transparent 100%),
+    radial-gradient(1.6px 1.6px at 68% 14%, rgba(190, 242, 255, 0.66), transparent 100%),
+    radial-gradient(2.2px 2.2px at 84% 58%, rgba(255, 216, 242, 0.60), transparent 100%),
+    radial-gradient(1.7px 1.7px at 11% 64%, rgba(255, 255, 255, 0.70), transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 79%, rgba(216, 238, 255, 0.62), transparent 100%),
+    radial-gradient(2px 2px at 93% 36%, rgba(255, 228, 246, 0.64), transparent 100%),
+    radial-gradient(1.3px 1.3px at 35% 7%, rgba(255, 255, 255, 0.56), transparent 100%),
+    radial-gradient(2.4px 2.4px at 62% 45%, rgba(255, 248, 255, 0.66), transparent 100%),
+    radial-gradient(1.5px 1.5px at 4% 88%, rgba(200, 226, 255, 0.58), transparent 100%),
+    radial-gradient(1.8px 1.8px at 74% 68%, rgba(255, 255, 255, 0.62), transparent 100%),
+    radial-gradient(1.4px 1.4px at 16% 42%, rgba(255, 232, 248, 0.54), transparent 100%),
+    radial-gradient(2px 2px at 56% 22%, rgba(214, 240, 255, 0.60), transparent 100%),
+    radial-gradient(1.6px 1.6px at 88% 84%, rgba(255, 255, 255, 0.58), transparent 100%),
+    radial-gradient(1.9px 1.9px at 38% 55%, rgba(255, 226, 245, 0.56), transparent 100%),
+    radial-gradient(1.4px 1.4px at 8% 20%, rgba(216, 242, 255, 0.54), transparent 100%),
+    radial-gradient(2.1px 2.1px at 70% 92%, rgba(255, 255, 255, 0.60), transparent 100%),
     radial-gradient(820px 520px at 78% -8%, rgba(160, 107, 255, 0.26), transparent 70%),
     radial-gradient(640px 420px at 2% 0%, rgba(255, 95, 176, 0.13), transparent 72%);
   background-size:
     260px 240px, 210px 280px, 340px 300px,
     180px 200px, 150px 170px, 230px 190px,
     130px 210px, 310px 260px, 120px 160px, 270px 230px,
+    190px 150px, 240px 210px, 160px 250px, 300px 180px,
+    140px 220px, 220px 170px,
     auto, auto;
   background-repeat:
-    repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat,
+    repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat,
+    repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat,
     no-repeat, no-repeat;
 }
 
