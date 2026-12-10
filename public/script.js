@@ -243,7 +243,7 @@
         var TILT = 0.004;   // a little phase per line, so the lines do not
                             // move as one slab
         var STEP = 8;       // pixels between points along a line
-        var GLOW = 66;      // radius of the light under the cursor
+        var GLOW = 78;      // radius of the light under the cursor
 
         var upright = "rgba(86, 232, 255, 0.12)";
         var cross = "rgba(255, 95, 176, 0.1)";
@@ -296,11 +296,11 @@
           var g = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
           // The light is spent well before the edge of the disc it is
           // drawn in, so a line fades away and never ends at a cut.
-          g.addColorStop(0, "rgba(248, 254, 255, " + bright + ")");
-          g.addColorStop(0.3, "rgba(198, 252, 255, " + (bright * 0.8).toFixed(2) + ")");
-          g.addColorStop(0.55, "rgba(150, 246, 255, " + (bright * 0.42).toFixed(2) + ")");
-          g.addColorStop(0.75, "rgba(130, 242, 255, " + (bright * 0.14).toFixed(2) + ")");
-          g.addColorStop(0.9, "rgba(120, 238, 255, " + (bright * 0.03).toFixed(2) + ")");
+          g.addColorStop(0, "rgba(252, 255, 255, " + bright + ")");
+          g.addColorStop(0.3, "rgba(210, 253, 255, " + (bright * 0.9).toFixed(2) + ")");
+          g.addColorStop(0.55, "rgba(164, 248, 255, " + (bright * 0.52).toFixed(2) + ")");
+          g.addColorStop(0.75, "rgba(136, 244, 255, " + (bright * 0.2).toFixed(2) + ")");
+          g.addColorStop(0.9, "rgba(124, 240, 255, " + (bright * 0.05).toFixed(2) + ")");
           g.addColorStop(1, "rgba(120, 238, 255, 0)");
           return g;
         };
@@ -364,11 +364,11 @@
             ctx.stroke(uprights);
             ctx.stroke(waves);
             ctx.lineWidth = 9;
-            ctx.strokeStyle = lit(px, py, 0.58 * light);
+            ctx.strokeStyle = lit(px, py, 0.68 * light);
             ctx.stroke(uprights);
             ctx.stroke(waves);
             ctx.lineWidth = 20;
-            ctx.strokeStyle = lit(px, py, 0.24 * light);
+            ctx.strokeStyle = lit(px, py, 0.32 * light);
             ctx.stroke(uprights);
             ctx.stroke(waves);
 
