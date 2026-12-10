@@ -6373,7 +6373,10 @@ body::before {
   margin-top: 16px;
 }
 
-.value__block h4 {
+/* The label of a block is a small mono line, whether the page marks it
+   as a level-3 or a level-4 heading. */
+.value__block h4,
+.value__block h3 {
   margin: 0 0 7px;
   font-family: var(--mono);
   font-size: 12px;
@@ -6445,6 +6448,40 @@ body::before {
 @page {
   size: A4;
   margin: 16mm 14mm 18mm;
+}
+
+/* ============================================================
+   Section pages: a larger type scale
+   The seven section pages and the About page carry the reading text
+   and the long headings, so their display lines sit one step larger
+   than the home page. About also gets a larger body size, because it
+   is the page people read first.
+   ============================================================ */
+
+.about-page { font-size: clamp(16.5px, 0.6vw + 15px, 19px); }
+
+.section-page .page-head h1 {
+  font-size: clamp(42px, 6.8vw, 92px);
+  line-height: 1.0;
+}
+
+.section-page .hero__name {
+  font-size: clamp(50px, 9.8vw, 132px);
+}
+
+.section-page .section-head h2 {
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+
+.section-page .value h3,
+.section-page .speaker h3 {
+  font-size: clamp(23px, 2.2vw, 30px);
+}
+
+.section-page .block h3,
+.section-page .value__block h4,
+.section-page .value__block h3 {
+  font-size: 13px;
 }
 
 @media print {
@@ -6702,6 +6739,11 @@ body::before {
     color: #4a4a55;
     word-break: break-all;
   }
+
+  /* The About text is set larger on screen. On paper it goes back to the
+     reading size, so the profile keeps to three pages and the contact
+     list does not leave one link on a page of its own. */
+  .about-page { font-size: 17px; }
 
   .evidence-figure {
     max-width: 120mm;
