@@ -6013,7 +6013,10 @@ html {
 .grid-field::after {
   content: "";
   position: absolute;
-  left: 50%;
+  /* Held left of the middle of the screen: the wide panels of the pages
+     reach the foot of it on the right, and a sun cut in two by a panel
+     reads as a mistake. Here it sits in the open part of the page. */
+  left: 30%;
   width: min(50vw, 320px);
   height: min(50vw, 320px);
   margin-left: calc(min(50vw, 320px) / -2);
@@ -6026,22 +6029,29 @@ html {
   /* Kept low in weight, because the grid behind it is a whisper: the
      sun is read as light in the backdrop, not as a picture on top. */
   background-image: linear-gradient(180deg,
-    rgba(255, 246, 207, 0.06) 0%,
-    rgba(255, 246, 207, 0.3) 9%,
-    rgba(255, 217, 126, 0.55) 24%,
-    rgba(255, 171, 99, 0.55) 48%,
-    rgba(255, 122, 114, 0.48) 70%,
-    rgba(255, 79, 142, 0.36) 87%,
-    rgba(242, 42, 134, 0.18) 100%);
+    rgba(255, 246, 207, 0.04) 0%,
+    rgba(255, 246, 207, 0.2) 9%,
+    rgba(255, 217, 126, 0.38) 24%,
+    rgba(255, 171, 99, 0.38) 48%,
+    rgba(255, 122, 114, 0.33) 70%,
+    rgba(255, 79, 142, 0.24) 87%,
+    rgba(242, 42, 134, 0.12) 100%);
   /* The lines: one thin line every 8px, so the disc is drawn in the
      same hairline as the grid, and the glow behind it shows through
      the gaps as if the sun were behind slats. */
   -webkit-mask-image: repeating-linear-gradient(180deg,
-    #000 0 1px, transparent 1px 8px);
+    #000 0 1px, transparent 1px 12px);
   mask-image: repeating-linear-gradient(180deg,
-    #000 0 1px, transparent 1px 8px);
+    #000 0 1px, transparent 1px 12px);
   /* The bloom that the street sun drops on the sky. */
   filter: drop-shadow(0 0 42px rgba(255, 79, 142, 0.22));
+}
+
+/* On a phone the page is one column, so the sun goes back to the middle
+   of the screen: centred, it can never meet a side of the screen, and a
+   panel that covers it covers it whole. */
+@media (max-width: 860px) {
+  .grid-field::after { left: 50%; }
 }
 
 /* ── The wave ────────────────────────────────────────────────
