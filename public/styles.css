@@ -6052,7 +6052,9 @@ html {
 
 .grid-field {
   position: fixed;
-  inset: 0;
+  /* The layer is wider than the window in every direction, so the grid
+     still covers the screen when it slides. */
+  inset: -120px;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
@@ -6060,11 +6062,14 @@ html {
     linear-gradient(to right, rgba(86, 232, 255, 0.19) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 95, 176, 0.17) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px;
-  /* The offset grows with the distance from the middle of the window, in
-     the opposite direction, so the lines read as a wall behind the page. */
-  background-position:
-    calc((var(--px, 50vw) - 50vw) * -0.12)
-    calc((var(--py, 50vh) - 50vh) * -0.12);
+  /* The slide is a move of the whole layer, not a redraw of its
+     background. The graphics card does it, so the page keeps its speed.
+     The offset grows with the distance from the middle of the window, in
+     the opposite direction. */
+  transform: translate3d(
+    calc((var(--px, 50vw) - 50vw) * -0.12),
+    calc((var(--py, 50vh) - 50vh) * -0.12),
+    0);
 }
 
 /* The horizon: a sun going down behind slats, under both grids. It
@@ -6072,9 +6077,9 @@ html {
 .grid-field::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: -120px;
+  right: -120px;
+  bottom: -120px;
   height: min(32vh, 300px);
   background-image:
     repeating-linear-gradient(180deg,
@@ -6086,6 +6091,12 @@ html {
       transparent 72%);
   -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 86%);
   mask-image: linear-gradient(to top, #000 12%, transparent 86%);
+  /* The horizon holds its place while the grids slide: this move undoes
+     the move of the layer above it. */
+  transform: translate3d(
+    calc((var(--px, 50vw) - 50vw) * 0.12),
+    calc((var(--py, 50vh) - 50vh) * 0.12),
+    0);
 }
 
 /* The road: the same grid laid flat and tipped away at the foot of the
@@ -6096,16 +6107,18 @@ html {
   position: absolute;
   left: -22%;
   right: -22%;
-  bottom: 0;
+  bottom: -120px;
   height: min(30vh, 260px);
   background-image:
     linear-gradient(to right, rgba(255, 95, 176, 0.36) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(86, 232, 255, 0.26) 1px, transparent 1px);
   background-size: 72px 72px, 72px 72px;
-  background-position:
-    calc((var(--px, 50vw) - 50vw) * -0.28)
-    calc((var(--py, 50vh) - 50vh) * -0.28);
-  transform: perspective(560px) rotateX(64deg);
+  /* It slides harder than the page grid, so the two depths pull apart.
+     The layer above already moves by 0.12, so this move adds the rest. */
+  transform: translate3d(
+    calc((var(--px, 50vw) - 50vw) * -0.16),
+    calc((var(--py, 50vh) - 50vh) * -0.16),
+    0) perspective(560px) rotateX(64deg);
   transform-origin: 50% 100%;
   -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 58%);
   mask-image: linear-gradient(to top, #000 0%, transparent 58%);
@@ -6126,11 +6139,8 @@ html:has(body.street-page) .grid-field { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-field,
-  .grid-field::before,
-  .grid-field::after {
-    background-position: 0 0;
-  }
+  /* The script sets no pointer value when motion is reduced, so every
+     offset above stays at nought and the grids hold still. */
   .overture__name,
   .hero__name,
   .page-head h1 { filter: none; }
