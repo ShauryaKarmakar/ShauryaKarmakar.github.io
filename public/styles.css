@@ -834,7 +834,8 @@ main { padding: 0 var(--pad); }
 
 .block { padding-top: 2px; }
 
-.block h4 {
+.block h4,
+.block h3 {
   margin: 0 0 14px;
   font-family: var(--mono);
   font-size: 12px;
