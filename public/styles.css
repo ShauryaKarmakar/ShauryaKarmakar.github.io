@@ -5983,7 +5983,7 @@ html {
   background-size: 64px 64px, 64px 64px;
 }
 
-/* The horizon: a sun going down behind slats, under the grid. */
+/* The horizon: a warm glow where the grid meets the foot of the screen. */
 .grid-field::before {
   content: "";
   position: absolute;
@@ -6001,6 +6001,47 @@ html {
       transparent 72%);
   -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 86%);
   mask-image: linear-gradient(to top, #000 12%, transparent 86%);
+}
+
+/* ── The sun at the foot of the page ─────────────────────────
+   The street page ends in a sun, so the pages behind the grid get the
+   same sun. It is not a sticker: it is cut from the same thin lines as
+   the grid, in the same colours, so it reads as part of the backdrop.
+   Only its lower half shows, going down into the horizon glow, and it
+   keeps to the foot of the screen on every page. */
+
+.grid-field::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(50vw, 320px);
+  height: min(50vw, 320px);
+  margin-left: calc(min(50vw, 320px) / -2);
+  /* It sets into the horizon glow, so its foot is a little under the
+     warmth of the page rather than a hard line. */
+  bottom: clamp(-96px, -8vh, -40px);
+  transform: translateY(16%);
+  border-radius: 50%;
+  pointer-events: none;
+  /* Kept low in weight, because the grid behind it is a whisper: the
+     sun is read as light in the backdrop, not as a picture on top. */
+  background-image: linear-gradient(180deg,
+    rgba(255, 246, 207, 0.06) 0%,
+    rgba(255, 246, 207, 0.3) 9%,
+    rgba(255, 217, 126, 0.55) 24%,
+    rgba(255, 171, 99, 0.55) 48%,
+    rgba(255, 122, 114, 0.48) 70%,
+    rgba(255, 79, 142, 0.36) 87%,
+    rgba(242, 42, 134, 0.18) 100%);
+  /* The lines: one thin line every 8px, so the disc is drawn in the
+     same hairline as the grid, and the glow behind it shows through
+     the gaps as if the sun were behind slats. */
+  -webkit-mask-image: repeating-linear-gradient(180deg,
+    #000 0 1px, transparent 1px 8px);
+  mask-image: repeating-linear-gradient(180deg,
+    #000 0 1px, transparent 1px 8px);
+  /* The bloom that the street sun drops on the sky. */
+  filter: drop-shadow(0 0 42px rgba(255, 79, 142, 0.22));
 }
 
 /* ── The wave ────────────────────────────────────────────────
@@ -6051,23 +6092,26 @@ html {
   width: 860px;
   height: 440px;
   /* The very lines of the page grid, at the same 1px and in the same
-     colours, only lit: cyan uprights and pink cross lines, each with a
-     soft halo of its own colour that hugs the line. */
+     colours, only lit: cyan uprights and pink cross lines, near white
+     at the core, with a halo of their own colour that hugs the line
+     and a wider bloom around it. */
   background-image:
-    linear-gradient(to right, rgba(150, 245, 255, 0.95) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 155, 205, 0.95) 1px, transparent 1px),
+    linear-gradient(to right, rgba(206, 251, 255, 1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 198, 226, 1) 1px, transparent 1px),
     linear-gradient(to right,
       rgba(86, 232, 255, 0) 0,
-      rgba(86, 232, 255, 0.5) 1px,
-      rgba(86, 232, 255, 0.42) 2.5px,
-      rgba(86, 232, 255, 0) 8px,
-      transparent 8px),
+      rgba(86, 232, 255, 0.82) 1px,
+      rgba(86, 232, 255, 0.6) 3px,
+      rgba(86, 232, 255, 0.24) 7px,
+      rgba(86, 232, 255, 0.06) 12px,
+      transparent 16px),
     linear-gradient(to bottom,
       rgba(255, 95, 176, 0) 0,
-      rgba(255, 95, 176, 0.5) 1px,
-      rgba(255, 95, 176, 0.42) 2.5px,
-      rgba(255, 95, 176, 0) 8px,
-      transparent 8px);
+      rgba(255, 95, 176, 0.82) 1px,
+      rgba(255, 95, 176, 0.6) 3px,
+      rgba(255, 95, 176, 0.24) 7px,
+      rgba(255, 95, 176, 0.06) 12px,
+      transparent 16px);
   background-size: 64px 64px, 64px 64px, 64px 64px, 64px 64px;
   background-position: 0 0, 0 0, -3px 0, 0 -3px;
   transform: translate3d(
