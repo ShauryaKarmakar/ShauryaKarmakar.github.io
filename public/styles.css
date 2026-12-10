@@ -6337,6 +6337,23 @@ body::before {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* The monogram stands in for a photograph: a mark, not a placeholder. */
+.monogram {
+  width: 74px;
+  height: 74px;
+  margin: 0 0 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: linear-gradient(155deg, var(--paper-3), var(--paper-2));
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+}
+
 .overture__line--interest {
   margin-top: 16px;
   padding-top: 14px;
