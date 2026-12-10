@@ -158,56 +158,53 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  // ── Pointer light ───────────────────────────────────────────
-  // Lives on the viewport and eases toward the cursor, so it reads as a
-  // soft light in the room rather than a box that ends at a panel edge.
+  // ── Grid slide ──────────────────────────────────────────────
+  // The page grid follows the cursor with a short ease, so the lines
+  // trail a moment behind the pointer instead of snapping to it. The CSS
+  // reads the two values and moves the grid layers. A window set to
+  // reduced motion, or a touch screen with no pointer, gets no slide:
+  // nothing is set for it, so the grids hold still.
   if (!reduce && window.matchMedia("(hover: hover)").matches) {
-    var targetX = window.innerWidth / 2;
-    var targetY = window.innerHeight * 0.32;
-    var lightX = targetX;
-    var lightY = targetY;
+    var pointerX = window.innerWidth / 2;
+    var pointerY = window.innerHeight / 2;
+    var slideX = pointerX;
+    var slideY = pointerY;
     var following = false;
-    var lit = false;
+    var seen = false;
 
-    var follow = function () {
-      lightX += (targetX - lightX) * 0.14;
-      lightY += (targetY - lightY) * 0.14;
-      root.style.setProperty("--px", Math.round(lightX) + "px");
-      root.style.setProperty("--py", Math.round(lightY) + "px");
+    var slide = function () {
+      slideX += (pointerX - slideX) * 0.14;
+      slideY += (pointerY - slideY) * 0.14;
+      root.style.setProperty("--px", Math.round(slideX) + "px");
+      root.style.setProperty("--py", Math.round(slideY) + "px");
 
-      if (Math.abs(targetX - lightX) > 0.5 || Math.abs(targetY - lightY) > 0.5) {
-        window.requestAnimationFrame(follow);
+      if (Math.abs(pointerX - slideX) > 0.5 || Math.abs(pointerY - slideY) > 0.5) {
+        window.requestAnimationFrame(slide);
       } else {
         following = false;
       }
     };
 
     window.addEventListener("pointermove", function (event) {
-      targetX = event.clientX;
-      targetY = event.clientY;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
 
-      if (!lit) {
-        // First sighting: place the light under the cursor immediately, so it
-        // is correct even in windows where animation frames are throttled.
-        lit = true;
-        lightX = targetX;
-        lightY = targetY;
-        root.style.setProperty("--px", Math.round(lightX) + "px");
-        root.style.setProperty("--py", Math.round(lightY) + "px");
-        document.body.classList.add("has-pointer-light");
+      if (!seen) {
+        // First sighting: start the grid at the cursor, so it is right even
+        // in windows where animation frames are throttled.
+        seen = true;
+        slideX = pointerX;
+        slideY = pointerY;
+        root.style.setProperty("--px", Math.round(slideX) + "px");
+        root.style.setProperty("--py", Math.round(slideY) + "px");
         return;
       }
 
       if (!following) {
         following = true;
-        window.requestAnimationFrame(follow);
+        window.requestAnimationFrame(slide);
       }
     }, { passive: true });
-
-    window.addEventListener("pointerleave", function () {
-      lit = false;
-      document.body.classList.remove("has-pointer-light");
-    });
   }
 
   // ── Section headings: words rise out of a mask ──────────────
