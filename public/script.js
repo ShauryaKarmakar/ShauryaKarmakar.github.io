@@ -243,7 +243,7 @@
         var TILT = 0.004;   // a little phase per line, so the lines do not
                             // move as one slab
         var STEP = 8;       // pixels between points along a line
-        var GLOW = 78;      // radius of the light under the cursor
+        var GLOW = 96;      // radius of the light under the cursor
 
         var upright = "rgba(86, 232, 255, 0.12)";
         var cross = "rgba(255, 95, 176, 0.1)";
