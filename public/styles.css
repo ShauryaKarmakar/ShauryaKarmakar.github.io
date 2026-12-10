@@ -4244,8 +4244,39 @@ main.journey { padding: 0; }
    Street view — a 3D street of six intersections
    ============================================================ */
 
-.street-page { overflow: hidden; }
+.street-page { overflow-x: hidden; }
 .street-page main { position: relative; }
+
+/* ── One box per crossing ──────────────────────────────────
+   The street is held still and fills the screen. The document scrolls one
+   box per section, and the script reads the box to place the street, so a
+   scroll moves the reader to the next crossing and nothing is drawn while
+   the page stands still. The snap holds a box in place once it arrives. */
+
+html:has(body.street-page) { scroll-snap-type: y mandatory; }
+
+.street__steps {
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.street__step {
+  height: 100vh;
+  height: 100svh;
+  scroll-snap-align: start;
+}
+
+/* A reader who has scrolled past the first crossing needs no title over it. */
+.street.is-walking .street__hud {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+/* The still street is a plain list: it is not a street to walk down. */
+html:has(body.street-still) { scroll-snap-type: none; }
+html:has(body.street-still) .street__steps { display: none; }
 
 .street {
   position: fixed;

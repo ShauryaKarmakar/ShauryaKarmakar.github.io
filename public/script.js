@@ -501,7 +501,10 @@
 
   sections.forEach(function (section) { railObserver.observe(section); });
 })();
-/* Street view: travel down a street of six intersections.
+/* Street view: step down a street of six intersections.
+   The street is held still, and the page scrolls one box per section, so a
+   scroll moves the reader to the next crossing and nothing is drawn while
+   the page stands still. A click still turns the street and opens a section.
    The buildings are 3D, but the signs are flat boxes placed by depth, so
    they stay crisp and always take a click. */
 (function () {
@@ -519,16 +522,15 @@
   if (!stops.length || !signs.length) return;
 
   var SPACING = 1100;            // distance between intersections
-  var PERIOD = SPACING * stops.length;
-  var NEAR = 1400;               // a block recycles only after it has fully passed
+  var PASSING_Z = 1400;          // where a stop passes the reader and is recycled
+  var AHEAD = 2;                 // crossings between the reader and the stop in view
   var PERSPECTIVE = 1600;        // matches the CSS perspective
   var HORIZON = 0.46;            // matches perspective-origin
   var SIDE = 150;                // sideways offset of a sign
 
+  // How far down the street the reader stands. The page scroll sets it, so
+  // the street moves forward as the page moves and stands still when it does.
   var travel = 0;
-  var speed = 300;
-  var targetSpeed = 300;
-  var lastFrame = 0;
   var entering = false;
   var enterSide = 0;     // +1 when the sign stands on the left, -1 on the right
   var enterT = 0;        // 0 at the click, 1 at the end of the dive
@@ -687,7 +689,10 @@
   };
 
   var place = function () {
-    var phase = ((travel % PERIOD) + PERIOD) % PERIOD;
+    // The reader stands at a whole number of crossings, and the scroll sets
+    // which one. A stop at the reader has a step of zero, and every step
+    // further on is one crossing down the street.
+    var step = travel / SPACING;
     var midX = window.innerWidth / 2;
     var horizon = window.innerHeight * HORIZON;
 
@@ -698,9 +703,10 @@
       : SIDE;
 
     for (var i = 0; i < stops.length; i++) {
-      // Travel grows for ever, so every stop comes towards the reader and
-      // then recycles far away: the street only ever moves forward.
-      var z = NEAR - PERIOD + ((phase + i * SPACING) % PERIOD);
+      // The step wraps, so the street runs on for ever: a crossing that the
+      // reader has passed comes back far ahead of them.
+      var rel = ((i - step + AHEAD) % stops.length + stops.length) % stops.length;
+      var z = PASSING_Z - rel * SPACING;
       var zr = Math.round(z / 2) * 2;          // 2 px steps are invisible
 
       if (zr !== lastZ[i]) {
@@ -795,7 +801,7 @@
       }
     }
 
-    var dash = Math.round(travel % 172);
+    var dash = Math.round(((travel % 172) + 172) % 172);
     if (dashes && dash !== lastDash) {
       dashes.style.setProperty("--dash-y", -dash + "px");
       lastDash = dash;
@@ -821,45 +827,43 @@
       });
     }
 
-    place();
-
-    var tick = function (now) {
-      if (!lastFrame) lastFrame = now;
-      var dt = Math.min(0.05, (now - lastFrame) / 1000);
-      lastFrame = now;
-
-      speed += (targetSpeed - speed) * 0.06;
-      // A click ramps the street forward, so the reader dives into the
-      // alley while the world turns to the side of the sign.
-      travel += (entering ? 2600 : speed) * dt;
-      place();
-
-      // The turn: the eye moves to the side of the sign, so the whole
-      // street swings the other way, and the flat sky slides with it.
-      if (entering && enterT < 1) {
-        enterT = Math.min(1, enterT + dt / 0.9);
-        var e = 1 - Math.pow(1 - enterT, 3);
-        street.style.perspectiveOrigin =
-          (50 - enterSide * 17 * e).toFixed(2) + "% 46%";
-        if (sky) sky.style.transform =
-          "translate3d(" + (enterSide * 70 * e).toFixed(1) + "px, 0, 0)";
-      }
-
-      window.requestAnimationFrame(tick);
+    // The page scrolls one box per section. A box sets how far down the
+    // street the reader stands, so the street moves forward with the page
+    // and stops when the page stops. No frame loop runs: the street is
+    // placed once per scroll, and never between scrolls.
+    // A box is measured rather than guessed, so a phone with a moving
+    // toolbar still lines its boxes up with the street.
+    var boxEl = document.querySelector(".street__step");
+    var boxTop = 0;
+    // The first box does not start at the very top of the page (the top bar
+    // is above it), so its own place is measured, not assumed.
+    var measure = function () {
+      if (boxEl) boxTop = boxEl.getBoundingClientRect().top + (window.pageYOffset || 0);
+    };
+    var boxNow = function () {
+      var h = (boxEl && boxEl.offsetHeight) || window.innerHeight || 1;
+      return ((window.pageYOffset || 0) - boxTop) / h;
     };
 
-    window.requestAnimationFrame(tick);
+    var walked = -1;
+    var walk = function () {
+      var box = boxNow();
+      travel = box * SPACING;
+      street.classList.toggle("is-walking", box > 0.15);
+      walked = Math.round(box * 1000) / 1000;
+      place();
+    };
 
-    signs.forEach(function (sign) {
-      sign.addEventListener("pointerenter", function () { targetSpeed = 60; });
-      sign.addEventListener("pointerleave", function () { targetSpeed = 300; });
-    });
+    measure();
 
-    // A wheel nudge speeds the street up for a moment, then it eases back.
-    // The street only ever moves forward, whichever way the wheel turns.
-    window.addEventListener("wheel", function (event) {
-      speed = Math.min(1500, speed + Math.abs(event.deltaY) * 1.8);
+    window.addEventListener("scroll", function () {
+      // A thousandth of a box is under a pixel of street, so a scroll that
+      // only jitters is ignored and no work is done.
+      if (Math.round(boxNow() * 1000) / 1000 === walked) return;
+      walk();
     }, { passive: true });
+
+    walk();
 
     // A new window width, a turned phone or a zoom change lays the cards out
     // at a new size. Every picture is then drawn again, or the text is left
@@ -873,12 +877,13 @@
           (window.devicePixelRatio || 1);
         if (signs[i].__paint !== size) paintSign(signs[i]);
       }
-      place();
+      walk();
     };
 
     window.addEventListener("resize", function () {
       setTop();
-      place();
+      measure();
+      walk();
       window.clearTimeout(repaintTimer);
       repaintTimer = window.setTimeout(repaint, 140);
     });
@@ -892,7 +897,7 @@
       street.classList.remove("is-entering", "is-enter-left", "is-enter-right");
       street.style.perspectiveOrigin = "";
       if (sky) sky.style.transform = "";
-      place();
+      walk();
     });
   }
 
@@ -914,6 +919,22 @@
       enterT = 0;
       street.classList.add("is-entering");
       street.classList.add(enterSide === 1 ? "is-enter-left" : "is-enter-right");
+
+      // The turn: the eye moves to the side of the sign, so the whole
+      // street swings the other way and the flat sky slides with it. It
+      // runs once, on the click, and it is the only frame loop on the page.
+      var turned = 0;
+      var turn = function (now) {
+        if (!turned) turned = now;
+        enterT = Math.min(1, (now - turned) / 900);
+        var e = 1 - Math.pow(1 - enterT, 3);
+        street.style.perspectiveOrigin =
+          (50 - enterSide * 17 * e).toFixed(2) + "% 46%";
+        if (sky) sky.style.transform =
+          "translate3d(" + (enterSide * 70 * e).toFixed(1) + "px, 0, 0)";
+        if (enterT < 1) window.requestAnimationFrame(turn);
+      };
+      window.requestAnimationFrame(turn);
 
       // The dive is under way before the veil covers it, so the change of
       // page reads as one move: the street goes dark violet, and the next
