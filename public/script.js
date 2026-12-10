@@ -552,6 +552,17 @@
   };
   setTop();
 
+  // The bar changes height when it shrinks on the first scroll and when a
+  // phone turns. What runs on that change is set per mode: here it only
+  // writes a number, so the title offset stays right with no motion added.
+  var onBarChange = setTop;
+  if ("ResizeObserver" in window && topbar) {
+    // The height comes from the bar's padding, which a content box does not
+    // report, so the whole box is watched.
+    new ResizeObserver(function () { onBarChange(); }).observe(topbar, { box: "border-box" });
+  }
+  window.addEventListener("resize", function () { onBarChange(); }, { passive: true });
+
   // A sign's text is drawn once into its own bitmap, at the size it has
   // when it is closest. Growing the box then only scales that picture, so
   // the browser never draws the text again while the sign travels. That is
@@ -871,15 +882,10 @@
     // and a taller font can grow it again. Either change moves the boxes, so
     // the bar itself is watched: the street is placed again the moment its
     // height changes, even when the page is not scrolling.
-    if ("ResizeObserver" in window && topbar) {
-      var barWatch = new ResizeObserver(function () {
-        setTop();
-        walk();
-      });
-      // The bar grows by its padding, which a content box does not report,
-      // so the whole box is watched.
-      barWatch.observe(topbar, { box: "border-box" });
-    }
+    onBarChange = function () {
+      setTop();
+      walk();
+    };
 
     // A new window width, a turned phone or a zoom change lays the cards out
     // at a new size. Every picture is then drawn again, or the text is left
@@ -897,8 +903,7 @@
     };
 
     window.addEventListener("resize", function () {
-      setTop();
-      walk();
+      onBarChange();
       window.clearTimeout(repaintTimer);
       repaintTimer = window.setTimeout(repaint, 140);
     });
