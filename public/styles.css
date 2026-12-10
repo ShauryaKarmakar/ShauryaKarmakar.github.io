@@ -820,6 +820,27 @@ main { padding: 0 var(--pad); }
   .figures dt { min-height: 0; }
 }
 
+/* A sentence-length fact under the number grid: same label, plain value */
+.fact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.fact-line__label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
 /* Keep prose at a readable measure even though the data tables run full width */
 .project__body .lede,
 .project__body .body,
