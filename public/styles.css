@@ -6015,23 +6015,25 @@ html {
 }
 
 /* ── The swell ───────────────────────────────────────────────
-   The script cuts the grid into strips and moves each one a pixel or
-   two, so the cross lines roll up and down like a slow swell. The flat
-   grid steps aside while that runs. */
+   The script draws the grid on a canvas while the swell runs, because
+   only a drawn line can bend as one unbroken curve. The flat grid of the
+   field steps aside, and the lit window is not needed: the light is
+   stroked on the lines themselves. If the script cannot draw, the field
+   keeps its plain lines and the lit window still follows the cursor. */
 
-.grid-field.has-swell { background-image: none; }
+.grid-field.has-canvas { background-image: none; }
+.grid-field.has-canvas + .grid-wave { display: none; }
 
-.grid-field__strip {
+.grid-canvas {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.1) 1px, transparent 1px);
-  background-size: 64px 64px, 64px 64px;
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No wave, so no canvas: the plain grid is the whole picture. */
+  .grid-canvas { display: none; }
 }
 
 /* The horizon: a warm glow where the grid meets the foot of the screen. */

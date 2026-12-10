@@ -225,70 +225,111 @@
 
     // The street draws its own scene and keeps the grid away.
     if (field && !document.body.classList.contains("street-page")) {
-      var RISE = 14;        // pixels above and below the rest
-      var WAVE = 460;       // pixels from one crest to the next
-      var RATE = 1 / 6;     // crests that pass a point each second
-      var BANDS = 32;       // strips the grid is cut into, top to bottom
-      var strips = [];
+      // The lines are drawn on one canvas, as curves, so a cross line is
+      // one unbroken ripple from the left edge to the right edge. A grid
+      // cut into strips would step at every seam; a drawn curve cannot.
+      var canvas = document.createElement("canvas");
+      canvas.className = "grid-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      var ctx = canvas.getContext("2d");
 
-      var build = function () {
-        strips.forEach(function (strip) {
-          if (strip.parentNode) strip.parentNode.removeChild(strip);
-        });
-        strips = [];
+      if (ctx) {
+        field.appendChild(canvas);
 
-        var h = field.clientHeight / BANDS;
+        var CELL = 64;      // one cell of the grid, as wide as the CSS has it
+        var RISE = 12;      // pixels a cross line rises and falls
+        var WAVE = 460;     // pixels from one crest to the next
+        var RATE = 1 / 6;   // crests that pass a point each second
+        var TILT = 0.004;   // a little phase per line, so the lines do not
+                            // move as one slab
+        var STEP = 8;       // pixels between points along a line
+        var GLOW = 300;     // radius of the light under the cursor
 
-        for (var i = 0; i < BANDS; i++) {
-          var strip = document.createElement("span");
-          strip.className = "grid-field__strip";
-          // The picture of each strip starts where the page grid had it,
-          // so the lines run on from one strip to the next.
-          strip.style.backgroundPosition = "0 " + (-(i * h) % 64).toFixed(1) + "px";
-          // One pixel of overlap, so no seam can open between two strips.
-          strip.style.top = (i * h).toFixed(1) + "px";
-          strip.style.height = (h + 1).toFixed(1) + "px";
-          strip._mid = i * h + h / 2;
-          strip._mid = i * h + h / 2;
-          field.appendChild(strip);
-          strips.push(strip);
-        }
+        var upright = "rgba(86, 232, 255, 0.12)";
+        var cross = "rgba(255, 95, 176, 0.1)";
 
-        field.classList.add("has-swell");
-      };
+        var ratio = 1;
+        var w = 0;
+        var h = 0;
 
-      var swell = function (y, t) {
-        return Math.sin((y / WAVE - t * RATE) * Math.PI * 2) * RISE;
-      };
+        var size = function () {
+          ratio = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.round(w * ratio);
+          canvas.height = Math.round(h * ratio);
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        };
+        size();
 
-      var roll = function (now) {
-        var t = now / 1000;
+        // Where a cross line sits at this moment: the wave runs across the
+        // screen, and each line is a little later than the one above it.
+        var lift = function (x, y, t) {
+          return y + RISE * Math.sin((x / WAVE - t * RATE) * Math.PI * 2 + y * TILT);
+        };
 
-        for (var i = 0; i < strips.length; i++) {
-          var strip = strips[i];
-          strip.style.transform =
-            "translate3d(0, " + swell(strip._mid, t).toFixed(2) + "px, 0)";
-        }
+        // A light that is bright at the cursor and fades out round it. It
+        // is used as the colour of the stroke, so the glow lies on the
+        // lines themselves and cannot come loose from them.
+        var lit = function (px, py, bright) {
+          var g = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
+          g.addColorStop(0, "rgba(226, 252, 255, " + bright + ")");
+          g.addColorStop(0.45, "rgba(120, 238, 255, " + (bright * 0.5).toFixed(2) + ")");
+          g.addColorStop(1, "rgba(120, 238, 255, 0)");
+          return g;
+        };
 
-        // The lit lines under the cursor take the same lift as the page
-        // lines at that height, so the two stay on top of each other. The
-        // height is the one the wave is held at, which the CSS already
-        // keeps, so the two never drift apart.
-        var held = parseFloat(root.style.getPropertyValue("--py"));
-        if (isNaN(held)) held = window.innerHeight / 2;
-        root.style.setProperty("--swell", swell(held, t).toFixed(2) + "px");
+        var draw = function (now) {
+          if (canvas.width !== Math.round(window.innerWidth * ratio) ||
+              canvas.height !== Math.round(window.innerHeight * ratio)) size();
 
-        window.requestAnimationFrame(roll);
-      };
+          var t = now / 1000;
+          ctx.clearRect(0, 0, w, h);
 
-      var rebuild = 0;
-      window.addEventListener("resize", function () {
-        window.clearTimeout(rebuild);
-        rebuild = window.setTimeout(build, 180);
-      }, { passive: true });
+          var uprights = new Path2D();
+          var waves = new Path2D();
+          var x;
+          var y;
 
-      build();
-      window.requestAnimationFrame(roll);
+          for (x = 0; x <= w; x += CELL) {
+            uprights.moveTo(x + 0.5, 0);
+            uprights.lineTo(x + 0.5, h);
+          }
+          for (y = -CELL; y <= h + CELL; y += CELL) {
+            waves.moveTo(0, lift(0, y, t));
+            for (x = STEP; x <= w; x += STEP) waves.lineTo(x, lift(x, y, t));
+          }
+
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = upright;
+          ctx.stroke(uprights);
+          ctx.strokeStyle = cross;
+          ctx.stroke(waves);
+
+          var px = parseFloat(root.style.getPropertyValue("--px"));
+          var py = parseFloat(root.style.getPropertyValue("--py"));
+          if (!isNaN(px) && !isNaN(py) && px > -1000) {
+            // The same two paths, stroked again with the light: a thin core
+            // and a wider halo, both only where the cursor is.
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lit(px, py, 0.9);
+            ctx.stroke(uprights);
+            ctx.stroke(waves);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = lit(px, py, 0.16);
+            ctx.stroke(uprights);
+            ctx.stroke(waves);
+          }
+
+          window.requestAnimationFrame(draw);
+        };
+
+        // The plain lines of the field step aside: the canvas has them.
+        field.classList.add("has-canvas");
+        window.requestAnimationFrame(draw);
+      }
     }
   }
 
