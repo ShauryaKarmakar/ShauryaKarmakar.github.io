@@ -39,8 +39,9 @@
     <a href="learning-from-others.html" aria-current="page">From others</a>
     <a href="industry.html">Industry</a>
     <a href="beyond.html">Beyond</a>
+    <a href="development.html">Developed</a>
+    <a href="next.html">Next</a>
     <a href="work.html">Work</a>
-    <a href="street.html">Street</a>
   </nav>
   <span class="topbar__progress" aria-hidden="true"></span>
 </header>
@@ -50,13 +51,19 @@
   <section class="page-head">
     <p class="eyebrow">Section 03 · What I learned from others</p>
     <h1>What I learned<br>from others</h1>
-    <p class="lede">Five talks and events from the module, each with one line on what it changed.</p>
+    <p class="lede">Five talks and events from the module. For each one: the message, what surprised me, what it changed.</p>
+    <div class="page-head__meta">
+      <span>Five events</span>
+      <span>One habit changed per event</span>
+      <span>Two plans changed</span>
+    </div>
   </section>
 
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Talks</span>
-      <h2>Five reflections</h2>
+      <h2>What I heard, and what I did with it</h2>
+      <p class="section-head__note">The order is the order they happened. Each entry ends with the change, not the applause.</p>
     </div>
 
     <div style="padding-top: clamp(26px, 4vw, 44px);">
@@ -66,7 +73,25 @@
           <h3>Tines hackathon</h3>
           <p class="speaker__meta">Eoghan O'Mahony and Conor Callanan, Tines · University of Limerick</p>
         </div>
-        <p class="body speaker__intro">Two graduates ran a hackathon with Tines 3B; the day's project was Learning Hands, which connects people to charities.</p>
+        <p class="body speaker__intro">Eoghan and Conor are ISE graduates who started at Tines as interns and now work there as engineers. They came back to run a hackathon on Tines 3B, and Seamus Dillon and Nicolas Gonzalez joined remotely.</p>
+
+        <div class="value__block">
+          <h4>What we built</h4>
+          <p>My team built Learning Hands, which connects people with charities and lets them register to volunteer. I built registration and login for both charities and volunteers. It crashed every time someone logged in. I had set up Supabase authentication so that, after login, the app kept re-validating the session in a loop. The repeated requests overloaded the backend until it fell over.</p>
+        </div>
+        <div class="value__block">
+          <h4>What surprised me</h4>
+          <p>A slide said Tines ships about 30 features a month. One feature takes me a long time, and shipping it means it has to work. My login didn't survive one user.</p>
+        </div>
+        <div class="value__block">
+          <h4>What challenged me</h4>
+          <p>Interning showed Eoghan and Conor the company from the inside: how the roles work and who does what. That made the move to a graduate job easier. I now see a residency as a way to learn how a company runs before I join it.</p>
+        </div>
+        <div class="value__block">
+          <h4>What changes</h4>
+          <p>I now test the authentication flow on its own, especially how sessions and tokens refresh. I also log repeated requests, so a loop shows up before it becomes a crash. Tines goes on my residency shortlist, because its work in APIs, integrations and workflow automation is Neurosole's problem at a bigger scale. I will message Eoghan on LinkedIn before residency applications open, to ask about the path from residency to a graduate role.</p>
+        </div>
+
         <div class="shots shots--three event-shots">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the room during Event 1">
@@ -93,38 +118,71 @@
         <div class="speaker__head">
           <span class="speaker__num">Event 2</span>
           <h3>How Engineers Actually Use AI</h3>
-          <p class="speaker__meta">Saturday 14 November 2026 · 16:30 · CSG001, University of Limerick</p>
+          <p class="speaker__meta">Saturday 14 November 2026 · CSG001, University of Limerick</p>
         </div>
-        <p class="body speaker__intro">Ten working engineers from Stripe, Microsoft, Qualcomm, Bank of Ireland, Johnson &amp; Johnson, ServiceNow and IBM on where AI sits in their day.</p>
-        <div class="shots event-shots">
-          <figure class="shot">
+        <p class="body speaker__intro">A panel of ten engineers from Stripe, Microsoft, Qualcomm, Bank of Ireland, Johnson &amp; Johnson, ServiceNow and IBM on where AI sits in their working day.</p>
+
+        <div class="value__block">
+          <h4>Key message</h4>
+          <p>Most of the panel said AI now writes most of their code. All of them said that only works if your fundamentals are strong and you know what every line does. AI helps with execution, and design is planned by people.</p>
+        </div>
+        <div class="value__block">
+          <h4>What surprised me</h4>
+          <p>How open they were. The Stripe and Microsoft engineers said they use AI almost every day, and none of the companies banned it. After how restricted AI is at university, I didn't expect that.</p>
+        </div>
+        <div class="value__block">
+          <h4>In the room</h4>
+          <p>For several of them AI wasn't just a work tool. It was wired into their workflows, their cars and even their homes.</p>
+          <figure class="shot evidence-figure">
             <button class="shot__open" type="button" aria-label="Enlarge: the AI at work panel">
               <img src="images/events/event-2-panel.webp" width="1200" height="675" loading="lazy" decoding="async"
-                   alt="Five panellists seated in a row while a moderator stands beside the lectern, with the “AI at work” title slide on the screen behind them.">
+                   alt="Five of the ten panellists seated in a row, with the moderator at the lectern and the “AI at work” title slide behind them.">
             </button>
+            <figcaption>Five of the ten panellists, with the moderator at the lectern.</figcaption>
           </figure>
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: the room during the panel">
-              <img src="images/events/event-2-room.webp" width="1200" height="675" loading="lazy" decoding="async"
-                   alt="Attendees seated in rows facing the panel, with the CSIS Hackathon 2026 whiteboard and the title slide on the screens.">
-            </button>
-          </figure>
+        </div>
+        <div class="value__block">
+          <h4>What challenged me</h4>
+          <p>I realised AI had been making most of my engineering decisions. That led to crashes and inefficient code, and using it on the fundamentals left my learning weaker.</p>
+        </div>
+        <div class="value__block">
+          <h4>What changes</h4>
+          <p>I write the code myself first, then ask AI to check it for correctness and efficiency, and I read every line it generates. AI does the execution; I do the thinking. I'd still choose a residency that uses AI heavily, but I want to arrive with fundamentals strong enough to catch it when it's wrong.</p>
         </div>
       </article>
 
       <article class="speaker reveal">
         <div class="speaker__head">
           <span class="speaker__num">Event 3</span>
-          <h3>Event 3</h3>
-          <p class="speaker__meta">Spaghetti &amp; marshmallow challenge, University of Limerick</p>
+          <h3>Spaghetti and marshmallow tower</h3>
+          <p class="speaker__meta">Wednesday 25 November 2026 · University of Limerick</p>
         </div>
-        <p class="body speaker__intro">A team exercise in building the tallest structure from spaghetti and marshmallows.</p>
+        <p class="body speaker__intro">Each team got 500 in fake money to buy spaghetti, large marshmallows and small marshmallows, then build the tallest tower it could. The exercise was about planning before execution, communication and managing a budget.</p>
+
+        <div class="value__block">
+          <h4>Key message</h4>
+          <p>The exercise was about planning before execution, communication and managing a budget.</p>
+        </div>
+        <div class="value__block">
+          <h4>What we did</h4>
+          <p>I took charge. We started by planning what to buy and how we would arrange it, and we spent longer planning than building. The tower ended fairly tall, at the point where one more piece would have brought it down. We didn't win.</p>
+        </div>
+        <div class="value__block">
+          <h4>What challenged me</h4>
+          <p>Looking back, we played it too safe. We planned so carefully that we left no time to take risks or try a second design. At the Tines hackathon I made the opposite mistake: I built the login without testing the flow, and it crashed.</p>
+        </div>
+        <div class="value__block">
+          <h4>What changes</h4>
+          <p>Working inside a constraint means planning enough to spend wisely, then building early enough to find out what fails. When I lead a team now, I set a hard limit on planning — 10 minutes for a task like this one — and then we build.</p>
+        </div>
+
         <div class="shots shots--one event-shots">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the spaghetti and marshmallow challenge">
               <img src="images/events/event-3-challenge.webp" width="1200" height="900" loading="lazy" decoding="async"
                    alt="A group building a spaghetti-and-marshmallow structure on a table while a tutor photographs it, with the challenge brief on the screen behind.">
             </button>
+            <figcaption>Building the tower on the day, with the challenge brief on the screen behind.</figcaption>
           </figure>
         </div>
       </article>
@@ -133,9 +191,31 @@
         <div class="speaker__head">
           <span class="speaker__num">Event 4</span>
           <h3>Whopathon</h3>
-          <p class="speaker__meta">John Hill · starting a business with AI</p>
+          <p class="speaker__meta">John Hill · starting an online business with Whop and Claude</p>
         </div>
         <p class="body speaker__intro">A workshop on starting an online business with Whop and Claude, judged on problem, solution, go-to-market and pitch.</p>
+
+        <div class="value__block">
+          <h4>Key message</h4>
+          <p>With AI, anyone can now build and launch a business.</p>
+        </div>
+        <div class="value__block">
+          <h4>What surprised me</h4>
+          <p>How fast you can build and ship something. Whop handled most of the engineering, so we spent the day thinking as founders, not engineers.</p>
+        </div>
+        <div class="value__block">
+          <h4>In the room</h4>
+          <p>We pitched a tool that tests the security of AI-coded ("vibe-coded") apps and websites, so they don't ship vulnerable. The judges liked it and said their own company doesn't check for this either.</p>
+        </div>
+        <div class="value__block">
+          <h4>What challenged me</h4>
+          <p>Building and selling happened in one place. With My Eventii, the AR invitation startup I co-founded in 2020–21, I built the product one way and then struggled elsewhere to advertise it and manage sales. Whop showed me that how a product reaches people is part of the design, not an afterthought.</p>
+        </div>
+        <div class="value__block">
+          <h4>What changes</h4>
+          <p>Every project write-up I do now includes who it's for and how it would reach them.</p>
+        </div>
+
         <div class="shots shots--stack event-shots">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the group in the teaching room">
@@ -153,6 +233,8 @@
           <p class="speaker__meta">Brian Flynn, founder, Shannonside Capital · ISE guest talk</p>
         </div>
         <p class="body speaker__intro">Brian Flynn argued that barriers to entry decide long-run profit, and worked through Zooplus as a case study.</p>
+        <p class="todo">TODO(Shaurya): the reflection for this talk — the message I took, what surprised me, the number or remark I remember, and the change it made. The photographs are already in place.</p>
+
         <div class="shots event-shots">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the slide on return on invested capital">
@@ -171,9 +253,40 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Reflection</span>
+      <h2>What these five add up to</h2>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>What I heard</h4>
+          <p class="body">Four of the five were about the gap between something that works once and something that holds. Tines ships about 30 features a month; a panel of ten engineers writes most of its code with AI and still checks every line; a tower stands until one more piece brings it down.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="block">
+          <h4>So what</h4>
+          <p class="body">My failures this term were not design failures. They were testing failures: an auth loop nobody logged, a model that worked in one room, a plan that used the whole budget of time. Two of the five events changed a plan, not a habit: Tines goes on my residency shortlist, and the panel changed how I use AI.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>Now what</h4>
+          <p class="body">Three habits are now fixed: test the flow before adding features, write the code before asking AI to review it, and limit planning to 10 minutes before building. The career decision is a residency. <a href="next.html">Where am I going next?</a> has the five goals and the dates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <nav class="pager" aria-label="Portfolio pages">
     <a href="learn-more.html">← Learn more</a>
-    <span class="pager__label">Section 03 of 06</span>
+    <span class="pager__label">Section 03 of 07</span>
     <a href="industry.html">Next: Industry →</a>
   </nav>
 

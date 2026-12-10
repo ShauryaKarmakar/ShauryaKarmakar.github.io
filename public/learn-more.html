@@ -39,8 +39,9 @@
     <a href="learning-from-others.html">From others</a>
     <a href="industry.html">Industry</a>
     <a href="beyond.html">Beyond</a>
+    <a href="development.html">Developed</a>
+    <a href="next.html">Next</a>
     <a href="work.html">Work</a>
-    <a href="street.html">Street</a>
   </nav>
   <span class="topbar__progress" aria-hidden="true"></span>
 </header>
@@ -75,22 +76,62 @@
     <div class="section-head">
       <span class="section-head__num">Values</span>
       <h2>Three things I will not trade away</h2>
+      <p class="section-head__note">Each one has a moment behind it, a team example, and a reason it fits the work I am aiming at.</p>
     </div>
+
     <div class="values reveal" style="margin-top: clamp(26px, 4vw, 48px);">
       <article class="value">
         <span class="value__num">Value 01</span>
         <h3>Evidence over assertion</h3>
-        <p>The drowsy-driver write-up lists accuracy and latency as <strong>not measured</strong>.</p>
+        <div class="value__block">
+          <h4>Why it matters</h4>
+          <p>I demoed my drowsy-driver alert at home and it worked. When I tested it in my car, the model performed much worse. The demo in my room was not a result. That is why my write-up now lists accuracy and latency as not measured.</p>
+        </div>
+        <div class="value__block">
+          <h4>In a team</h4>
+          <p>At the World Robot Olympiad, a teammate presenting RBR-1 said the arm could be customised to do anything. When we ran the prototype it could do three things. We were caught out, and we tried to explain our way past it, which wasn't smart. Now our team presents only what works today. If we can't reliably repeat something on the spot, we don't claim it, even if it worked before.</p>
+        </div>
+        <div class="value__block">
+          <h4>Why it fits backend work</h4>
+          <p>You can't call a system reliable without tests, logs and metrics. I would rather try to break a system every way I can and patch what fails. At the Tines hackathon we ran out of time and I couldn't fix the auth loop. Next time, testing the login flow comes before adding features.</p>
+        </div>
       </article>
+
       <article class="value">
         <span class="value__num">Value 02</span>
         <h3>Design inside the constraint</h3>
-        <p>Nine neuropathy tests costing up to US$1,000 made cheap parts a design constraint.</p>
+        <div class="value__block">
+          <h4>Why it matters</h4>
+          <p>Neurosole is for patients showing early signs of diabetic neuropathy, so it has to be affordable. Cost shaped every part: FSR pressure sensors instead of medical-grade ones, and an ESP32 instead of a pricier board. Battery life is about 2h30 because a stronger battery would be heavier and release a lot more power, which is wrong for something worn on the foot.</p>
+        </div>
+        <div class="value__block">
+          <h4>In a team</h4>
+          <p>Each team in the spaghetti and marshmallow challenge got 500 in fake money to buy spaghetti, large marshmallows and small marshmallows, and had to build the tallest tower it could. I took charge. We started by planning what to buy and how we would arrange it, and we spent longer planning than building. The tower ended fairly tall, at the point where one more piece would have brought it down. We didn't win.</p>
+          <p>Looking back, we played it too safe. We planned so carefully that we left no time to take risks or try a second design. At the Tines hackathon I made the opposite mistake: I built the login without testing the flow, and it crashed. Working inside a constraint means planning enough to spend wisely, then building early enough to find out what fails. When I lead a team now, I set a hard limit on planning — 10 minutes for a task like this one — and then we build.</p>
+        </div>
+        <div class="value__block">
+          <h4>Why it fits backend work</h4>
+          <p>In the cloud, cost and latency are the constraints. I kept UniBudget's running costs as low as I could, but leaving the rollback environment running all the time still cost a lot, and in the end we retired the deployment because of cost.</p>
+          <p class="todo">TODO(Shaurya): one line on what I would do differently next time.</p>
+        </div>
       </article>
+
       <article class="value">
         <span class="value__num">Value 03</span>
         <h3>Write the reasoning down</h3>
-        <p>UniBudget's eleven decision records name a deploy role that is still too broad.</p>
+        <div class="value__block">
+          <h4>Why it matters</h4>
+          <p>When I started building UniBudget I kept no decision records. When I looked back at past changes, I couldn't see why I had made them. I would undo a decision, then rediscover the reason for it, and end up going round in a loop.</p>
+          <p>Once I started writing decision records, the loops stopped and I worked much faster. UniBudget ended with eleven records.</p>
+        </div>
+        <div class="value__block">
+          <h4>In a team</h4>
+          <p class="todo">TODO(Shaurya): one team moment that shows this value.</p>
+        </div>
+        <div class="value__block">
+          <h4>Why it fits backend work</h4>
+          <p>A service outlives the person who set it up. The next engineer, or my own team, needs to see why something was set up a certain way and how. My rollback drill (3m10s) only works because the steps are written down.</p>
+        </div>
       </article>
     </div>
   </section>
@@ -118,13 +159,14 @@
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
         <p class="body">I want work where being wrong is expensive: services that hold someone's data, devices that make a safety claim. I want to own a service end to end.</p>
+        <p class="body">What follows from that is a first goal with a date: a residency in January 2027, with Tines on the shortlist. The other four are on <a href="next.html">Where am I going next?</a></p>
       </div>
     </div>
   </section>
 
   <nav class="pager" aria-label="Portfolio pages">
     <a href="about.html">← About me</a>
-    <span class="pager__label">Section 02 of 06</span>
+    <span class="pager__label">Section 02 of 07</span>
     <a href="learning-from-others.html">Next: From others →</a>
   </nav>
 

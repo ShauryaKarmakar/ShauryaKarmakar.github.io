@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I developed this year — Shaurya Karmakar</title>
+<meta name="description" content="How Shaurya Karmakar developed this year: the UniBudget course build, Google AI Essentials, and teaching himself Python, Java and C. Immersive Software Engineering, University of Limerick.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shaurya Karmakar — Professional Portfolio">
+<meta property="og:title" content="How I developed this year — Shaurya Karmakar">
+<meta property="og:description" content="Three things that changed how I work, with the evidence held for each.">
+<meta property="og:url" content="https://shauryakarmakar.github.io/development.html">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Shaurya Karmakar">
+<meta name="theme-color" content="#0a0416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0416'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23ff5fb0' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300..600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="grid-field" aria-hidden="true"></div>
+<div class="grid-wave" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="topbar__id" href="index.html">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Shaurya Karmakar</span>
+  </a>
+  <nav class="topbar__nav" aria-label="Portfolio sections">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="learn-more.html">Learn more</a>
+    <a href="learning-from-others.html">From others</a>
+    <a href="industry.html">Industry</a>
+    <a href="beyond.html">Beyond</a>
+    <a href="development.html" aria-current="page">Developed</a>
+    <a href="next.html">Next</a>
+    <a href="work.html">Work</a>
+  </nav>
+  <span class="topbar__progress" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <p class="eyebrow">Section 06 · Development</p>
+    <h1>How I developed<br>this year</h1>
+    <p class="lede">Three things changed how I work. For each one: what I faced, what I learned, where I used it, and the next step.</p>
+    <div class="page-head__meta">
+      <span>Course build</span>
+      <span>AI tools</span>
+      <span>Three languages</span>
+      <span>Evidence held</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Activity 01</span>
+      <h2>CS4421: UniBudget</h2>
+      <p class="section-head__note">2026 · course build</p>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>Situation</h4>
+          <p class="body">A course build: a student budgeting app with per-user accounts, PostgreSQL data and a gated AWS release using CDK and ECS Fargate.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Learning</h4>
+          <ul class="points points--plain">
+            <li>Without decision records I kept undoing my own decisions and rediscovering why I'd made them. Once I wrote them down, I worked much faster.</li>
+            <li>You can't call a system reliable without tests, logs and metrics. UniBudget shipped with 306 tests and a 3m10s rollback drill.</li>
+            <li>Cloud cost is a design constraint. Leaving the rollback environment running cost so much that we retired the deployment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="block">
+          <h4>Application</h4>
+          <p class="body">I now keep decision records on every project. I do the same for study: I log what I studied, when and how, so that when I need to relearn something I know where to start.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Next step</h4>
+          <p class="body">Tighten the deploy role to least privilege. It is goal 3 on <a href="next.html">Where am I going next?</a></p>
+        </div>
+        <div class="callout" style="margin-top: 26px;">
+          <span class="callout__label">Evidence</span>
+          <p>The eleven decision records, the 306 tests and the rollback runbook live in the course repository. The repository is private, so the figures above are stated, not shown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Activity 02</span>
+      <h2>Google AI Essentials</h2>
+      <p class="section-head__note">Completed August 2026 · no certificate held</p>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>Situation</h4>
+          <p class="body">Before starting ISE I wanted to learn to use AI properly, not just paste answers from it.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Application</h4>
+          <p class="body">I've used that setup on almost every project and assignment this year. The AI panel in November changed how: I now write the code myself first, then use AI to check it.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="block">
+          <h4>Learning</h4>
+          <p class="body">I learned to set up Antigravity, connect it to Gemini, and work with it inside VS Code.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Next step</h4>
+          <p class="body">I've only learned one model. I want to build efficiently with skills and models suited to each task, try as many models as I can, and run a local model on my own machine.</p>
+        </div>
+        <p class="note">No certificate is held for this course. The date is from my own record, not from a document.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Activity 03</span>
+      <h2>Teaching myself new languages</h2>
+      <p class="section-head__note">May–August 2026 · CS50P, then Java, then C</p>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>Situation</h4>
+          <p class="body">I learned Python, Java and C before ISE to get a head start, so I could follow what was taught in class more easily. CS50P in May, Java in July, C in August, from Harvard's CS50P and YouTube tutorials.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Application</h4>
+          <p class="body">I used Python in my maths module to check a proof about an XOR network. With only four possible input combinations, I could test every case and confirm the inequalities held. In my computer architecture final project I used Java to build a tool that reports what a computer is made of: USB ports, devices and hubs, GPU drivers, the CPU with its speed, cores and threads, and the buses and bridges between them.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="block">
+          <h4>Learning</h4>
+          <p class="body">C made me understand memory and pointers, which Python hides.</p>
+        </div>
+        <div class="block" style="margin-top: 26px;">
+          <h4>Next step</h4>
+          <p class="body">Build one small project in C by March 2027. That is goal 5 on <a href="next.html">Where am I going next?</a></p>
+        </div>
+
+        <figure class="shot evidence-figure">
+          <button class="shot__open" type="button" aria-label="Enlarge: the CS50P certificate">
+            <img src="images/evidence/cs50p.webp" width="900" height="699" decoding="async"
+                 alt="CS50 certificate from Harvard University, awarded to Shaurya Karmakar in 2026 for completing CS50's Introduction to Programming with Python, including nine problem sets and one final project, signed by David J. Malan.">
+          </button>
+          <figcaption>CS50P certificate, Harvard University, awarded 2026. Nine problem sets and one final project. <a href="images/evidence/cs50p-original.jpeg">Original (JPEG) ↗</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Required evidence</span>
+      <h2>Programme records</h2>
+      <p class="section-head__note">Two items the module asks for, and where each one stands.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-top: clamp(22px, 3vw, 34px);">
+      <table>
+        <caption class="note" style="caption-side: bottom; text-align: left;">Both rows stay open until the file is in the folder. I do not claim completion without the document.</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">File</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Library Skills Programme</th>
+            <td>Completion date not confirmed</td>
+            <td><span class="todo">TODO(Shaurya): send the screenshot or certificate.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Assignment Toolkit</th>
+            <td>Completed; date not confirmed</td>
+            <td><span class="todo">TODO(Shaurya): send the file and the date.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>Other certificates I hold</h4>
+          <ul class="points points--plain points--tight">
+            <li><a href="images/evidence/cs50x-original.png">CS50x, Harvard University, 2024</a> — ten problem sets and one final project.</li>
+            <li><a href="images/evidence/trinity-grade-8-original.jpeg">Trinity College London, Grade 8 Performance Arts in Production, with Distinction</a> — October 2024, certificate issued 9 December 2024.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="block">
+          <h4>Why these are listed here</h4>
+          <p class="body">They are the documents I can open today. Neither is a substitute for the two programme records above, and I have not listed them as such.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-head__num">Reflection</span>
+      <h2>What changed, and what did not</h2>
+    </div>
+
+    <div class="cols" style="padding-top: clamp(26px, 4vw, 44px);">
+      <div class="reveal">
+        <div class="block">
+          <h4>So what</h4>
+          <p class="body">Two of the three changed a habit, not just a skill. I write decisions down before I forget the reason, and I write code before I ask AI to review it. The languages changed what I can read.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="block">
+          <h4>What did not change</h4>
+          <p class="body">I still test late. UniBudget had 306 tests, and my Tines login still fell over because nobody logged the requests. Knowing the rule and following it are different things.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Portfolio pages">
+    <a href="beyond.html">← Beyond</a>
+    <span class="pager__label">Section 06 of 07</span>
+    <a href="next.html">Next: Where next →</a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <p class="eyebrow">Shaurya Karmakar · Professional portfolio</p>
+    <p class="footer__note">University of Limerick. Diagrams are schematic, not photographs.</p>
+  </div>
+  <div class="footer__links">
+    <a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn ↗</a>
+    <a href="https://github.com/ShauryaKarmakar" rel="me">GitHub ↗</a>
+  </div>
+  <a class="footer__top" href="#main">Back to top ↑</a>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged document">
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" alt="">
+    <figcaption class="lightbox__caption"></figcaption>
+  </figure>
+  <button class="lightbox__close" type="button" aria-label="Close enlarged document">✕</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

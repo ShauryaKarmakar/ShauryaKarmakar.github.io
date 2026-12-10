@@ -88,7 +88,7 @@ p:last-child { margin-bottom: 0; }
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -151,13 +151,15 @@ p:last-child { margin-bottom: 0; }
 
 .topbar__nav {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
   margin-left: auto;
 }
 
 .topbar__nav a {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -789,7 +791,7 @@ main { padding: 0 var(--pad); }
 
 .figures dt {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -835,7 +837,7 @@ main { padding: 0 var(--pad); }
 .block h4 {
   margin: 0 0 14px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -905,7 +907,7 @@ main { padding: 0 var(--pad); }
 .callout__label {
   display: block;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
@@ -6324,4 +6326,396 @@ body::before {
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #ff5fb0, #a06bff);
   border-radius: 6px;
+}
+
+/* ============================================================
+   Identity lines and single-column hero
+   ============================================================ */
+
+.hero__grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.overture__line--interest {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  max-width: 56ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.overture__line--interest .eyebrow {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.value__block {
+  margin-top: 16px;
+}
+
+.value__block h4 {
+  margin: 0 0 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.value__block p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.value__block + .value__block {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+/* ============================================================
+   Evidence figures, unfinished notes
+   ============================================================ */
+
+.evidence-figure {
+  margin: 20px 0 0;
+  max-width: 560px;
+}
+
+.evidence-figure .shot__open {
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: #f6f2f7;
+}
+
+.evidence-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.evidence-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.evidence-figure figcaption a {
+  color: var(--ink-2);
+}
+
+.todo {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 15px;
+  margin-top: 20px;
+  max-width: 70ch;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #ffb3da;
+}
+
+/* ============================================================
+   Print: light paper, dark ink, no animation, links spelled out
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 16mm 14mm 18mm;
+}
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --paper-2: #f4f2f6;
+    --ink: #101014;
+    --ink-2: #23232a;
+    --ink-3: #4a4a55;
+    --rule: #c9c6d2;
+    --rule-strong: #8f8a9e;
+    --accent: #a3175f;
+  }
+
+  html,
+  body,
+  main,
+  section,
+  article,
+  header,
+  footer,
+  div,
+  .hero,
+  .page-head,
+  .chapter,
+  .cv,
+  .footer,
+  .speaker,
+  .value,
+  .callout,
+  .evidence__row,
+  .cv__card,
+  .chapter__inner {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #101014 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .hero__name,
+  .chapter__title,
+  .overture__name,
+  .cv__title,
+  .closing__text,
+  .page-head h1 {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #101014 !important;
+    color: #101014 !important;
+    text-shadow: none !important;
+  }
+
+  html::before,
+  html::after,
+  .topbar::after,
+  .page-head::after,
+  .hero::after,
+  .overture::after,
+  .grid-field,
+  .grid-wave,
+  .grid-canvas,
+  .skip,
+  .topbar,
+  .topbar__progress,
+  .pager,
+  .footer__top,
+  .overture__cue,
+  .journey__rail,
+  .lightbox,
+  .to-top,
+  .street,
+  .street__steps,
+  .route__hud,
+  .route__hint,
+  .project__aside,
+  .hero__meta-right {
+    display: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .reveal,
+  .diagram,
+  .speaker,
+  .value,
+  .shot,
+  .figure,
+  .chapter,
+  .w,
+  .w__i,
+  .index,
+  .stats,
+  .recognition {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .w {
+    display: inline !important;
+    overflow: visible !important;
+  }
+
+  .footer {
+    display: none !important;
+  }
+
+  /* The masthead and section titles carry a gradient fill, a chrome edge
+     and a colour-split drop shadow on screen. On paper: plain black. */
+  .overture__name,
+  .overture__name *,
+  .hero__name,
+  .hero__name *,
+  .page-head h1,
+  .page-head h1 *,
+  .section-head h2,
+  .section-head h2 *,
+  .chapter__title,
+  .chapter__title *,
+  .project__title,
+  .project__title *,
+  .cv__title,
+  .cv__title *,
+  .closing__text,
+  .closing__text *,
+  .w__i,
+  .w__i span {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #101014 !important;
+    -webkit-text-fill-color: #101014 !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  .todo {
+    color: #a3175f !important;
+    border-left-color: #a3175f !important;
+  }
+
+  .eyebrow,
+  .value__num,
+  .callout__label,
+  .skills dt,
+  .project__index,
+  .speaker__num,
+  .chapter__label {
+    color: #a3175f !important;
+    text-shadow: none !important;
+  }
+
+  .lede,
+  .body,
+  .note,
+  .callout p,
+  .points > li,
+  .evidence__row p,
+  .speaker__meta,
+  .facts dd {
+    color: #23232a !important;
+    max-width: none;
+  }
+
+  .lede,
+  .body,
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  .value,
+  .callout,
+  .evidence-figure,
+  .facts > div,
+  .cv__card,
+  .footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* The script splits display headings into word spans for the chrome
+     finish; on paper they have to be plain dark type. */
+  .w__i,
+  .w__i > span {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #101014 !important;
+    color: #101014 !important;
+    text-shadow: none !important;
+  }
+
+  .page-head,
+  .hero,
+  .overture,
+  .chapter,
+  .cv,
+  .project-section {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 0 !important;
+  }
+
+  .overture,
+  .page-head,
+  .hero {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  a {
+    color: #101014 !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  main a[href^="http"]::after,
+  footer a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 8pt;
+    color: #4a4a55;
+    word-break: break-all;
+  }
+
+  /* A file link in the archive still has to be findable from paper. */
+  main a[href^="images/"]::after,
+  main a[href^="cv/"]::after {
+    content: " (shauryakarmakar.github.io/" attr(href) ")";
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 8pt;
+    color: #4a4a55;
+    word-break: break-all;
+  }
+
+  .evidence-figure {
+    max-width: 120mm;
+  }
+
+  .evidence-figure .shot__open {
+    border: 1px solid #8f8a9e;
+  }
+
+  .chapter,
+  .chapter__inner,
+  .cv__card,
+  .callout,
+  .evidence__row,
+  .speaker,
+  .value {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-color: #c9c6d2 !important;
+  }
+
+  .chapter__ghost {
+    color: #ece9f0 !important;
+    text-shadow: none !important;
+  }
+
+  .footer {
+    border-top: 1px solid #c9c6d2;
+    padding-top: 10mm;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
 }

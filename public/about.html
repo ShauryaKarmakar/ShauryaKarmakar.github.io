@@ -39,8 +39,9 @@
     <a href="learning-from-others.html">From others</a>
     <a href="industry.html">Industry</a>
     <a href="beyond.html">Beyond</a>
+    <a href="development.html">Developed</a>
+    <a href="next.html">Next</a>
     <a href="work.html">Work</a>
-    <a href="street.html">Street</a>
   </nav>
   <span class="topbar__progress" aria-hidden="true"></span>
 </header>
@@ -55,9 +56,13 @@
 
     <h1 class="hero__name reveal">About me</h1>
 
-    <div class="hero__grid">
+    <div class="hero__grid hero__grid--single">
       <div class="hero__intro reveal">
         <p class="lede">First-year Immersive Software Engineering student at the University of Limerick. I came to software through hardware.</p>
+
+        <p class="body">I wired my first Arduino in Class IX. Between 2022 and 2026 I built a waste dehydrator, a drowsy-driver alert, a sensor-lined shoe and a budgeting app on AWS. Hardware taught me that a demo is not a result: my drowsy-driver model worked at home and performed much worse in a car. That is why the write-up lists accuracy and latency as not measured.</p>
+
+        <p class="body">I can now get a small system working on my own desk, and I can write down why I built it that way. I am still learning to prove that it works for someone else, under load, without me in the room.</p>
 
         <ul class="chips contact-links" aria-label="Profile and contact links">
           <li><a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn<span class="contact-links__arrow" aria-hidden="true">↗</span></a></li>
@@ -66,26 +71,18 @@
           <li><a href="cv/Shaurya-Karmakar-CV.pdf">CV<span class="contact-links__arrow" aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
-
-      <figure class="photo reveal">
-        <div class="photo__frame" role="img" aria-label="Placeholder for a professional photograph of Shaurya Karmakar">
-          <span class="photo__mono" aria-hidden="true">SK</span>
-          <span class="photo__hint">Professional photograph</span>
-        </div>
-        <figcaption>Placeholder — a professional photograph goes here.</figcaption>
-      </figure>
     </div>
   </section>
 
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Profile</span>
-      <h2>About me</h2>
+      <h2>The short version</h2>
     </div>
 
     <div class="cols" style="padding-top: clamp(28px, 4vw, 52px);">
       <div class="reveal">
-        <p class="body">I wired my first Arduino in Class IX. Between 2022 and 2026 I built a waste dehydrator, a drowsy-driver alert, a sensor-lined shoe and a budgeting app on AWS. Hardware taught me that a demo is not a result.</p>
+        <p class="body">I work best on a problem with a physical constraint: a budget, a battery, a sensor that is cheaper than the medical-grade one. My tendency is to build too early and test too late, so I now write the test for a flow before I add features to it.</p>
       </div>
 
       <dl class="facts reveal">
@@ -93,7 +90,8 @@
         <div><dt>Before UL</dt><dd>Delhi, then Chandigarh. Embedded systems, 2022–2025.</dd></div>
         <div><dt>School</dt><dd>Vivek High School, Chandigarh. XII 95.2%, X 93.4%, AP CS 5/5.</dd></div>
         <div><dt>Recognition</dt><dd>INSPIRE–MANAK ₹10,000 (2023); Emergent Ventures US$4,000 (2025).</dd></div>
-              </dl>
+        <div><dt>Aiming at</dt><dd>Backend and platform engineering.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -101,28 +99,33 @@
     <div class="section-head">
       <span class="section-head__num">Skills</span>
       <h2>Key skills</h2>
+      <p class="section-head__note">The same list appears on the CV and in the record on the homepage.</p>
     </div>
 
     <dl class="skills reveal" style="margin-top: clamp(28px, 4vw, 52px);">
       <div>
         <dt>Languages</dt>
-        <dd>Python, TypeScript, SQL, Arduino.</dd>
+        <dd>Python, C, Java, TypeScript, SQL, Arduino C/C++.</dd>
+      </div>
+      <div>
+        <dt>Web &amp; data</dt>
+        <dd>Astro, PostgreSQL, Supabase, Node-RED.</dd>
+      </div>
+      <div>
+        <dt>Cloud</dt>
+        <dd>AWS CDK, ECS Fargate.</dd>
       </div>
       <div>
         <dt>Embedded</dt>
         <dd>ESP32, Raspberry Pi, Arduino, sensors.</dd>
       </div>
       <div>
-        <dt>Web &amp; data</dt>
-        <dd>Astro, PostgreSQL, Node-RED.</dd>
-      </div>
-      <div>
         <dt>Vision</dt>
-        <dd>YOLOv5s, OpenCV, Dlib.</dd>
+        <dd>OpenCV, YOLOv5s, PyTorch, Dlib.</dd>
       </div>
       <div>
-        <dt>Cloud</dt>
-        <dd>AWS CDK, ECS Fargate.</dd>
+        <dt>Tools</dt>
+        <dd>Git, GitHub, VS Code, Arduino IDE.</dd>
       </div>
     </dl>
   </section>
@@ -135,7 +138,7 @@
 
     <div class="cols" style="padding-top: clamp(28px, 4vw, 52px);">
       <div class="reveal">
-        <p class="body">I am aiming at backend and platform work. My longer interest is where that meets physical systems.</p>
+        <p class="body">I am aiming at backend and platform work: services that hold someone's data, where a mistake is expensive. My longer interest is where that meets physical systems. My five goals for the next twelve months are on <a href="next.html">Where am I going next?</a></p>
       </div>
 
       <div class="reveal">
@@ -170,12 +173,14 @@
         <span class="contact__value"><a href="mailto:shauryakarmakar@gmail.com">shauryakarmakar@gmail.com</a></span>
       </li>
       <li>
+        <span class="contact__label">CV</span>
+        <span class="contact__value"><a href="cv/Shaurya-Karmakar-CV.pdf">PDF · A4 ↗</a></span>
       </li>
     </ul>
   </section>
 
   <nav class="pager" aria-label="Portfolio pages">
-    <span class="pager__label">Section 01 of 06</span>
+    <span class="pager__label">Section 01 of 07</span>
     <a href="learn-more.html">Next: Learn more →</a>
   </nav>
 
