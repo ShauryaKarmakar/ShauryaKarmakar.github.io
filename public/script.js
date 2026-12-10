@@ -207,6 +207,91 @@
     }, { passive: true });
   }
 
+  // ── Grid swell ─────────────────────────────────────────────
+  // The lines of the backdrop roll up and down like a slow swell at sea.
+  // The grid is cut into a few strips, and each strip sits a pixel or two
+  // above or below its neighbour. The offset runs from the top of the
+  // screen to the bottom like a wave on the water. Only a transform
+  // moves, so the graphics card slides each strip and no line is drawn
+  // again. The uprights of the grid do not change shape: a line that
+  // slides along itself is the same line, so the wave shows on the cross
+  // lines, which is how a swell reads.
+  //
+  // The lit window of the cursor rides on the same swell, because its
+  // lines are the same lines: it takes one more lift from the CSS, so
+  // the glow stays on the grid it belongs to.
+  if (!reduce) {
+    var field = document.querySelector(".grid-field");
+
+    // The street draws its own scene and keeps the grid away.
+    if (field && !document.body.classList.contains("street-page")) {
+      var RISE = 5;         // pixels above and below the rest
+      var WAVE = 1100;      // pixels from one crest to the next
+      var RATE = 1 / 14;    // crests that pass a point each second
+      var BANDS = 18;
+      var strips = [];
+
+      var build = function () {
+        strips.forEach(function (strip) {
+          if (strip.parentNode) strip.parentNode.removeChild(strip);
+        });
+        strips = [];
+
+        var h = field.clientHeight / BANDS;
+
+        for (var i = 0; i < BANDS; i++) {
+          var strip = document.createElement("span");
+          strip.className = "grid-field__strip";
+          // The picture of each strip starts where the page grid had it,
+          // so the lines run on from one strip to the next.
+          strip.style.backgroundPosition = "0 " + (-(i * h) % 64).toFixed(1) + "px";
+          // One pixel of overlap, so no seam can open between two strips.
+          strip.style.top = (i * h).toFixed(1) + "px";
+          strip.style.height = (h + 1).toFixed(1) + "px";
+          strip._mid = i * h + h / 2;
+          strip._mid = i * h + h / 2;
+          field.appendChild(strip);
+          strips.push(strip);
+        }
+
+        field.classList.add("has-swell");
+      };
+
+      var swell = function (y, t) {
+        return Math.sin((y / WAVE - t * RATE) * Math.PI * 2) * RISE;
+      };
+
+      var roll = function (now) {
+        var t = now / 1000;
+
+        for (var i = 0; i < strips.length; i++) {
+          var strip = strips[i];
+          strip.style.transform =
+            "translate3d(0, " + swell(strip._mid, t).toFixed(2) + "px, 0)";
+        }
+
+        // The lit lines under the cursor take the same lift as the page
+        // lines at that height, so the two stay on top of each other. The
+        // height is the one the wave is held at, which the CSS already
+        // keeps, so the two never drift apart.
+        var held = parseFloat(root.style.getPropertyValue("--py"));
+        if (isNaN(held)) held = window.innerHeight / 2;
+        root.style.setProperty("--swell", swell(held, t).toFixed(2) + "px");
+
+        window.requestAnimationFrame(roll);
+      };
+
+      var rebuild = 0;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(rebuild);
+        rebuild = window.setTimeout(build, 180);
+      }, { passive: true });
+
+      build();
+      window.requestAnimationFrame(roll);
+    }
+  }
+
   // ── Section headings: words rise out of a mask ──────────────
   if (!reduce) {
     Array.prototype.slice.call(document.querySelectorAll(".section-head h2, .chapter__title")).forEach(function (heading) {
