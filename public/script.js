@@ -5,34 +5,6 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
-  // ── Arriving on this page ───────────────────────────────────
-  // The page you left faded to the violet field first. This page then
-  // started hidden, in the same violet, and fades up from it. A small head
-  // script sets the first class before the first paint, so nothing jumps
-  // into view between the two pages.
-  if (root.classList.contains("nav-arrive")) {
-    try { sessionStorage.removeItem("navfade"); } catch (err) { /* private mode */ }
-
-    if (reduce) {
-      root.classList.remove("nav-arrive");
-      root.style.backgroundColor = "";
-    } else {
-      // Two frames: the cover is on screen and the page is painted under it,
-      // then the cover lifts and the page is simply there.
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          root.classList.add("nav-arrive-out");
-          // The cover is solid at this moment, so the colour from the head
-          // script can go without a flicker.
-          root.style.backgroundColor = "";
-          window.setTimeout(function () {
-            root.classList.remove("nav-arrive", "nav-arrive-out");
-          }, 900);
-        });
-      });
-    }
-  }
-
   // ── Scroll progress bar in the top bar ──────────────────────
   // Written directly on scroll so it keeps working in tabs where
   // requestAnimationFrame is throttled.
@@ -86,7 +58,6 @@
           { duration: 280, easing: "ease-out", fill: "both" }
         );
       }
-      try { sessionStorage.setItem("navfade", "1"); } catch (err) { /* private mode */ }
       return veilFade;
     };
 
