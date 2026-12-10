@@ -243,9 +243,10 @@
         var TILT = 0.004;   // a little phase per line, so the lines do not
                             // move as one slab
         var STEP = 8;       // pixels between points along a line
-        var GLOW = 136;     // radius of the light under the cursor
-                            // (square root of 2 times 96, so the lit
-                            // disc covers twice the area it used to)
+        var GLOW = 192;     // radius of the light under the cursor
+                            // (square root of 2 times 136, so the lit
+                            // disc covers twice the area it covered
+                            // before, and four times the first 96)
         var LEVEL = 0.34;   // how strong the light is: kept low so the
                             // words under the pointer stay readable
 
