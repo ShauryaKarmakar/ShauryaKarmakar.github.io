@@ -2052,31 +2052,8 @@ section[id] {
    ============================================================ */
 
 /* ── Pointer light ─────────────────────────────────────────
-   Fixed to the viewport, not the masthead, so it never stops at
-   a panel edge; both gradients fade out well inside the window. */
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.7s ease;
-  background:
-    radial-gradient(
-      360px 360px at var(--px, 50%) var(--py, 32%),
-      rgba(255, 95, 176, 0.16),
-      transparent 72%
-    ),
-    radial-gradient(
-      780px 780px at var(--px, 50%) var(--py, 32%),
-      rgba(160, 107, 255, 0.09),
-      transparent 74%
-    );
-}
-
-body.has-pointer-light::after { opacity: 1; }
+   There is no glow that follows the pointer now. The grid lines move
+   instead; see Retrowave II at the foot of this file. */
 
 /* The engineering grid breathes very slowly behind the masthead */
 .hero::before {
@@ -2165,7 +2142,7 @@ body.has-pointer-light::after { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero::before { animation: none; }
-  body::after { display: none; }
+
   .words .w__i { transform: none; transition: none; }
   .section-head::after { transform: scaleX(1); transition: none; }
   .value::after,
@@ -5891,8 +5868,9 @@ a:focus-visible { outline-color: var(--accent); }
 .section-head h2,
 .chapter__title,
 .project__title {
-  color: #fff6fc;
-  text-shadow: 0 0 28px rgba(255, 95, 176, 0.38);
+  color: #ffe8f7;
+  text-shadow: 0 0 30px rgba(255, 95, 176, 0.45),
+               0 0 3px rgba(255, 214, 240, 0.45);
 }
 
 /* ── The engineering grid, flat behind every masthead ───────
@@ -6063,12 +6041,13 @@ html {
 }
 
 /* ============================================================
-   Retrowave II - the grid under the whole page, and a burning horizon
-   One fixed layer sits behind all the content of every page. It holds
-   the page grid, and the grid slides a little against the cursor. A
-   brighter copy of the same grid is lit around the pointer, so the room
-   turns as you move. At the foot of the screen the horizon burns behind
-   slats of pink. It is all CSS, so not one word is added to a page.
+   Retrowave II - grids that move with the cursor
+   One fixed layer sits behind all the content of every page. The grid
+   lines themselves are the parallax: they slide against the cursor, and
+   no glow follows the pointer any more. Under them lies a second grid,
+   laid flat and tipped away at the foot of every screen, and a sun goes
+   down behind slats on the horizon. It is all CSS, so not one word is
+   added to a page.
    ============================================================ */
 
 .grid-field {
@@ -6078,74 +6057,218 @@ html {
   pointer-events: none;
   overflow: hidden;
   background-image:
-    linear-gradient(to right, rgba(86, 232, 255, 0.17) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 95, 176, 0.15) 1px, transparent 1px);
+    linear-gradient(to right, rgba(86, 232, 255, 0.19) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.17) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px;
   /* The offset grows with the distance from the middle of the window, in
-     the opposite direction, so the grid reads as a floor under the page. */
+     the opposite direction, so the lines read as a wall behind the page. */
   background-position:
-    calc((var(--px, 50vw) - 50vw) * -0.09)
-    calc((var(--py, 50vh) - 50vh) * -0.09);
+    calc((var(--px, 50vw) - 50vw) * -0.12)
+    calc((var(--py, 50vh) - 50vh) * -0.12);
 }
 
-/* The same grid, brighter, lit only around the pointer. Same cell size and
-   the same offset, so the lines meet exactly and only the light moves. */
-.grid-field::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(120, 244, 255, 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 122, 190, 0.46) 1px, transparent 1px);
-  background-size: 64px 64px, 64px 64px;
-  background-position:
-    calc((var(--px, 50vw) - 50vw) * -0.09)
-    calc((var(--py, 50vh) - 50vh) * -0.09);
-  -webkit-mask-image: radial-gradient(300px 300px at var(--px, 50vw) var(--py, 50vh), #000 8%, transparent 76%);
-  mask-image: radial-gradient(300px 300px at var(--px, 50vw) var(--py, 50vh), #000 8%, transparent 76%);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-body.has-pointer-light .grid-field::after { opacity: 1; }
-
-/* The horizon: a sun going down behind the slats, at the bottom of
-   every screen. It sits under the content, never over it. */
+/* The horizon: a sun going down behind slats, under both grids. It
+   paints first, so the floor lies over its light. */
 .grid-field::before {
   content: "";
   position: absolute;
-  left: -12%;
-  right: -12%;
+  left: 0;
+  right: 0;
   bottom: 0;
-  height: min(34vh, 320px);
+  height: min(32vh, 300px);
   background-image:
     repeating-linear-gradient(180deg,
-      rgba(255, 95, 176, 0.14) 0 1px,
+      rgba(255, 95, 176, 0.15) 0 1px,
       transparent 1px 11px),
-    radial-gradient(68% 130% at 50% 128%,
-      rgba(255, 77, 158, 0.24) 0%,
-      rgba(150, 58, 190, 0.12) 46%,
+    radial-gradient(66% 128% at 50% 126%,
+      rgba(255, 77, 158, 0.28) 0%,
+      rgba(150, 58, 190, 0.13) 46%,
       transparent 72%);
-  -webkit-mask-image: linear-gradient(to top, #000 14%, transparent 88%);
-  mask-image: linear-gradient(to top, #000 14%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 86%);
+  mask-image: linear-gradient(to top, #000 12%, transparent 86%);
+}
+
+/* The road: the same grid laid flat and tipped away at the foot of the
+   screen. It slides harder than the page grid, so the two depths pull
+   apart as the cursor crosses the window. */
+.grid-field::after {
+  content: "";
+  position: absolute;
+  left: -22%;
+  right: -22%;
+  bottom: 0;
+  height: min(30vh, 260px);
+  background-image:
+    linear-gradient(to right, rgba(255, 95, 176, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(86, 232, 255, 0.26) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px;
+  background-position:
+    calc((var(--px, 50vw) - 50vw) * -0.28)
+    calc((var(--py, 50vh) - 50vh) * -0.28);
+  transform: perspective(560px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 58%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 58%);
 }
 
 /* The street draws its own scene and keeps it clear. */
 html:has(body.street-page) .grid-field { display: none; }
 
-/* A neon edge along the bottom of the bar. */
+/* A neon edge along the bottom of the bar, with a fine grid inside it. */
 .topbar {
   border-bottom-color: rgba(255, 95, 176, 0.32);
   box-shadow: 0 1px 0 rgba(86, 232, 255, 0.2),
               0 18px 44px -34px rgba(255, 95, 176, 0.9);
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px, 22px 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-field::after { display: none; }
-  .grid-field {
+  .grid-field,
+  .grid-field::before,
+  .grid-field::after {
     background-position: 0 0;
   }
   .overture__name,
   .hero__name,
   .page-head h1 { filter: none; }
+}
+
+/* ============================================================
+   Retrowave III - a grid in every part of the page
+   The masthead was the only place with a grid. Now the panels, the
+   cards, the fact tables and the foot of the page carry one too, so
+   the whole page stands in the same room. The sky goes violet, stars
+   come out, and the small labels burn pink.
+   ============================================================ */
+
+/* ── Deep violet night, pink rules ──────────────────────────── */
+
+:root {
+  --paper: #0a0518;
+  --paper-2: #150b28;
+  --paper-3: #1d1136;
+  --ink-2: #bfb4d6;
+  --ink-3: #9a8fbb;
+  --rule: rgba(255, 168, 219, 0.13);
+  --rule-strong: rgba(255, 190, 230, 0.26);
+  --accent: #ff5fb0;
+  --accent-soft: rgba(255, 95, 176, 0.16);
+}
+
+/* ── Grids inside the page ───────────────────────────────────
+   32px for panels, 24px for the small cards: the same family as the
+   page grid, one step finer. */
+
+.project,
+.chapter,
+.pager,
+.footer {
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+}
+
+.value,
+.speaker,
+.callout {
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+}
+
+/* The words of a section heading carry the same chrome finish as the
+   masthead. The script splits them into spans, so the picture is set on
+   the spans themselves. */
+.section-head h2 .w__i,
+.chapter__title .w__i {
+  background-image: linear-gradient(180deg,
+    #ffffff 0%,
+    #ffe9f8 30%,
+    #ff9ed6 64%,
+    #ffd6f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.skills > div,
+.evidence__row {
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+}
+
+/* The fact cells keep their dark fill, with the grid laid over it. */
+.stats__item,
+.figures > div,
+.chain__list li {
+  background-image:
+    linear-gradient(to right, rgba(86, 232, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 95, 176, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 95, 176, 0.05) 0%, rgba(19, 7, 38, 0.92) 60%);
+  background-size: 24px 24px, 24px 24px, auto;
+}
+
+/* ── Stars over the sky ─────────────────────────────────────*/ 
+
+body::before {
+  background:
+    radial-gradient(1.2px 1.2px at 22% 26%, rgba(255, 255, 255, 0.42), transparent 100%),
+    radial-gradient(1px 1px at 68% 14%, rgba(186, 240, 255, 0.34), transparent 100%),
+    radial-gradient(1.4px 1.4px at 84% 58%, rgba(255, 214, 240, 0.3), transparent 100%),
+    radial-gradient(820px 520px at 78% -8%, rgba(160, 107, 255, 0.26), transparent 70%),
+    radial-gradient(640px 420px at 2% 0%, rgba(255, 95, 176, 0.13), transparent 72%);
+  background-size: 260px 240px, 210px 280px, 340px 300px, auto, auto;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+}
+
+/* ── Small labels burn pink ────────────────────────────────── */
+
+.eyebrow,
+.value__num,
+.callout__label,
+.skills dt,
+.project__index {
+  color: #ffb3da;
+  text-shadow: 0 0 12px rgba(255, 95, 176, 0.6);
+}
+
+.topbar__id .dot {
+  background: #ff5fb0;
+  box-shadow: 0 0 10px rgba(255, 95, 176, 0.9);
+}
+
+/* Chips and contact buttons light up pink, not blue. */
+.chips li:hover {
+  border-color: rgba(255, 95, 176, 0.55);
+  background: rgba(255, 95, 176, 0.1);
+  color: var(--ink);
+}
+
+.contact-links li:hover {
+  border-color: rgba(255, 95, 176, 0.6);
+  background: rgba(255, 95, 176, 0.12);
+  box-shadow: 0 0 24px -8px rgba(255, 95, 176, 0.8);
+}
+
+.contact-links li:hover .contact-links__arrow { color: #ffd0e8; }
+
+/* The contents rows light from the left, in pink. */
+.index a:hover,
+.index a:focus-visible {
+  background-image: linear-gradient(90deg, rgba(255, 95, 176, 0.14), transparent 72%);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0416; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff5fb0, #a06bff);
+  border-radius: 6px;
 }
