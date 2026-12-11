@@ -5,25 +5,71 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
-  // ── Scroll progress bar in the top bar ──────────────────────
-  // Written directly on scroll so it keeps working in tabs where
-  // requestAnimationFrame is throttled.
+  // ── Scroll ─────────────────────────────────────────────────
+  // One handler for everything that follows the scroll. It reads the page
+  // once and writes once, inside the next frame, so a fast scroll cannot
+  // pile up work it has no time to finish.
   var topbar = document.querySelector(".topbar");
+  var cue = document.querySelector(".overture__cue");
+  var overture = document.querySelector(".overture");
+  var toTop = null;
+  var overtureHeight = 0;
+  var queued = false;
+  var lastProgress = "";
+  var lastOut = "";
 
-  function updateProgress() {
+  var measure = function () {
+    overtureHeight = overture ? overture.offsetHeight || window.innerHeight : 0;
+  };
+
+  var paint = function () {
+    var y = window.scrollY || 0;
     var max = root.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    root.style.setProperty("--progress", p.toFixed(4));
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    var next = p.toFixed(4);
 
-    if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 6);
-    document.body.classList.toggle("is-deep", window.scrollY > 600);
-    if (toTop) toTop.tabIndex = window.scrollY > 600 ? 0 : -1;
-  }
+    // Written only when it moves: a value set to what it already was
+    // still makes the browser look at the styles of the page again.
+    if (next !== lastProgress) {
+      lastProgress = next;
+      root.style.setProperty("--progress", next);
+    }
 
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress, { passive: true });
+    if (topbar) topbar.classList.toggle("is-scrolled", y > 6);
+    document.body.classList.toggle("is-deep", y > 600);
+    if (toTop) toTop.tabIndex = y > 600 ? 0 : -1;
 
-  updateProgress();
+    // The front door eases away as the first chapter arrives.
+    if (cue) {
+      cue.classList.toggle("is-hidden", y > 40);
+
+      if (overture && overtureHeight > 0) {
+        var q = Math.min(1, Math.max(0, y / overtureHeight)).toFixed(3);
+        if (q !== lastOut) {
+          lastOut = q;
+          overture.style.setProperty("--overture-out", q);
+        }
+      }
+    }
+  };
+
+  var onScroll = function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () {
+      queued = false;
+      paint();
+    });
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () {
+    measure();
+    onScroll();
+  }, { passive: true });
+
+  measure();
+  paint();
 
   // ── Page transition veil ────────────────────────────────────
   // Internal links fade the page to the navy field before the next
@@ -154,235 +200,232 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  // ── Grid wave ──────────────────────────────────────────────
-  // The wave of violet lines follows the cursor with a short ease, so it
-  // trails a moment behind the pointer instead of snapping to it. The CSS
-  // reads the two values and holds the wave there. A window set to reduced
-  // motion, or a touch screen with no pointer, gets no wave: nothing is
-  // set for it, so the grid stays plain.
-  if (!reduce && window.matchMedia("(hover: hover)").matches) {
-    var pointerX = window.innerWidth / 2;
-    var pointerY = window.innerHeight / 2;
-    var waveX = pointerX;
-    var waveY = pointerY;
-    var following = false;
-    var seen = false;
-
-    var step = function () {
-      waveX += (pointerX - waveX) * 0.14;
-      waveY += (pointerY - waveY) * 0.14;
-      root.style.setProperty("--px", Math.round(waveX) + "px");
-      root.style.setProperty("--py", Math.round(waveY) + "px");
-
-      if (Math.abs(pointerX - waveX) > 0.5 || Math.abs(pointerY - waveY) > 0.5) {
-        window.requestAnimationFrame(step);
-      } else {
-        following = false;
-      }
-    };
-
-    window.addEventListener("pointermove", function (event) {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-
-      if (!seen) {
-        // First sighting: put the wave at the cursor, so it is right even
-        // in windows where animation frames are throttled.
-        seen = true;
-        waveX = pointerX;
-        waveY = pointerY;
-        root.style.setProperty("--px", Math.round(waveX) + "px");
-        root.style.setProperty("--py", Math.round(waveY) + "px");
-        return;
-      }
-
-      if (!following) {
-        following = true;
-        window.requestAnimationFrame(step);
-      }
-    }, { passive: true });
-  }
-
-  // ── Grid swell ─────────────────────────────────────────────
-  // The lines of the backdrop roll up and down like a slow swell at sea.
-  // The grid is cut into a few strips, and each strip sits a pixel or two
-  // above or below its neighbour. The offset runs from the top of the
-  // screen to the bottom like a wave on the water. Only a transform
-  // moves, so the graphics card slides each strip and no line is drawn
-  // again. The uprights of the grid do not change shape: a line that
-  // slides along itself is the same line, so the wave shows on the cross
-  // lines, which is how a swell reads.
+  // ── The grid: a swell and a light under the pointer ─────────
+  // The lines of the backdrop roll up and down like a slow swell at sea,
+  // and the light under the pointer sits on the lines themselves. Both
+  // are drawn on one canvas, as curves, so a cross line is one unbroken
+  // ripple from the left edge to the right edge.
   //
-  // The lit window of the cursor rides on the same swell, because its
-  // lines are the same lines: it takes one more lift from the CSS, so
-  // the glow stays on the grid it belongs to.
+  // The pointer position is kept in plain numbers here and never written
+  // on the page. A value written on the page is a change to its styles,
+  // and the browser then has to look at every element again, sixty times
+  // a second. Drawing costs a frame; a style change costs the page.
+  //
+  // The glow also sets nothing for a window with reduced motion or a
+  // touch screen: the plain grid is the whole picture there.
   if (!reduce) {
     var field = document.querySelector(".grid-field");
+    var canvas = field ? document.createElement("canvas") : null;
+    var ctx = canvas ? canvas.getContext("2d") : null;
 
-    if (field) {
-      // The lines are drawn on one canvas, as curves, so a cross line is
-      // one unbroken ripple from the left edge to the right edge. A grid
-      // cut into strips would step at every seam; a drawn curve cannot.
-      var canvas = document.createElement("canvas");
+    if (ctx) {
       canvas.className = "grid-canvas";
       canvas.setAttribute("aria-hidden", "true");
-      var ctx = canvas.getContext("2d");
+      // The plain lines of the field step aside: the canvas has them.
+      field.classList.add("has-canvas");
+      field.appendChild(canvas);
 
-      if (ctx) {
-        field.appendChild(canvas);
+      var CELL = 64;      // one cell of the grid, as wide as the CSS has it
+      var RISE = 12;      // pixels a cross line rises and falls
+      var WAVE = 460;     // pixels from one crest to the next
+      var RATE = 1 / 6;   // crests that pass a point each second
+      var TILT = 0.004;   // a little phase per line, so the lines do not
+                          // move as one slab
+      var STEP = 8;       // pixels between points along a line
+      var GLOW = 227;     // radius of the light under the cursor
+                          // (square root of 1.4 times 192, so the lit
+                          // disc covers 40% more area again: about
+                          // five and a half times the first 96)
+      var LEVEL = 0.34;   // how strong the light is: kept low so the
+                          // words under the pointer stay readable
 
-        var CELL = 64;      // one cell of the grid, as wide as the CSS has it
-        var RISE = 12;      // pixels a cross line rises and falls
-        var WAVE = 460;     // pixels from one crest to the next
-        var RATE = 1 / 6;   // crests that pass a point each second
-        var TILT = 0.004;   // a little phase per line, so the lines do not
-                            // move as one slab
-        var STEP = 8;       // pixels between points along a line
-        var GLOW = 227;     // radius of the light under the cursor
-                            // (square root of 1.4 times 192, so the lit
-                            // disc covers 40% more area again: about
-                            // five and a half times the first 96)
-        var LEVEL = 0.34;   // how strong the light is: kept low so the
-                            // words under the pointer stay readable
+      var upright = "rgba(86, 232, 255, 0.12)";
+      var cross = "rgba(255, 95, 176, 0.1)";
 
-        var upright = "rgba(86, 232, 255, 0.12)";
-        var cross = "rgba(255, 95, 176, 0.1)";
+      var ratio = 1;
+      var w = 0;
+      var h = 0;
+      var uprights = null;  // the straight lines: traced once, never again
 
-        var ratio = 1;
-        var w = 0;
-        var h = 0;
+      var size = function () {
+        ratio = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        var size = function () {
-          ratio = Math.min(window.devicePixelRatio || 1, 2);
-          w = window.innerWidth;
-          h = window.innerHeight;
-          canvas.width = Math.round(w * ratio);
-          canvas.height = Math.round(h * ratio);
-          canvas.style.width = w + "px";
-          canvas.style.height = h + "px";
-          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        };
-        size();
+        uprights = new Path2D();
+        for (var x = 0; x <= w; x += CELL) {
+          uprights.moveTo(x + 0.5, 0);
+          uprights.lineTo(x + 0.5, h);
+        }
+      };
+      size();
 
-        // A touch screen has no cursor. The light follows the finger while
-        // it is down and fades out after it lifts, so a phone shows the
-        // same light on the lines under the finger.
-        var touchX = -9999;
-        var touchY = -9999;
-        var touchFade = 0;
-        var lastTouch = 0;
-        var lastFrame = 0;
+      // Where the light is going, and where it is now: it follows the
+      // pointer with a short ease, so it trails a moment behind it.
+      var aimX = w / 2;
+      var aimY = h / 2;
+      var litX = -9999;
+      var litY = -9999;
+      var seen = false;
 
-        var follow = function (event) {
-          if (event.pointerType === "mouse" || event.pointerType === "pen") return;
-          touchX = event.clientX;
-          touchY = event.clientY;
-          touchFade = 1;
-          lastTouch = performance.now();
-        };
-        document.addEventListener("pointerdown", follow, { passive: true });
-        document.addEventListener("pointermove", follow, { passive: true });
+      if (window.matchMedia("(hover: hover)").matches) {
+        window.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          aimX = event.clientX;
+          aimY = event.clientY;
 
-        // Where a cross line sits at this moment: the wave runs across the
-        // screen, and each line is a little later than the one above it.
-        var lift = function (x, y, t) {
-          return y + RISE * Math.sin((x / WAVE - t * RATE) * Math.PI * 2 + y * TILT);
-        };
-
-        // A light that is bright at the cursor and fades out round it. It
-        // is used as the colour of the stroke, so the glow lies on the
-        // lines themselves and cannot come loose from them.
-        var lit = function (px, py, bright) {
-          var g = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
-          var b = bright * LEVEL;
-          // The light is spent well before the edge of the disc it is
-          // drawn in, so a line fades away and never ends at a cut.
-          g.addColorStop(0, "rgba(252, 255, 255, " + b.toFixed(2) + ")");
-          g.addColorStop(0.3, "rgba(210, 253, 255, " + (b * 0.9).toFixed(2) + ")");
-          g.addColorStop(0.55, "rgba(164, 248, 255, " + (b * 0.52).toFixed(2) + ")");
-          g.addColorStop(0.75, "rgba(136, 244, 255, " + (b * 0.2).toFixed(2) + ")");
-          g.addColorStop(0.9, "rgba(124, 240, 255, " + (b * 0.05).toFixed(2) + ")");
-          g.addColorStop(1, "rgba(120, 238, 255, 0)");
-          return g;
-        };
-
-        var draw = function (now) {
-          if (canvas.width !== Math.round(window.innerWidth * ratio) ||
-              canvas.height !== Math.round(window.innerHeight * ratio)) size();
-
-          var t = now / 1000;
-          var dt = lastFrame ? Math.min(now - lastFrame, 60) : 16;
-          lastFrame = now;
-          ctx.clearRect(0, 0, w, h);
-
-          var uprights = new Path2D();
-          var waves = new Path2D();
-          var x;
-          var y;
-
-          for (x = 0; x <= w; x += CELL) {
-            uprights.moveTo(x + 0.5, 0);
-            uprights.lineTo(x + 0.5, h);
+          // First sighting: put the light at the pointer, so it is right
+          // even in a window where frames are throttled.
+          if (!seen) {
+            seen = true;
+            litX = aimX;
+            litY = aimY;
           }
-          for (y = -CELL; y <= h + CELL; y += CELL) {
-            waves.moveTo(0, lift(0, y, t));
-            for (x = STEP; x <= w; x += STEP) waves.lineTo(x, lift(x, y, t));
+        }, { passive: true });
+      }
+
+      // A touch screen has no cursor. The light follows the finger while
+      // it is down and fades out after it lifts, so a phone shows the
+      // same light on the lines under the finger.
+      var touchX = -9999;
+      var touchY = -9999;
+      var touchFade = 0;
+      var lastTouch = 0;
+      var lastFrame = 0;
+
+      var follow = function (event) {
+        if (event.pointerType === "mouse" || event.pointerType === "pen") return;
+        touchX = event.clientX;
+        touchY = event.clientY;
+        touchFade = 1;
+        lastTouch = performance.now();
+      };
+      document.addEventListener("pointerdown", follow, { passive: true });
+      document.addEventListener("pointermove", follow, { passive: true });
+
+      // Where a cross line sits at this moment: the wave runs across the
+      // screen, and each line is a little later than the one above it.
+      var lift = function (x, y, t) {
+        return y + RISE * Math.sin((x / WAVE - t * RATE) * Math.PI * 2 + y * TILT);
+      };
+
+      var draw = function (now) {
+        if (canvas.width !== Math.round(window.innerWidth * ratio) ||
+            canvas.height !== Math.round(window.innerHeight * ratio)) size();
+
+        var t = now / 1000;
+        var dt = lastFrame ? Math.min(now - lastFrame, 60) : 16;
+        lastFrame = now;
+
+        // The ease is measured in frames of 16.7ms, so the trail feels the
+        // same on a slow screen as on a fast one.
+        if (seen) {
+          var k = 1 - Math.pow(0.86, dt / 16.7);
+          litX += (aimX - litX) * k;
+          litY += (aimY - litY) * k;
+        }
+
+        var px = touchFade > 0 ? touchX : litX;
+        var py = touchFade > 0 ? touchY : litY;
+        var light = touchFade > 0 ? touchFade : 1;
+
+        if (touchFade > 0) {
+          // The glow waits a moment after the finger lifts, then fades.
+          if (now - lastTouch > 400) touchFade = Math.max(0, touchFade - dt / 300);
+        }
+
+        ctx.clearRect(0, 0, w, h);
+
+        var waves = new Path2D();
+        for (var y = -CELL; y <= h + CELL; y += CELL) {
+          waves.moveTo(0, lift(0, y, t));
+          for (var x = STEP; x <= w; x += STEP) waves.lineTo(x, lift(x, y, t));
+        }
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = upright;
+        ctx.stroke(uprights);
+        ctx.strokeStyle = cross;
+        ctx.stroke(waves);
+
+        if (px > -1000) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, GLOW, 0, Math.PI * 2);
+          ctx.clip();
+
+          // Only the part of the lines the light can reach is traced
+          // again. The clip hides the rest, so tracing it would be work
+          // with nothing to show, and the light is a small disc on a wide
+          // screen.
+          var litUprights = new Path2D();
+          var first = Math.max(0, Math.floor((px - GLOW) / CELL) * CELL);
+          var last = Math.min(w, px + GLOW);
+          for (var ux = first; ux <= last; ux += CELL) {
+            litUprights.moveTo(ux + 0.5, 0);
+            litUprights.lineTo(ux + 0.5, h);
           }
 
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = upright;
-          ctx.stroke(uprights);
-          ctx.strokeStyle = cross;
-          ctx.stroke(waves);
-
-          var px = parseFloat(root.style.getPropertyValue("--px"));
-          var py = parseFloat(root.style.getPropertyValue("--py"));
-          var light = 1;
-
-          if (touchFade > 0) {
-            px = touchX;
-            py = touchY;
-            light = touchFade;
-            // The glow waits a moment after the finger lifts, then fades.
-            if (now - lastTouch > 400) {
-              touchFade = Math.max(0, touchFade - dt / 300);
+          var litWaves = new Path2D();
+          var from = Math.max(0, Math.floor((px - GLOW) / STEP) * STEP);
+          var to = Math.min(w, px + GLOW);
+          var top = py - GLOW - RISE - CELL;
+          var bottom = py + GLOW + RISE + CELL;
+          for (var ly = -CELL; ly <= h + CELL; ly += CELL) {
+            if (ly < top || ly > bottom) continue;
+            litWaves.moveTo(from, lift(from, ly, t));
+            for (var lx = from + STEP; lx <= to; lx += STEP) {
+              litWaves.lineTo(lx, lift(lx, ly, t));
             }
           }
 
-          if (!isNaN(px) && !isNaN(py) && px > -1000) {
-            // The light is kept inside a small disc round the point, so it
-            // lights the few lines that pass through it and no more.
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(px, py, GLOW, 0, Math.PI * 2);
-            ctx.clip();
+          // One light, used as the colour of the strokes: bright at the
+          // pointer and spent well before the edge of the disc, so a line
+          // fades away and never ends at a cut. The three widths share it,
+          // and their strength comes from the alpha, so only one gradient
+          // is built for a frame.
+          var b = LEVEL;
+          var glow = ctx.createRadialGradient(px, py, 0, px, py, GLOW);
+          glow.addColorStop(0, "rgba(252, 255, 255, " + b.toFixed(2) + ")");
+          glow.addColorStop(0.3, "rgba(210, 253, 255, " + (b * 0.9).toFixed(2) + ")");
+          glow.addColorStop(0.55, "rgba(164, 248, 255, " + (b * 0.52).toFixed(2) + ")");
+          glow.addColorStop(0.75, "rgba(136, 244, 255, " + (b * 0.2).toFixed(2) + ")");
+          glow.addColorStop(0.9, "rgba(124, 240, 255, " + (b * 0.05).toFixed(2) + ")");
+          glow.addColorStop(1, "rgba(120, 238, 255, 0)");
+          ctx.strokeStyle = glow;
 
-            // The same two paths, stroked again with the light: a thick
-            // core, a band round it and a soft bloom, all in the same
-            // curves as the lines themselves.
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = lit(px, py, light);
-            ctx.stroke(uprights);
-            ctx.stroke(waves);
-            ctx.lineWidth = 9;
-            ctx.strokeStyle = lit(px, py, 0.68 * light);
-            ctx.stroke(uprights);
-            ctx.stroke(waves);
-            ctx.lineWidth = 20;
-            ctx.strokeStyle = lit(px, py, 0.32 * light);
-            ctx.stroke(uprights);
-            ctx.stroke(waves);
+          // A thick core, a band round it and a soft bloom, all in the
+          // same curves as the lines themselves.
+          ctx.globalAlpha = light;
+          ctx.lineWidth = 3;
+          ctx.stroke(litUprights);
+          ctx.stroke(litWaves);
+          ctx.globalAlpha = 0.68 * light;
+          ctx.lineWidth = 9;
+          ctx.stroke(litUprights);
+          ctx.stroke(litWaves);
+          ctx.globalAlpha = 0.32 * light;
+          ctx.lineWidth = 20;
+          ctx.stroke(litUprights);
+          ctx.stroke(litWaves);
+          ctx.globalAlpha = 1;
 
-            ctx.restore();
-          }
+          ctx.restore();
+        }
 
-          window.requestAnimationFrame(draw);
-        };
-
-        // The plain lines of the field step aside: the canvas has them.
-        field.classList.add("has-canvas");
         window.requestAnimationFrame(draw);
-      }
+      };
+
+      // A new size means new lines: take the new width and height now, so
+      // the first frame after a resize is not a stretched picture.
+      window.addEventListener("resize", size, { passive: true });
+
+      window.requestAnimationFrame(draw);
     }
   }
 
@@ -514,7 +557,7 @@
   }
 
   // ── Back to top ─────────────────────────────────────────────
-  var toTop = document.createElement("button");
+  toTop = document.createElement("button");
   toTop.type = "button";
   toTop.className = "to-top";
   toTop.setAttribute("aria-label", "Back to top");
@@ -552,27 +595,8 @@
 })();
 
 
-/* Front door: mark the section in view and dismiss the scroll cue */
+/* Jump rail: mark the section in view */
 (function () {
-  var cue = document.querySelector(".overture__cue");
-  var overture = document.querySelector(".overture");
-  if (cue) {
-    var hideCue = function () {
-      var y = window.pageYOffset || 0;
-      cue.classList.toggle("is-hidden", y > 40);
-
-      // The front door eases away as the first chapter arrives.
-      if (overture) {
-        var height = overture.offsetHeight || window.innerHeight;
-        var p = height > 0 ? Math.min(1, Math.max(0, y / height)) : 0;
-        overture.style.setProperty("--overture-out", p.toFixed(3));
-      }
-    };
-    window.addEventListener("scroll", hideCue, { passive: true });
-    window.addEventListener("resize", hideCue, { passive: true });
-    hideCue();
-  }
-
   var rail = document.querySelector(".journey__rail");
   if (!rail || !("IntersectionObserver" in window)) return;
 
