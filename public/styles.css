@@ -808,6 +808,9 @@ table {
   line-height: 1.55;
 }
 
+/* Header cells use a loaded weight, so no faux bold */
+th { font-weight: 600; }
+
 
 .matrix thead th:first-child,
 .matrix tbody th[scope="row"] {
