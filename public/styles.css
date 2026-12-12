@@ -942,7 +942,6 @@ table {
 .recognition__item {
   padding: 26px 36px 30px 0;
   border-top: 1px solid var(--rule);
-  transition: background 0.25s ease;
 }
 
 .recognition__item:nth-child(even) {
@@ -954,10 +953,6 @@ table {
 .recognition__item:last-child:nth-child(odd) {
   grid-column: 1 / -1;
   padding-right: 0;
-}
-
-.recognition__item:hover {
-  background: rgba(255, 255, 255, 0.02);
 }
 
 .recognition__year {
@@ -1591,7 +1586,6 @@ section[id] {
 .value,
 .speaker,
 .callout,
-.recognition__item,
 .stats__item,
 .figures > div,
 .evidence__row {
@@ -1612,8 +1606,7 @@ section[id] {
 
 .stats__item:hover,
 .figures > div:hover,
-.evidence__row:hover,
-.recognition__item:hover {
+.evidence__row:hover {
   background-color: var(--paper-3);
 }
 
