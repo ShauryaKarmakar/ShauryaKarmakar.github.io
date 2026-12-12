@@ -2361,6 +2361,14 @@ body.is-deep .to-top {
 .project .figures dt { font-size: 12px; }
 .project .figures dd { font-size: clamp(32px, 3.4vw, 44px); }
 
+/* A strip that holds a price: the value is longer, so it gets a smaller
+   size and two columns once four cells can no longer hold it. */
+.project .figures--wide dd { font-size: clamp(24px, 2.2vw, 31px); }
+
+@media (max-width: 1360px) {
+  .figures--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .project table { font-size: 16px; line-height: 1.6; }
 .project .spec th[scope="row"] { font-size: 12px; }
 .project .spec thead th { font-size: 12px; }
