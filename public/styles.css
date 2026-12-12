@@ -808,7 +808,6 @@ table {
   line-height: 1.55;
 }
 
-.matrix { min-width: 980px; }
 
 .matrix thead th:first-child,
 .matrix tbody th[scope="row"] {
@@ -861,7 +860,7 @@ table {
     border: 0;
     padding: 0 0 16px;
     font-size: 13.5px;
-    max-width: 54ch;
+    max-width: 100%;
   }
 
   .matrix tr:hover td,
@@ -3350,7 +3349,7 @@ main.journey { padding: 0; }
 }
 
 .matrix {
-  min-width: 1080px;
+  min-width: 0;
   border-collapse: separate;
   border-spacing: 0;
 }
