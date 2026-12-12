@@ -4112,6 +4112,43 @@ body::before {
   .portrait { order: -1; max-width: 320px; }
 }
 
+/* The same face beside the name at the front door */
+.overture__lead {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(18px, 3vw, 48px);
+}
+
+.overture__portrait {
+  position: relative;
+  margin: 0 0 0 auto;
+  width: clamp(132px, 16vw, 236px);
+}
+
+.overture__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid rgba(255, 111, 178, 0.28);
+  box-shadow: 0 0 0 1px rgba(86, 232, 255, 0.14),
+              0 26px 54px -34px rgba(0, 0, 0, 0.95);
+  filter: saturate(0.9) contrast(1.02);
+}
+
+.overture__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(195deg, rgba(255, 95, 176, 0.3), transparent 46%, rgba(86, 232, 255, 0.22));
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
 /* The monogram is a mark, not a placeholder for the portrait. */
 .monogram {
   width: 74px;
