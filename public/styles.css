@@ -4204,6 +4204,10 @@ body::before {
 .overture__line--interest .eyebrow {
   display: block;
   margin-bottom: 7px;
+  /* One step larger than the line under it, so the label reads as a
+     label and not as another sentence. */
+  font-size: 16px;
+  letter-spacing: 0.14em;
 }
 
 .value__block {
