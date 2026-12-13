@@ -4654,4 +4654,26 @@ body::before {
   img {
     max-width: 100% !important;
   }
+
+  /* The declarations close the archive, so they have to hold to one page. */
+  .declarations-page .page-head {
+    padding-block: 0 !important;
+    margin: 0 !important;
+  }
+
+  .declarations-page .section {
+    padding-block: 6mm !important;
+  }
+
+  .declarations-page .cols {
+    padding-top: 5mm !important;
+  }
+
+  .declarations-page h1.declarations__title {
+    font-size: 17pt !important;
+  }
+
+  .declarations-page .section-head h2.declarations__h2 {
+    font-size: 12pt !important;
+  }
 }
