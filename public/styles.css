@@ -3697,6 +3697,9 @@ main.journey { padding: 0; }
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  /* The fill is clipped to the box it paints, so the box needs room under
+     the baseline. Without it, the descenders of y, g and p are cut off. */
+  padding-bottom: 0.1em;
   text-shadow: 0 0 34px rgba(255, 95, 176, 0.35);
   /* A pink copy and a cyan copy, a little off either side: the colour
      split of the old video signal. Drawn from the shape of the letters,
