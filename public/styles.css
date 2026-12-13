@@ -1270,7 +1270,7 @@ th { font-weight: 600; }
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(21px, 2vw, 27px);
+  font-size: clamp(25px, 2.4vw, 33px);
   line-height: 1.12;
   letter-spacing: -0.01em;
 }
