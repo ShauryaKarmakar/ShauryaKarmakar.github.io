@@ -811,16 +811,6 @@ table {
 /* Header cells use a loaded weight, so no faux bold */
 th { font-weight: 600; }
 
-
-.matrix thead th:first-child,
-.matrix tbody th[scope="row"] {
-  position: sticky;
-  left: 0;
-  z-index: 2;
-  background: var(--paper);
-  box-shadow: 10px 0 10px -10px rgba(0, 0, 0, 0.65);
-}
-
 /* Phones: stack the comparison into one block per skill */
 @media (max-width: 720px) {
   .matrix { min-width: 0; }
@@ -3429,13 +3419,15 @@ main.journey { padding: 0; }
   border-bottom: 1px solid var(--rule);
 }
 
-.matrix thead th:first-child,
+/* The table always fits its frame, so the first column does not need to
+   pin. Keeping it in normal flow lets its divider run up through the
+   header row, instead of stopping at the Skill / Drowsy Driver corner. */
 .matrix tbody th[scope="row"] {
-  position: sticky;
-  left: 0;
-  z-index: 2;
   background: var(--paper-2);
-  box-shadow: 14px 0 18px -16px rgba(0, 0, 0, 0.9);
+}
+
+.matrix thead th:first-child {
+  border-right: 1px solid var(--rule);
 }
 
 .matrix tbody tr:last-child th[scope="row"],
