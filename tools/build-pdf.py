@@ -40,9 +40,16 @@ COVER = """<!doctype html>
   html, body { margin: 0; background: #fff; color: #101014; }
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    padding: 30mm 22mm;
+    padding: 20mm 22mm;
     line-height: 1.5;
   }
+  .site {
+    margin: 0 0 3mm;
+    font-size: 12pt;
+    font-weight: 600;
+  }
+  .site + .kicker { margin-top: 10mm; }
+  .site a { color: #101014; text-decoration: underline; text-underline-offset: 3px; }
   .kicker {
     font-family: ui-monospace, "Courier New", monospace;
     font-size: 10pt;
@@ -55,7 +62,7 @@ COVER = """<!doctype html>
     font-size: 40pt;
     line-height: 1.02;
     font-weight: 600;
-    margin: 14mm 0 6mm;
+    margin: 8mm 0 5mm;
     letter-spacing: -0.01em;
   }
   .rule { height: 1px; background: #101014; margin: 8mm 0; }
@@ -73,7 +80,7 @@ COVER = """<!doctype html>
     font-size: 9.5pt;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin: 18mm 0 4mm;
+    margin: 10mm 0 4mm;
     padding-bottom: 2mm;
     border-bottom: 1px solid #c9c6d2;
   }
@@ -93,6 +100,8 @@ COVER = """<!doctype html>
 </style>
 </head>
 <body>
+  <p class="site">Website: <a href="https://shauryakarmakar.github.io">https://shauryakarmakar.github.io</a></p>
+  <p class="site">AI and plagiarism declarations: <a href="https://shauryakarmakar.github.io/declarations.html">https://shauryakarmakar.github.io/declarations.html</a></p>
   <p class="kicker">CareersLab portfolio · 2026</p>
   <h1>Shaurya<br>Karmakar</h1>
   <p class="meta">Immersive Software Engineering · University of Limerick</p>
@@ -104,7 +113,7 @@ COVER = """<!doctype html>
     <li>About me <span>— profile, skills, direction</span></li>
     <li>Learn more <span>— three values with their evidence</span></li>
     <li>What I learned from others <span>— four talks and events</span></li>
-    <li>Professional &amp; industry <span>— Career Connect and public engagement</span></li>
+    <li>Professional &amp; industry <span>— Career Connect and employer conversations</span></li>
     <li>Beyond the classroom <span>— three contributions with letters</span></li>
     <li>How I developed this year <span>— three activities and records</span></li>
     <li>Where am I going next? <span>— five goals, self-assessment, resources</span></li>

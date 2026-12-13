@@ -4718,3 +4718,69 @@ body::before {
     font-size: 12pt !important;
   }
 }
+
+/* ============================================================
+   Print fixes for the PDF archive (white margins, solid ink,
+   headings kept with their text)
+   ============================================================ */
+@media print {
+  html,
+  :root {
+    color-scheme: light !important;
+    background: #ffffff !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  main *,
+  main *::before,
+  main *::after {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  main p,
+  main li,
+  main dd,
+  main dt,
+  main figcaption,
+  main span {
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  .page-head .lede,
+  .page-head p,
+  .hero .lede,
+  .hero p {
+    color: #23232a !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .section-head,
+  .speaker__head,
+  .value__num,
+  .speaker__num,
+  .eyebrow {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  main section:not(.project-section),
+  .section-head,
+  .speaker__head,
+  .value__block,
+  .block,
+  .shot,
+  figure,
+  li {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
