@@ -4772,7 +4772,6 @@ body::before {
     page-break-after: avoid !important;
   }
 
-  main section:not(.project-section),
   .section-head,
   .speaker__head,
   .value__block,
@@ -4784,3 +4783,27 @@ body::before {
     page-break-inside: avoid !important;
   }
 }
+
+/* Keep each heading on the same page as the text that follows it,
+   without pushing whole sections onto a new page. */
+@media print {
+  .section-head + *,
+  .speaker__head + *,
+  .value__block > h4 + *,
+  .block > h3 + * {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  .page-head {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Short sections (no cards, photos or project articles) stay whole. */
+  main section:not(.project-section):not(.page-head):not(:has(article)):not(:has(figure)):not(:has(.shots)) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
