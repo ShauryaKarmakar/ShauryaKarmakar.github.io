@@ -694,12 +694,14 @@ main { padding: 0 var(--pad); }
 .block h3 {
   margin: 0 0 14px;
   font-family: var(--mono);
-  font-size: 12px;
+  /* A label with a rule under it. It sits just above the reading text in
+     size, so it reads as a heading and not as another line of the body. */
+  font-size: clamp(16px, 0.55vw + 14px, 18px);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
-  padding-bottom: 9px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--rule-strong);
   display: inline-block;
 }
@@ -4397,7 +4399,6 @@ body::before {
   font-size: clamp(23px, 2.2vw, 30px);
 }
 
-.section-page .block h3,
 .section-page .value__block h4,
 .section-page .value__block h3 {
   font-size: 13px;
