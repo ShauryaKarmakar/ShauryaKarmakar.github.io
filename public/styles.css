@@ -4807,3 +4807,25 @@ body::before {
   }
 }
 
+/* Let long cards flow across pages, so a page title is never left
+   alone with a blank page below it. Photos still stay whole. */
+@media print {
+  .values {
+    display: block !important;
+  }
+
+  .value {
+    margin-bottom: 6mm !important;
+  }
+
+  .value,
+  .speaker,
+  .value__block,
+  .block,
+  .callout,
+  .cv__card {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+}
+
