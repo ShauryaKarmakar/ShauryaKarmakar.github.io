@@ -1703,8 +1703,11 @@ section[id] {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  /* Room for the tail of a y, g or p, which reaches about a quarter of
+     the type size below the baseline. The negative margin keeps the line
+     spacing as it was. */
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
 }
 
 .words .w__i {
