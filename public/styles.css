@@ -4235,9 +4235,9 @@ body::before {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--rule);
-  max-width: 56ch;
-  font-size: 14.5px;
-  line-height: 1.6;
+  max-width: 54ch;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
@@ -4246,8 +4246,8 @@ body::before {
   margin-bottom: 7px;
   /* One step larger than the line under it, so the label reads as a
      label and not as another sentence. */
-  font-size: 16px;
-  letter-spacing: 0.14em;
+  font-size: 18px;
+  letter-spacing: 0.13em;
 }
 
 .value__block {
