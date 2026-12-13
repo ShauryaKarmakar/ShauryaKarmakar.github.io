@@ -4332,6 +4332,18 @@ body::before {
   font-size: clamp(46px, 7.6vw, 108px);
 }
 
+/* The declarations page: a long legal title, set at heading size */
+.page-head h1.declarations__title {
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.section-page .section-head h2.declarations__h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+}
+
 .section-page .hero__name {
   font-size: clamp(50px, 9.8vw, 132px);
 }

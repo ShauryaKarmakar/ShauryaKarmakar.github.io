@@ -110,6 +110,7 @@ COVER = """<!doctype html>
     <li>Where am I going next? <span>— five goals, self-assessment, resources</span></li>
     <li>Selected work <span>— five projects</span></li>
     <li>Curriculum vitae</li>
+    <li>Declarations <span>— AI use and plagiarism declaration</span></li>
   </ol>
 
   <p class="foot">Live: https://shauryakarmakar.github.io/ · Email: shauryakarmakar@gmail.com · LinkedIn: https://www.linkedin.com/in/shaurya-karmakar/</p>
@@ -169,6 +170,11 @@ def main() -> None:
         cv_pdf = tmpdir / "cv.pdf"
         print_pdf(f"{BASE}/cv/Shaurya-Karmakar-CV.html", cv_pdf, tmpdir / "profile-cv")
         parts.append(cv_pdf)
+
+        # The declarations close the archive, so they are always its last page.
+        decl_pdf = tmpdir / "declarations.pdf"
+        print_pdf(f"{BASE}/declarations.html", decl_pdf, tmpdir / "profile-declarations")
+        parts.append(decl_pdf)
 
         writer = PdfWriter()
         for part in parts:
