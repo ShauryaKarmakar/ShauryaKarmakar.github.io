@@ -3939,22 +3939,22 @@ html {
   /* Kept low in weight, because the grid behind it is a whisper: the
      sun is read as light in the backdrop, not as a picture on top. */
   background-image: linear-gradient(180deg,
-    rgba(255, 246, 207, 0.04) 0%,
-    rgba(255, 246, 207, 0.2) 9%,
-    rgba(255, 217, 126, 0.38) 24%,
-    rgba(255, 171, 99, 0.38) 48%,
-    rgba(255, 122, 114, 0.33) 70%,
-    rgba(255, 79, 142, 0.24) 87%,
-    rgba(242, 42, 134, 0.12) 100%);
+    rgba(255, 250, 224, 0.12) 0%,
+    rgba(255, 246, 207, 0.32) 9%,
+    rgba(255, 217, 126, 0.48) 24%,
+    rgba(255, 171, 99, 0.48) 48%,
+    rgba(255, 122, 114, 0.4) 70%,
+    rgba(255, 79, 142, 0.28) 87%,
+    rgba(242, 42, 134, 0.14) 100%);
   /* The lines: one thin line every 8px, so the disc is drawn in the
      same hairline as the grid, and the glow behind it shows through
      the gaps as if the sun were behind slats. */
   -webkit-mask-image: repeating-linear-gradient(180deg,
-    #000 0 1px, transparent 1px 12px);
+    #000 0 2px, transparent 2px 12px);
   mask-image: repeating-linear-gradient(180deg,
-    #000 0 1px, transparent 1px 12px);
+    #000 0 2px, transparent 2px 12px);
   /* The bloom the sun drops on the sky. */
-  filter: drop-shadow(0 0 42px rgba(255, 79, 142, 0.22));
+  filter: drop-shadow(0 0 48px rgba(255, 79, 142, 0.46));
 }
 
 /* On a phone the page is one column, so the sun goes back to the middle
