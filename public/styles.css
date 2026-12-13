@@ -1284,6 +1284,12 @@ th { font-weight: 600; }
 
 .value p strong { color: var(--ink); font-weight: 600; }
 
+/* Learn more: the strengths line reads one step larger than body text */
+.strengths__text {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.55;
+}
+
 /* ── Skill groups ─────────────────────────────────────────── */
 
 .skills {
