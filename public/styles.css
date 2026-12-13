@@ -4326,6 +4326,11 @@ body::before {
   font-size: clamp(46px, 7.6vw, 108px);
 }
 
+/* A longer title: same idea, a little smaller so it still holds one line */
+.section-page .page-head h1.page-head__title--full {
+  font-size: clamp(44px, 7vw, 100px);
+}
+
 .section-page .hero__name {
   font-size: clamp(50px, 9.8vw, 132px);
 }
