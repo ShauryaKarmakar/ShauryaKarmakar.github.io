@@ -61,7 +61,7 @@
   <section class="section">
     <div class="section-head">
       <span class="section-head__num">Values</span>
-      <h2>Three things I will not trade away</h2>
+      <h2>Three values I won't trade away</h2>
     </div>
 
     <div class="values reveal" style="margin-top: clamp(26px, 4vw, 48px);">
@@ -70,15 +70,15 @@
         <h3>Evidence over assertion</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>I demoed my drowsy-driver alert at home and it worked. When I tested it in my car, the model performed much worse. The demo in my room was not a result. That is why my write-up now lists accuracy and latency as not measured.</p>
+          <p>My drowsy-driver alert worked perfectly when I demoed it at home. In a real car, the model performed much worse. That taught me a demo is not a result, and it's why my write-up still lists accuracy and latency as not measured.</p>
         </div>
         <div class="value__block">
           <h4>In a team</h4>
-          <p>At the World Robot Olympiad, a teammate presenting RBR-1 said the arm could be customised to do anything. When we ran the prototype it could do three things. We were caught out, and we tried to explain our way past it, which wasn't smart. Now our team presents only what works today. If we can't reliably repeat something on the spot, we don't claim it, even if it worked before.</p>
+          <p>At the World Robot Olympiad, a teammate told the judges our RBR-1 arm could be customised to do anything. When we ran it, it could do three things. We were caught out, and we tried to talk our way past it, which wasn't smart. Since then, our team presents only what works today. If we can't repeat something reliably on the spot, we don't claim it, even if it worked before.</p>
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>You can't call a system reliable without tests, logs and metrics. I would rather try to break a system every way I can and patch what fails. At the Tines hackathon I couldn't fix the auth loop before time ran out. Next time, testing the login flow comes before adding features.</p>
+          <p>You can't call a system reliable without tests, logs and metrics to prove it. I'd rather try to break a system every way I can and fix what fails. At the Tines hackathon I ran out of time before I could fix my login loop, so next time, testing the login flow comes before adding features.</p>
         </div>
       </article>
 
@@ -87,12 +87,12 @@
         <h3>Design inside the constraint</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>Neurosole is for patients showing early signs of diabetic neuropathy, so it has to be affordable. Cost shaped every part: FSR pressure sensors instead of medical-grade ones, and an ESP32 instead of a pricier board. Battery life is about 2h30 because a stronger battery would be heavier and release a lot more power, which is wrong for something worn on the foot.</p>
+          <p>Neurosole is meant for patients showing early signs of diabetic neuropathy, so it has to be affordable. That shaped every choice: FSR pressure sensors instead of medical-grade ones, and an ESP32 instead of a pricier board. Even the battery was a trade-off: a stronger one would last longer than the current 2h30, but it would be heavier and put out far more power than something worn on the foot should.</p>
         </div>
         <div class="value__block">
           <h4>In a team</h4>
-          <p>Each team in the spaghetti and marshmallow challenge got 500 in fake money to buy spaghetti, large marshmallows and small marshmallows, and had to build the tallest tower it could. I took charge. We started by planning what to buy and how we would arrange it, and we spent longer planning than building. The tower ended fairly tall, at the point where one more piece would have brought it down. We didn't win.</p>
-          <p>Looking back, we played it too safe. We planned so carefully that we left no time to take risks or try a second design. At the Tines hackathon I made the opposite mistake: I built the login without testing the flow, and it crashed. Working inside a constraint means planning enough to spend wisely, then building early enough to find out what fails. When I lead a team now, I set a hard limit on planning — 10 minutes for a task like this one — and then we build.</p>
+          <p>In the spaghetti and marshmallow challenge, each team had 500 in fake money to buy spaghetti and marshmallows and build the tallest tower it could. I took charge, and we spent longer planning what to buy than actually building. Our tower ended up tall enough that one more piece would have brought it down, but we didn't win.</p>
+          <p>Looking back, we played it too safe and left no time to take risks or try a second design. At the Tines hackathon I made the opposite mistake: I built the login without testing it, and it crashed. Working inside a constraint means planning enough to spend wisely, then building early enough to find out what fails. When I lead a team now, I cap planning (10 minutes for a task like this) and then we build.</p>
           <figure class="shot evidence-figure">
             <button class="shot__open" type="button" aria-label="Enlarge: the spaghetti and marshmallow challenge">
               <img src="images/events/event-3-challenge.webp" width="1200" height="900" loading="lazy" decoding="async"
@@ -103,8 +103,8 @@
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>In the cloud, cost and latency are the constraints. I kept UniBudget's running costs as low as I could, but leaving the rollback environment running all the time still cost a lot, and we retired the deployment because of cost.</p>
-          <p>With a bigger budget, I'd keep blue-green running at all times, so rollback is instant.</p>
+          <p>In the cloud, the constraints are cost and latency. I kept UniBudget's running costs as low as I could, but keeping a rollback environment running all the time still cost a lot, and in the end we retired the deployment because of cost.</p>
+          <p>With a bigger budget, I'd keep a blue-green setup running so rollback is instant.</p>
         </div>
       </article>
 
@@ -113,12 +113,11 @@
         <h3>Write the reasoning down</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>When I started building UniBudget I kept no decision records. When I looked back at past changes, I couldn't see why I had made them. I would undo a decision, then rediscover the reason for it, and end up going round in a loop.</p>
-          <p>Once I started writing decision records, the loops stopped and I worked much faster. UniBudget ended with eleven records.</p>
+          <p>When I started UniBudget, I didn't keep decision records. Looking back at changes, I often couldn't remember why I'd made them, so I'd undo a decision, rediscover the reason, and end up going round in circles. Once I started writing decisions down, that stopped, and I worked much faster. By the end, UniBudget had eleven decision records.</p>
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>A service outlives the person who set it up. The next engineer, or my own team, needs to see why something was set up a certain way and how. My rollback drill (3m10s) only works because the steps are written down.</p>
+          <p>A service outlives the person who built it. The next engineer, or my own team, needs to be able to see why something was set up the way it was. My 3m10s rollback drill only works because every step is written down.</p>
         </div>
       </article>
     </div>
