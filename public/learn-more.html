@@ -70,15 +70,15 @@
         <h3>Evidence over assertion</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>My drowsy-driver alert worked perfectly when I demoed it at home. In a real car, it performed much worse. That taught me a demo is not a result. When I tested it properly, accuracy came out at about 78% and latency at about 2–3 seconds, and my write-up still says plainly that frame rate is unmeasured.</p>
+          <p>My drowsy-driver alert worked perfectly at home and much worse in a real car. A demo is not a result.</p>
         </div>
         <div class="value__block">
           <h4>In a team</h4>
-          <p>At the World Robot Olympiad, a teammate told the judges our RBR-1 arm could be customised to do anything. When we ran it, it could do three things. We were caught out, and we tried to talk our way past it, which wasn't smart. Since then, our team presents only what works today. If we can't repeat something reliably on the spot, we don't claim it, even if it worked before.</p>
+          <p>At the World Robot Olympiad, a teammate told judges our RBR-1 arm could do anything; it did three things. Now our team only claims what we can repeat on the spot.</p>
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>You can't call a system reliable without tests, logs and metrics to prove it. I'd rather try to break a system every way I can and fix what fails. At the Tines hackathon I ran out of time before I could fix my login loop, so next time, testing the login flow comes before adding features.</p>
+          <p>Backend reliability needs tests, logs and metrics as proof, so I try to break my own systems first.</p>
         </div>
       </article>
 
@@ -87,12 +87,11 @@
         <h3>Design inside the constraint</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>Neurosole is meant for patients showing early signs of diabetic neuropathy, so it has to be affordable. That shaped every choice: FSR pressure sensors instead of medical-grade ones, and an ESP32 instead of a pricier board. Even the battery was a trade-off: a stronger one would last longer than the current 2h30, but it would be heavier and put out far more power than something worn on the foot should.</p>
+          <p>Neurosole is for patients with early diabetic neuropathy, so it must be affordable: FSR sensors instead of medical-grade ones, an ESP32, and a small battery (2h30), because a bigger one is too heavy to wear.</p>
         </div>
         <div class="value__block">
           <h4>In a team</h4>
-          <p>In the spaghetti and marshmallow challenge, each team had 500 in fake money to buy spaghetti and marshmallows and build the tallest tower it could. I took charge, and we spent longer planning what to buy than actually building. Our tower ended up tall enough that one more piece would have brought it down, but we didn't win.</p>
-          <p>Looking back, we played it too safe and left no time to take risks or try a second design. At the Tines hackathon I made the opposite mistake: I built the login without testing it, and it crashed. Working inside a constraint means planning enough to spend wisely, then building early enough to find out what fails. When I lead a team now, I cap planning (10 minutes for a task like this) and then we build.</p>
+          <p>In the spaghetti and marshmallow challenge, with 500 in fake money, I led my team and we spent longer planning than building. Our tower stood but didn't win. Now, when I lead, I cap planning at 10 minutes, then we build.</p>
           <figure class="shot evidence-figure">
             <button class="shot__open" type="button" aria-label="Enlarge: the spaghetti and marshmallow challenge">
               <img src="images/events/event-3-challenge.webp" width="1200" height="900" loading="lazy" decoding="async"
@@ -103,8 +102,7 @@
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>In the cloud, the constraints are cost and latency. I kept UniBudget's running costs as low as I could, but keeping a rollback environment running all the time still cost a lot, and in the end we retired the deployment because of cost.</p>
-          <p>With a bigger budget, I'd keep a blue-green setup running so rollback is instant.</p>
+          <p>In the cloud the constraint is cost: an always-on rollback environment was too expensive, so we retired UniBudget's deployment.</p>
         </div>
       </article>
 
@@ -113,15 +111,15 @@
         <h3>Write the reasoning down</h3>
         <div class="value__block">
           <h4>Why it matters</h4>
-          <p>When I started UniBudget, I didn't keep decision records. Looking back at changes, I often couldn't remember why I'd made them, so I'd undo a decision, rediscover the reason, and end up going round in circles. Once I started writing decisions down, that stopped, and I worked much faster. By the end, UniBudget had eleven decision records.</p>
+          <p>Early in UniBudget I kept undoing decisions because I'd forgotten why I made them. Writing them down stopped that; I ended with eleven decision records.</p>
         </div>
         <div class="value__block">
           <h4>In a team</h4>
-          <p>At <a href="learning-from-others.html#event-1">the Tines hackathon</a>, my team wrote down every idea we had and how we'd solve it before choosing one. With everything on the board, it was easy to see which idea was practical, manageable, genuinely useful to people, and not a repeat of something already built. That's how we landed on Learning Hands.</p>
+          <p>At <a href="learning-from-others.html#event-1">the Tines hackathon</a>, my team wrote every idea on a board first, which made it easy to pick the most practical, useful and original one: Learning Hands.</p>
         </div>
         <div class="value__block">
           <h4>Why it fits backend work</h4>
-          <p>A service outlives the person who built it. The next engineer, or my own team, needs to be able to see why something was set up the way it was. My 3m10s rollback drill only works because every step is written down.</p>
+          <p>A service outlives its builder. My 3m10s rollback drill works because every step is written down.</p>
         </div>
       </article>
     </div>
@@ -134,7 +132,7 @@
     </div>
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
-        <p class="body strengths__text">I'm good at tracking down bugs that sit between hardware and software, and at writing documentation that someone else can actually pick up and use.</p>
+        <p class="body strengths__text">Finding bugs between hardware and software, and writing documentation someone else can actually use.</p>
       </div>
     </div>
   </section>
@@ -146,7 +144,7 @@
     </div>
     <div class="cols" style="padding-top: clamp(26px, 4vw, 48px);">
       <div class="reveal">
-        <p class="body">I want to work where mistakes matter, and to own a service from start to finish. My first step is applying for a residency in May 2027, with Tines on my shortlist.</p>
+        <p class="body">I want to own a service where mistakes matter. My first step: applying for residencies in May 2027, with Tines on my shortlist.</p>
       </div>
     </div>
   </section>

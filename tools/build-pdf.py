@@ -97,13 +97,13 @@ COVER = """<!doctype html>
   <h1>Shaurya<br>Karmakar</h1>
   <p class="meta">Immersive Software Engineering · University of Limerick</p>
   <div class="rule"></div>
-  <p class="lede">Archive of the live portfolio: seven sections, the project evidence, and the curriculum vitae. Printed from shauryakarmakar.github.io on 10 December 2026.</p>
+  <p class="lede">Archive of the live portfolio: seven sections, the project evidence, and the curriculum vitae. Printed from shauryakarmakar.github.io on 13 December 2026.</p>
 
   <h2>Contents</h2>
   <ol>
     <li>About me <span>— profile, skills, direction</span></li>
     <li>Learn more <span>— three values with their evidence</span></li>
-    <li>What I learned from others <span>— five talks and events</span></li>
+    <li>What I learned from others <span>— four talks and events</span></li>
     <li>Professional &amp; industry <span>— Career Connect and public engagement</span></li>
     <li>Beyond the classroom <span>— three contributions with letters</span></li>
     <li>How I developed this year <span>— three activities and records</span></li>

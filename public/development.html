@@ -50,7 +50,7 @@
   <section class="page-head">
     <p class="eyebrow">Section 06 · Development</p>
     <h1 class="page-head__title--wide page-head__title--full">How I developed this year</h1>
-    <p class="lede">Three things that changed how I work this year. For each one: the situation, what I learned, how I've used it, and what comes next.</p>
+    <p class="lede">Three things that changed how I work this year.</p>
     <div class="page-head__meta">
       <span>Course build</span>
       <span>Three languages</span>
@@ -70,14 +70,14 @@
       <div class="reveal">
         <div class="block">
           <h3>Situation</h3>
-          <p class="body">For CS4421 I built UniBudget, a student budgeting app with user accounts, a PostgreSQL database and a gated release to AWS using CDK and ECS Fargate.</p>
+          <p class="body">For CS4421 I built UniBudget, a student budgeting app with accounts, PostgreSQL and a gated AWS release (CDK, ECS Fargate).</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Learning</h3>
           <ul class="points points--plain">
-            <li>Without decision records, I kept undoing my own decisions and having to rediscover why I'd made them. Once I started writing them down, I worked much faster.</li>
-            <li>You can't call a system reliable without tests, logs and metrics to back it up. UniBudget shipped with 306 tests and a rollback drill that took 3m10s.</li>
-            <li>Cloud cost is a design constraint. Keeping a rollback environment running all the time cost so much that we retired the deployment.</li>
+            <li>Writing decisions down stopped me undoing them.</li>
+            <li>Reliability needs proof: 306 tests and a 3m10s rollback drill.</li>
+            <li>Cloud cost is a design constraint; it ended our deployment.</li>
           </ul>
         </div>
       </div>
@@ -85,11 +85,11 @@
       <div class="reveal">
         <div class="block">
           <h3>Application</h3>
-          <p class="body">I now keep decision records on every project, and a study log of what I've learned and when, so I know where to pick up when I need to relearn something.</p>
+          <p class="body">I now keep decision records on every project, plus a study log of what I learned and when.</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Next step</h3>
-          <p class="body">Cut the deploy role down to least privilege (goal 3 on <a href="next.html">Where am I going next?</a>).</p>
+          <p class="body">Cut the deploy role to least privilege (<a href="next.html">goal 3</a>).</p>
         </div>
       </div>
     </div>
@@ -98,14 +98,14 @@
         <div class="shots shots--stack">
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the CloudTrail record from the rollback drill">
-              <img src="images/evidence/unibudget-cloudtrail.webp" width="1185" height="682" loading="lazy" decoding="async"
+              <img src="images/evidence/unibudget-circuit-breaker.webp" width="1248" height="650" loading="lazy" decoding="async"
                    alt="AWS CloudTrail event details for UpdateService, dated 26 October 2026, user name drill, region us-east-1, referencing the UniBudget task definition, cluster and service, with account identifiers redacted.">
             </button>
             <figcaption>CloudTrail record from my rollback drill on 26 October 2026: the 'drill' user pushes a new task definition to the UniBudget ECS service. Account details redacted.</figcaption>
           </figure>
           <figure class="shot">
             <button class="shot__open" type="button" aria-label="Enlarge: the ECS service configuration for UniBudget">
-              <img src="images/evidence/unibudget-circuit-breaker.webp" width="1248" height="650" loading="lazy" decoding="async"
+              <img src="images/evidence/unibudget-cloudtrail.webp" width="1185" height="682" loading="lazy" decoding="async"
                    alt="ECS service configuration JSON for UniBudget showing launch type FARGATE, a rolling deployment strategy, and deploymentCircuitBreaker with enable true and rollback true, with account identifiers redacted.">
             </button>
             <figcaption>The same UpdateService call: UniBudget's ECS service on Fargate, with the deployment circuit breaker and automatic rollback enabled. Account details redacted.</figcaption>
@@ -118,7 +118,7 @@
             <figcaption>CloudWatch after the drill: all four monitoring alarms returned to OK, and no unhealthy hosts were recorded at any point during the broken deployment (19:11–19:25).</figcaption>
           </figure>
         </div>
-        <p class="shot__caption">The eleven decision records and the 306 tests are in a private course repository, so those figures are stated rather than shown.</p>
+        <p class="shot__caption">The decision records and tests are in a private course repository.</p>
     </div>
   </section>
 
@@ -133,7 +133,7 @@
       <div class="reveal">
         <div class="block">
           <h3>Situation</h3>
-          <p class="body">Before starting ISE, I taught myself Python, Java and C to get a head start: CS50P in May, Java in July and C in August, using Harvard's CS50P and YouTube tutorials.</p>
+          <p class="body">Before ISE I taught myself Python (Harvard CS50P, May), Java (July) and C (August) from books and YouTube.</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Learning</h3>
@@ -144,11 +144,11 @@
       <div class="reveal">
         <div class="block">
           <h3>Application</h3>
-          <p class="body">In my maths module, I used Python to check a proof about an XOR network. With only four possible inputs, I could test every case and confirm the inequalities held. For my computer architecture final project, I used Java to build a tool that reports what a computer is made of: USB ports, devices and hubs, GPU drivers, the CPU's speed, cores and threads, and the buses and bridges connecting them.</p>
+          <p class="body">In maths, I used Python to check every case of an XOR network proof; in computer architecture, Java for a tool that reports a computer's hardware.</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Next step</h3>
-          <p class="body">Build one small project in C by March 2027 (goal 5 on <a href="next.html">Where am I going next?</a>).</p>
+          <p class="body">Build one small C project by March 2027 (<a href="next.html">goal 5</a>).</p>
         </div>
 
         <figure class="shot evidence-figure">
@@ -173,18 +173,18 @@
       <div class="reveal">
         <div class="block">
           <h3>Situation</h3>
-          <p class="body">Every first-year is asked to complete the library's Assignment Toolkit, which covers finding, searching, evaluating, referencing and writing with sources.</p>
+          <p class="body">Every first-year completes the library's Assignment Toolkit on finding, evaluating, referencing and writing with sources.</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Learning</h3>
-          <p class="body">Two sections changed how I work. "Evaluating Information" taught me to check who wrote a source, when and why, before trusting it. "Referencing and Avoiding Plagiarism" taught me to cite properly, so a reader can find exactly what I used.</p>
+          <p class="body">"Evaluating Information" taught me to check a source's author, date and purpose; "Referencing", to cite so readers can find it.</p>
         </div>
       </div>
 
       <div class="reveal">
         <div class="block">
           <h3>Application</h3>
-          <p class="body">I cited my sources properly in a maths assignment, and used the evaluation checks to decide whether a website was reliable enough to use.</p>
+          <p class="body">I cited sources properly in a maths assignment and used the checks to judge whether a website was reliable.</p>
         </div>
         <div class="block" style="margin-top: 26px;">
           <h3>Next step</h3>
@@ -212,13 +212,13 @@
       <div class="reveal">
         <div class="block">
           <h3>So what</h3>
-          <p class="body">All three changed a habit, not just a skill. I write decisions down before I forget why I made them, I check a source before I use it, and C changed how I understand what code is actually doing.</p>
+          <p class="body">Each changed a habit, not just a skill: I record decisions, check sources, and understand what code actually does.</p>
         </div>
       </div>
       <div class="reveal">
         <div class="block">
           <h3>What did not change</h3>
-          <p class="body">Testing early is a rule I now follow, but it isn't a habit yet. UniBudget had 306 tests, yet my Tines login still fell over because I wasn't logging the requests. Knowing a rule and following it are different things.</p>
+          <p class="body">Testing early is a rule, not yet a habit: UniBudget had 306 tests, yet my Tines login fell over unlogged.</p>
         </div>
       </div>
     </div>
