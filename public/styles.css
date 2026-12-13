@@ -4321,6 +4321,11 @@ body::before {
   line-height: 1.0;
 }
 
+/* A short page title that can fill the line without wrapping */
+.section-page .page-head h1.page-head__title--wide {
+  font-size: clamp(46px, 7.6vw, 108px);
+}
+
 .section-page .hero__name {
   font-size: clamp(50px, 9.8vw, 132px);
 }
