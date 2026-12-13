@@ -4331,6 +4331,11 @@ body::before {
   font-size: clamp(44px, 7vw, 100px);
 }
 
+/* The same wide title on a page that does not use the section-page body */
+.page-head h1.page-head__title--wide {
+  font-size: clamp(46px, 7.6vw, 108px);
+}
+
 .section-page .hero__name {
   font-size: clamp(50px, 9.8vw, 132px);
 }
