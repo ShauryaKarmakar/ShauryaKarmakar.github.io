@@ -4255,6 +4255,17 @@ body::before {
   color: var(--ink-2);
 }
 
+/* The catalogue photographs sit under the letter: cover at reading size,
+   then the spreads side by side. */
+.catalogue-cover {
+  margin: 24px 0 0;
+  max-width: 340px;
+}
+
+.catalogue-shots {
+  margin: 14px 0 0;
+}
+
 .todo {
   border-left: 2px solid var(--accent);
   padding: 2px 0 2px 15px;
