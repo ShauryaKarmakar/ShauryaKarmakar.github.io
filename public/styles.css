@@ -3700,11 +3700,12 @@ main.journey { padding: 0; }
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  /* The fill is clipped to the box it paints, so the box needs room under
-     the baseline. Without it, the descenders of y, g and p are cut off:
-     the tail of a g or the hook of an italic f reaches about a quarter of
-     the type size below it, and the last pixel sits a little lower still. */
-  padding-bottom: 0.6em;
+  /* The fill is clipped to the box it paints, so the box gets a deep
+     margin under the baseline: the hook of an italic f falls well below
+     it. The negative margin takes the same room back, so the lede under
+     the title keeps its place. */
+  padding-bottom: 0.9em;
+  margin-bottom: calc(26px - 0.9em);
   text-shadow: 0 0 34px rgba(255, 95, 176, 0.35);
   /* A pink copy and a cyan copy, a little off either side: the colour
      split of the old video signal. Drawn from the shape of the letters,
