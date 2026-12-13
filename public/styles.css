@@ -4864,3 +4864,11 @@ body::before {
   }
 }
 
+/* Skills matrix: a divider between every project column. */
+@media screen and (min-width: 721px), print {
+  .matrix td + td,
+  .matrix thead th + th + th {
+    border-left: 1px solid var(--rule);
+  }
+}
+
