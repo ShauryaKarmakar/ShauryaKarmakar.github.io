@@ -91,10 +91,30 @@
           <h3>Next step</h3>
           <p class="body">Cut the deploy role down to least privilege (goal 3 on <a href="next.html">Where am I going next?</a>).</p>
         </div>
-        <div class="callout" style="margin-top: 26px;">
-          <span class="callout__label">Evidence</span>
-          <p>The eleven decision records, the 306 tests and the rollback runbook are in the course repository. It's private, so these figures are stated rather than shown.</p>
+        <div class="shots shots--stack" style="margin-top: 26px;">
+          <figure class="shot">
+            <button class="shot__open" type="button" aria-label="Enlarge: the CloudTrail record from the rollback drill">
+              <img src="images/evidence/unibudget-cloudtrail.webp" width="1185" height="682" loading="lazy" decoding="async"
+                   alt="AWS CloudTrail event details for UpdateService, dated 26 October 2026, user name drill, region us-east-1, referencing the UniBudget task definition, cluster and service, with account identifiers redacted.">
+            </button>
+            <figcaption>CloudTrail record from my rollback drill on 26 October 2026: the 'drill' user pushes a new task definition to the UniBudget ECS service. Account details redacted.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__open" type="button" aria-label="Enlarge: the ECS service configuration for UniBudget">
+              <img src="images/evidence/unibudget-circuit-breaker.webp" width="1248" height="650" loading="lazy" decoding="async"
+                   alt="ECS service configuration JSON for UniBudget showing launch type FARGATE, a rolling deployment strategy, and deploymentCircuitBreaker with enable true and rollback true, with account identifiers redacted.">
+            </button>
+            <figcaption>The same UpdateService call: UniBudget's ECS service on Fargate, with the deployment circuit breaker and automatic rollback enabled. Account details redacted.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__open" type="button" aria-label="Enlarge: the CloudWatch alarms after the drill">
+              <img src="images/evidence/unibudget-cloudwatch.webp" width="962" height="783" loading="lazy" decoding="async"
+                   alt="Terminal output headed 'CloudWatch alarms after the drill', showing four UniBudget monitoring alarms (Target5xx, UnhealthyTargets, LiveTaskCount, StructuredErrors) moving from INSUFFICIENT_DATA to OK on 26 October 2026, and a one-minute UnHealthyHostCount series reading 0.0 from 19:11 to 19:25 during the broken deployment.">
+            </button>
+            <figcaption>CloudWatch after the drill: all four monitoring alarms returned to OK, and no unhealthy hosts were recorded at any point during the broken deployment (19:11–19:25).</figcaption>
+          </figure>
         </div>
+        <p class="shot__caption">The eleven decision records and the 306 tests are in a private course repository, so those figures are stated rather than shown.</p>
       </div>
     </div>
   </section>
