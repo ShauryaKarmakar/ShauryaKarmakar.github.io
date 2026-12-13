@@ -4829,3 +4829,38 @@ body::before {
   }
 }
 
+/* Skills matrix: give every column the same breathing room from the
+   divider, and equal widths for the four project columns. */
+@media screen and (min-width: 721px), print {
+  .matrix {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .matrix thead th:first-child,
+  .matrix tbody th[scope="row"] {
+    width: 20%;
+  }
+
+  .matrix thead th:not(:first-child),
+  .matrix td {
+    padding-left: 20px !important;
+  }
+}
+
+@media print {
+  .matrix th,
+  .matrix td {
+    color: #101014 !important;
+    -webkit-text-fill-color: #101014 !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+
+  .matrix thead th:first-child,
+  .matrix .matrix__none {
+    color: #4a4a55 !important;
+    -webkit-text-fill-color: #4a4a55 !important;
+  }
+}
+
