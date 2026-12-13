@@ -3905,10 +3905,11 @@ html {
     repeating-linear-gradient(180deg,
       rgba(255, 95, 176, 0.15) 0 1px,
       transparent 1px 11px),
-    radial-gradient(66% 128% at 50% 126%,
-      rgba(255, 77, 158, 0.28) 0%,
-      rgba(150, 58, 190, 0.13) 46%,
-      transparent 72%);
+    radial-gradient(64% 128% at 50% 128%,
+      rgba(255, 128, 96, 0.32) 0%,
+      rgba(255, 77, 158, 0.26) 34%,
+      rgba(150, 58, 190, 0.13) 62%,
+      transparent 82%);
   -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 86%);
   mask-image: linear-gradient(to top, #000 12%, transparent 86%);
 }
@@ -3927,34 +3928,63 @@ html {
      reach the foot of it on the right, and a sun cut in two by a panel
      reads as a mistake. Here it sits in the open part of the page. */
   left: 30%;
-  width: min(50vw, 320px);
-  height: min(50vw, 320px);
-  margin-left: calc(min(50vw, 320px) / -2);
+  width: min(54vw, 350px);
+  height: min(54vw, 350px);
+  margin-left: calc(min(54vw, 350px) / -2);
   /* It sets into the horizon glow, so its foot is a little under the
-     warmth of the page rather than a hard line. */
-  bottom: clamp(-96px, -8vh, -40px);
-  transform: translateY(16%);
+     warmth of the page rather than a hard line. Most of the disc is
+     below the fold: the arc is the picture, and only its crown rises
+     into the page, which keeps its slats out of the running text. */
+  bottom: clamp(-160px, -17vh, -96px);
+  transform: none;
   border-radius: 50%;
   pointer-events: none;
-  /* Kept low in weight, because the grid behind it is a whisper: the
-     sun is read as light in the backdrop, not as a picture on top. */
-  background-image: linear-gradient(180deg,
-    rgba(255, 250, 224, 0.12) 0%,
-    rgba(255, 246, 207, 0.32) 9%,
-    rgba(255, 217, 126, 0.48) 24%,
-    rgba(255, 171, 99, 0.48) 48%,
-    rgba(255, 122, 114, 0.4) 70%,
-    rgba(255, 79, 142, 0.28) 87%,
-    rgba(242, 42, 134, 0.14) 100%);
-  /* The lines: one thin line every 8px, so the disc is drawn in the
-     same hairline as the grid, and the glow behind it shows through
-     the gaps as if the sun were behind slats. */
+  /* Two layers: a dimming coat that sinks the lowest slats into the
+     horizon glow, over the disc itself. The colour runs cream at the
+     top, through gold and amber, to a deep magenta at the waterline. */
+  background-image:
+    /* The flanks dim toward the rim, so the band of light curves like a
+       disc instead of running edge to edge as a stripe. */
+    linear-gradient(90deg,
+      rgba(10, 4, 22, 0.9) 0%,
+      rgba(10, 4, 22, 0.25) 18%,
+      rgba(10, 4, 22, 0) 36%,
+      rgba(10, 4, 22, 0) 64%,
+      rgba(10, 4, 22, 0.25) 82%,
+      rgba(10, 4, 22, 0.9) 100%),
+    /* The crown fades up out of the sky, so the disc has no hard top edge
+       and its first slats do not cut across a line of running text. */
+    linear-gradient(180deg,
+      rgba(10, 4, 22, 0.96) 0%,
+      rgba(10, 4, 22, 0.62) 14%,
+      rgba(10, 4, 22, 0) 42%),
+    /* Its foot sinks into the horizon glow. */
+    linear-gradient(180deg,
+      rgba(10, 4, 22, 0) 62%,
+      rgba(10, 4, 22, 0.4) 86%,
+      rgba(10, 4, 22, 0.7) 100%),
+    linear-gradient(180deg,
+      rgba(255, 252, 236, 0.2) 0%,
+      rgba(255, 247, 205, 0.5) 8%,
+      rgba(255, 226, 140, 0.72) 20%,
+      rgba(255, 198, 106, 0.78) 34%,
+      rgba(255, 158, 104, 0.78) 50%,
+      rgba(255, 108, 122, 0.72) 66%,
+      rgba(255, 62, 150, 0.6) 82%,
+      rgba(226, 40, 138, 0.44) 100%);
+  /* The slats: two pixels of light every twelve, in the same hairline
+     family as the grid, with the bloom between them doing the work of
+     a sunset rather than a sticker on the sky. */
   -webkit-mask-image: repeating-linear-gradient(180deg,
     #000 0 2px, transparent 2px 12px);
   mask-image: repeating-linear-gradient(180deg,
     #000 0 2px, transparent 2px 12px);
-  /* The bloom the sun drops on the sky. */
-  filter: drop-shadow(0 0 48px rgba(255, 79, 142, 0.46));
+  /* Two blooms: a tight warm one that reads as heat off the disc, and a
+     wide one that lifts the sky around it. Both follow the slats, so the
+     glow bleeds in bands like light through a blind. */
+  filter:
+    drop-shadow(0 0 18px rgba(255, 176, 120, 0.5))
+    drop-shadow(0 0 56px rgba(255, 79, 142, 0.42));
 }
 
 /* On a phone the page is one column, so the sun goes back to the middle
