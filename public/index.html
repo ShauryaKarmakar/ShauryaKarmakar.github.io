@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaurya Karmakar — Portfolio</title>
-<meta name="description" content="Shaurya Karmakar, Immersive Software Engineering at the University of Limerick. Seven sections: profile, values, learning from others, industry, contribution, development and next steps.">
+<meta name="description" content="Shaurya Karmakar, Immersive Software Engineering at the University of Limerick. Backend and platform engineering, by way of sensors, robots and a budgeting app on AWS.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shaurya Karmakar — Portfolio">
 <meta property="og:title" content="Shaurya Karmakar — Portfolio">
-<meta property="og:description" content="Immersive Software Engineering at the University of Limerick. Seven sections, one page each.">
+<meta property="og:description" content="Shaurya Karmakar, Immersive Software Engineering at the University of Limerick. Backend and platform engineering, by way of sensors, robots and a budgeting app on AWS.">
 <meta property="og:url" content="https://shauryakarmakar.github.io/">
+<meta property="og:image" content="https://shauryakarmakar.github.io/images/profile/shaurya-portrait.webp">
 <meta name="twitter:card" content="summary">
 <meta name="author" content="Shaurya Karmakar">
 <meta name="theme-color" content="#0a0416">
@@ -18,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,300..600;1,300..600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="upgrade.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -31,22 +33,17 @@
     <span class="dot" aria-hidden="true"></span>
     <span>Shaurya Karmakar</span>
   </a>
-  <nav class="topbar__nav" aria-label="Portfolio sections">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="about.html">About</a>
-    <a href="learn-more.html">Learn more</a>
-    <a href="learning-from-others.html">From others</a>
-    <a href="industry.html">Industry</a>
-    <a href="beyond.html">Beyond</a>
-    <a href="development.html">Developed</a>
-    <a href="next.html">Next</a>
+  <nav class="topbar__nav" aria-label="Main">
     <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="reflections.html">Reflections</a>
+    <a href="index.html#cv">CV</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
   <span class="topbar__progress" aria-hidden="true"></span>
 </header>
 
 <main id="main" class="journey">
-
   <section class="overture">
     <div class="overture__top">
       <p class="eyebrow">Portfolio · 2026</p>
@@ -64,6 +61,7 @@
     <div class="overture__foot">
       <p class="overture__line">Immersive Software Engineering at the University of Limerick. I came to software through hardware: a waste dehydrator, a drowsy-driver alert, a sensor-lined shoe, then a budgeting app on AWS. Now I'm learning to build services that other people can rely on.</p>
       <p class="overture__line overture__line--interest"><span class="eyebrow">Career interest</span> Backend and platform engineering. Longer term, the place where that meets physical systems.</p>
+      <p class="cta"><a class="cta__main" href="#work">See my work</a><a href="cv/Shaurya-Karmakar-CV.pdf">Open CV (PDF)</a></p>
       <ul class="chips contact-links overture__chips" aria-label="Profile and contact links">
         <li><a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn<span class="contact-links__arrow" aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/ShauryaKarmakar" rel="me">GitHub<span class="contact-links__arrow" aria-hidden="true">↗</span></a></li>
@@ -71,123 +69,50 @@
       </ul>
     </div>
 
-    <p class="overture__cue"><span>Scroll</span><i aria-hidden="true"></i></p>
   </section>
 
-  <nav class="journey__rail" aria-label="Jump to a section">
-    <a href="#ch1" aria-label="01 About me"></a>
-    <a href="#ch2" aria-label="02 Learn more"></a>
-    <a href="#ch3" aria-label="03 What I learned from others"></a>
-    <a href="#ch4" aria-label="04 Professional and industry"></a>
-    <a href="#ch5" aria-label="05 Beyond the classroom"></a>
-    <a href="#ch6" aria-label="06 How I developed this year"></a>
-    <a href="#ch7" aria-label="07 Where am I going next"></a>
-    <a href="#cv" aria-label="Curriculum vitae"></a>
-  </nav>
-
-  <section class="chapter" id="ch1" aria-labelledby="ch1-title">
-    <span class="chapter__ghost" aria-hidden="true">01</span>
-    <a class="chapter__hit" href="about.html" aria-labelledby="ch1-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">01</span>
-        <span class="chapter__label">Profile</span>
-      </div>
-      <h2 class="chapter__title" id="ch1-title">About me</h2>
-      <p class="chapter__text">Who I am, the skills I can show, and where I am aiming.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
+  <section class="home-block" id="work" aria-labelledby="work-title">
+    <div class="home-block__head"><h2 id="work-title">Selected work</h2><a href="work.html">All five projects →</a></div>
+    <div class="cards">
+      <article class="card">
+        <div class="card__visual"><img src="images/projects/neurosole-top.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Top view of the Neurosole prototype on a foot, with labels pointing to the pressure sensor, the temperature and humidity sensor, the MPU6050 gyro sensor and the Li-ion battery."></div>
+        <div class="card__body">
+          <p class="card__meta">Embedded sensing · 2025</p>
+          <h3><a href="work.html#p2">Neurosole</a></h3>
+          <p>A shoe that streams foot pressure, temperature and movement to a live dashboard.</p>
+          <dl class="card__facts"><div><dt>Volunteers</dt><dd>6</dd></div><div><dt>Live channels</dt><dd>14</dd></div></dl>
+          <p class="card__award">US$4,000 Emergent Ventures grant</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__visual card__visual--flow"><ol class="flow" aria-label="How the system fits together"><li><span>Browser</span></li><li><span>CloudFront</span></li><li><span>Load balancer</span></li><li><span>ECS Fargate</span></li><li><span>PostgreSQL</span></li></ol></div>
+        <div class="card__body">
+          <p class="card__meta">Backend and cloud · 2026</p>
+          <h3><a href="work.html#p4">UniBudget</a></h3>
+          <p>A student budgeting app with a release process that can undo itself.</p>
+          <dl class="card__facts"><div><dt>Automated tests</dt><dd>306</dd></div><div><dt>Rollback drill</dt><dd>3m 10s</dd></div></dl>
+          <p class="card__award">CS4421 course build, University of Limerick</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__visual"><img src="images/projects/rover-build.webp" width="988" height="740" loading="lazy" decoding="async" alt="The RBR-1 rover indoors on a tiled floor: an aluminium frame with the arm mounted on the top deck, a battery pack and wiring under it, and black wheels with orange hubs."></div>
+        <div class="card__body">
+          <p class="card__meta">Robotics · 2024–2025</p>
+          <h3><a href="work.html#p5">RBR-1 Agricultural Rover</a></h3>
+          <p>A six-wheel rover that maps a field, follows a GPS path and carries an arm.</p>
+          <dl class="card__facts"><div><dt>Payload</dt><dd>20 kg</dd></div><div><dt>Runtime</dt><dd>5.2 h</dd></div></dl>
+          <p class="card__award">Co-authored paper, IJAR, October 2025</p>
+        </div>
+      </article>
     </div>
-  </a>
+    <ul class="also">
+      <li><a href="work.html#p1"><strong>Drowsy Driver Alert System</strong><span>A camera and speaker that warn a driver who is falling asleep.</span></a></li><li><a href="work.html#p3"><strong>Waste Bin Dehydrator</strong><span>A kitchen-sized chamber that dries wet waste before it can rot.</span></a></li>
+    </ul>
   </section>
 
-  <section class="chapter" id="ch2" aria-labelledby="ch2-title">
-    <span class="chapter__ghost" aria-hidden="true">02</span>
-    <a class="chapter__hit" href="learn-more.html" aria-labelledby="ch2-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">02</span>
-        <span class="chapter__label">Reflection</span>
-      </div>
-      <h2 class="chapter__title" id="ch2-title">Learn more</h2>
-      <p class="chapter__text">Three values, each with the moment that proves it.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
-  </section>
-
-  <section class="chapter" id="ch3" aria-labelledby="ch3-title">
-    <span class="chapter__ghost" aria-hidden="true">03</span>
-    <a class="chapter__hit" href="learning-from-others.html" aria-labelledby="ch3-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">03</span>
-        <span class="chapter__label">Talks</span>
-      </div>
-      <h2 class="chapter__title" id="ch3-title">What I learned from others</h2>
-      <p class="chapter__text">Four talks and events, and the change each one made.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
-  </section>
-
-  <section class="chapter" id="ch4" aria-labelledby="ch4-title">
-    <span class="chapter__ghost" aria-hidden="true">04</span>
-    <a class="chapter__hit" href="industry.html" aria-labelledby="ch4-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">04</span>
-        <span class="chapter__label">Engagement</span>
-      </div>
-      <h2 class="chapter__title" id="ch4-title">Professional &amp; industry</h2>
-      <p class="chapter__text">Career Connect with Tines: what employers expect, and what I now want from a residency.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
-  </section>
-
-  <section class="chapter" id="ch5" aria-labelledby="ch5-title">
-    <span class="chapter__ghost" aria-hidden="true">05</span>
-    <a class="chapter__hit" href="beyond.html" aria-labelledby="ch5-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">05</span>
-        <span class="chapter__label">Contribution</span>
-      </div>
-      <h2 class="chapter__title" id="ch5-title">Beyond the classroom</h2>
-      <p class="chapter__text">Three contributions, with the letters that confirm them.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
-  </section>
-
-  <section class="chapter" id="ch6" aria-labelledby="ch6-title">
-    <span class="chapter__ghost" aria-hidden="true">06</span>
-    <a class="chapter__hit" href="development.html" aria-labelledby="ch6-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">06</span>
-        <span class="chapter__label">Development</span>
-      </div>
-      <h2 class="chapter__title" id="ch6-title">How I developed this year</h2>
-      <p class="chapter__text">Three activities: UniBudget, three new languages, and the library Assignment Toolkit.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
-  </section>
-
-  <section class="chapter" id="ch7" aria-labelledby="ch7-title">
-    <span class="chapter__ghost" aria-hidden="true">07</span>
-    <a class="chapter__hit" href="next.html" aria-labelledby="ch7-title">
-      <div class="chapter__inner">
-      <div class="chapter__meta">
-        <span class="chapter__num">07</span>
-        <span class="chapter__label">Direction</span>
-      </div>
-      <h2 class="chapter__title" id="ch7-title">Where am I going next?</h2>
-      <p class="chapter__text">Five goals with dates, and the resources behind them.</p>
-      <span class="chapter__link">Read <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
+  <section class="home-block" aria-labelledby="refl-title">
+    <div class="home-block__head"><h2 id="refl-title">How I think and work</h2><a href="reflections.html">All reflections →</a></div>
+    <ul class="rlist"><li><a href="learn-more.html"><span class="rlist__n">02</span><span class="rlist__t">Learn more</span><span class="rlist__d">Three values, each with the moment that proves it.</span></a></li><li><a href="beyond.html"><span class="rlist__n">05</span><span class="rlist__t">Beyond the classroom</span><span class="rlist__d">Three contributions, with the letters that confirm them.</span></a></li><li><a href="development.html"><span class="rlist__n">06</span><span class="rlist__t">How I developed this year</span><span class="rlist__d">Three activities: UniBudget, three new languages, and the library Assignment Toolkit.</span></a></li></ul>
   </section>
 
   <section class="cv" id="cv" aria-labelledby="cv-title">
@@ -213,61 +138,6 @@
           <div><dt>Hardware</dt><dd>ESP32, Raspberry Pi, Arduino, sensors</dd></div>
           <div><dt>Tools</dt><dd>Git, GitHub, VS Code, Arduino IDE</dd></div>
         </dl>
-      </article>
-
-      <article class="cv__card cv__card--wide">
-        <h3>Selected projects</h3>
-        <div class="cv__entries">
-          <div class="cv__entry">
-            <div class="cv__entry-top">
-              <span class="cv__entry-title">UniBudget</span>
-              <span class="cv__entry-when">2026</span>
-            </div>
-            <ul>
-              <li>Budgeting app on AWS: 306 tests, 3m10s rollback drill, eleven decision records.</li>
-            </ul>
-          </div>
-
-          <div class="cv__entry">
-            <div class="cv__entry-top">
-              <span class="cv__entry-title">Neurosole</span>
-              <span class="cv__entry-when">2025</span>
-            </div>
-            <ul>
-              <li>Pressure, temperature and motion sensors; six volunteers.</li>
-            </ul>
-          </div>
-
-          <div class="cv__entry">
-            <div class="cv__entry-top">
-              <span class="cv__entry-title">Drowsy Driver Alert</span>
-              <span class="cv__entry-when">2023–2025</span>
-            </div>
-            <ul>
-              <li>Camera detection with audible alerts; INSPIRE–MANAK exhibition.</li>
-            </ul>
-          </div>
-
-          <div class="cv__entry">
-            <div class="cv__entry-top">
-              <span class="cv__entry-title">RBR-1 Rover</span>
-              <span class="cv__entry-when">2024–2025</span>
-            </div>
-            <ul>
-              <li>Software integration for a four-person rover; co-author of the paper.</li>
-            </ul>
-          </div>
-
-          <div class="cv__entry">
-            <div class="cv__entry-top">
-              <span class="cv__entry-title">Waste Bin Dehydrator</span>
-              <span class="cv__entry-when">2022–2023</span>
-            </div>
-            <ul>
-              <li>Relay-switched heat and ventilation; six-hour drying trial.</li>
-            </ul>
-          </div>
-        </div>
       </article>
 
       <article class="cv__card">
@@ -301,9 +171,14 @@
     </div>
 
     <p class="page-jump">
-      <a href="work.html">Evidence: five projects ↗</a>
-      <a href="cv/Shaurya-Karmakar-Portfolio-Archive.pdf">Full PDF archive ↗</a>
+      <a href="cv/Shaurya-Karmakar-Portfolio-Archive.pdf">Whole portfolio as a PDF ↗</a>
     </p>
+  </section>
+
+  <section class="home-block contact" id="contact" aria-labelledby="contact-title">
+    <div class="home-block__head"><h2 id="contact-title">Contact</h2></div>
+    <p class="contact__line">I’m looking for a residency in software or platform engineering.</p>
+    <p class="cta"><a class="cta__main" href="mailto:shauryakarmakar@gmail.com">shauryakarmakar@gmail.com</a><a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn</a><a href="https://github.com/ShauryaKarmakar" rel="me">GitHub</a></p>
   </section>
 
 </main>
@@ -316,7 +191,7 @@
   <div class="footer__links">
     <a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn ↗</a>
     <a href="https://github.com/ShauryaKarmakar" rel="me">GitHub ↗</a>
-    <a href="declarations.html">Declarations</a>
+    <a href="declarations.html">AI use</a>
   </div>
   <a class="footer__top" href="#main">Back to top ↑</a>
 </footer>

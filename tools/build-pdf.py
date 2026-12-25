@@ -7,6 +7,8 @@ separate PDFs are merged into one file. Run from the project root:
 
 The preview server must be running on 127.0.0.1:4322, serving public/.
 """
+import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -16,9 +18,14 @@ from pypdf import PdfReader, PdfWriter
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 BASE = "http://127.0.0.1:4322"
-CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+CHROME = Path(
+    os.environ.get("CHROME")
+    or shutil.which("google-chrome")
+    or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+)
 
 ORDER = [
+    "work.html",
     "about.html",
     "learn-more.html",
     "learning-from-others.html",
@@ -26,7 +33,6 @@ ORDER = [
     "beyond.html",
     "development.html",
     "next.html",
-    "work.html",
 ]
 
 COVER = """<!doctype html>
@@ -101,15 +107,16 @@ COVER = """<!doctype html>
 </head>
 <body>
   <p class="site">Website: <a href="https://shauryakarmakar.github.io">https://shauryakarmakar.github.io</a></p>
-  <p class="site">AI and plagiarism declarations: <a href="https://shauryakarmakar.github.io/declarations.html">https://shauryakarmakar.github.io/declarations.html</a></p>
-  <p class="kicker">CareersLab portfolio · 2026</p>
+  <p class="site">How AI was used: <a href="https://shauryakarmakar.github.io/declarations.html">https://shauryakarmakar.github.io/declarations.html</a></p>
+  <p class="kicker">Portfolio · 2026</p>
   <h1>Shaurya<br>Karmakar</h1>
   <p class="meta">Immersive Software Engineering · University of Limerick</p>
   <div class="rule"></div>
-  <p class="lede">Archive of the live portfolio: seven sections, the project evidence, and the curriculum vitae. Printed from shauryakarmakar.github.io on 13 December 2026.</p>
+  <p class="lede">Archive of the live portfolio: five projects, seven short reflections, and the curriculum vitae. Printed from shauryakarmakar.github.io in December 2026.</p>
 
   <h2>Contents</h2>
   <ol>
+    <li>Selected work <span>— five projects</span></li>
     <li>About me <span>— profile, skills, direction</span></li>
     <li>Learn more <span>— three values with their evidence</span></li>
     <li>What I learned from others <span>— four talks and events</span></li>
@@ -117,9 +124,8 @@ COVER = """<!doctype html>
     <li>Beyond the classroom <span>— three contributions with letters</span></li>
     <li>How I developed this year <span>— three activities and records</span></li>
     <li>Where am I going next? <span>— five goals, self-assessment, resources</span></li>
-    <li>Selected work <span>— five projects</span></li>
     <li>Curriculum vitae</li>
-    <li>Declarations <span>— AI use and plagiarism declaration</span></li>
+    <li>How AI was used</li>
   </ol>
 
   <p class="foot">Live: https://shauryakarmakar.github.io/ · Email: shauryakarmakar@gmail.com · LinkedIn: https://www.linkedin.com/in/shaurya-karmakar/</p>
@@ -199,6 +205,20 @@ def main() -> None:
                 "/Keywords": "portfolio, software engineering, University of Limerick",
             }
         )
+
+        # Chrome stores photographs uncompressed; re-save them as JPEG.
+        for page in writer.pages:
+            for image in page.images:
+                raw = image.indirect_reference.get_object() if image.indirect_reference else {}
+                if "/SMask" in raw:  # a transparent layer, not a photograph
+                    continue
+                try:
+                    picture = image.image.convert("RGB")
+                    picture.thumbnail((1300, 1300))
+                    image.replace(picture, quality=80)
+                except Exception as exc:  # keep the original picture
+                    print("kept", image.name, exc)
+        writer.compress_identical_objects()
 
         archive = PUBLIC / "cv" / "Shaurya-Karmakar-Portfolio-Archive.pdf"
         with archive.open("wb") as fh:

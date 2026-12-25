@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selected work — Shaurya Karmakar</title>
-<meta name="description" content="Four engineering projects by Shaurya Karmakar: Raspberry Pi computer vision, ESP32 sensor wearables, an Arduino control system and an Astro budgeting app deployed on AWS.">
+<meta name="description" content="Five engineering projects by Shaurya Karmakar: a sensor shoe, a budgeting app on AWS, a field rover, a drowsy-driver alert and a waste dehydrator.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shaurya Karmakar — Professional Portfolio">
 <meta property="og:title" content="Selected work — Shaurya Karmakar">
-<meta property="og:description" content="Four engineering projects with the result, the reasoning and the evidence still missing stated for each.">
+<meta property="og:description" content="Five engineering projects by Shaurya Karmakar: a sensor shoe, a budgeting app on AWS, a field rover, a drowsy-driver alert and a waste dehydrator.">
 <meta property="og:url" content="https://shauryakarmakar.github.io/work.html">
+<meta property="og:image" content="https://shauryakarmakar.github.io/images/profile/shaurya-portrait.webp">
 <meta name="twitter:card" content="summary">
 <meta name="author" content="Shaurya Karmakar">
 <meta name="theme-color" content="#0a0416">
@@ -18,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,300..600;1,300..600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal{opacity:1;transform:none}.route__track{height:auto}.route__pin{position:static;height:auto}.route__scene{height:auto;perspective:none;display:grid;gap:18px}.route__panel{position:static;transform:none;opacity:1}.route__hud,.route__hint{display:none}</style></noscript>
+<link rel="stylesheet" href="upgrade.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -31,593 +33,167 @@
     <span class="dot" aria-hidden="true"></span>
     <span>Shaurya Karmakar</span>
   </a>
-  <nav class="topbar__nav" aria-label="Portfolio sections">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="learn-more.html">Learn more</a>
-    <a href="learning-from-others.html">From others</a>
-    <a href="industry.html">Industry</a>
-    <a href="beyond.html">Beyond</a>
-    <a href="development.html">Developed</a>
-    <a href="next.html">Next</a>
+  <nav class="topbar__nav" aria-label="Main">
     <a href="work.html" aria-current="page">Work</a>
+    <a href="about.html">About</a>
+    <a href="reflections.html">Reflections</a>
+    <a href="index.html#cv">CV</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
   <span class="topbar__progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
 
-  <!-- ───────────────────────── HERO ───────────────────────── -->
   <section class="page-head">
-    <div class="hero__meta reveal">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Evidence · Five projects</p>
-      <p class="eyebrow hero__meta-right">Five projects · 2022–2026</p>
-    </div>
-
+    <p class="eyebrow">Five projects · 2022–2026</p>
     <h1 class="page-head__title--wide">Selected work</h1>
-
-    <p class="lede">Four hardware builds, one web app.</p>
-
-    <ol class="index reveal" aria-label="Projects in this portfolio">
-      <li>
-        <a href="#p2">
-          <span class="index__num">01</span>
-          <span class="index__title">Neurosole</span>
-          <span class="index__year">2025</span>
-          <span class="index__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="#p5">
-          <span class="index__num">02</span>
-          <span class="index__title">RBR-1 Agricultural Rover</span>
-          <span class="index__year">2024–2025</span>
-          <span class="index__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="#p1">
-          <span class="index__num">03</span>
-          <span class="index__title">Drowsy Driver Alert System</span>
-          <span class="index__year">2023–2025</span>
-          <span class="index__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="#p3">
-          <span class="index__num">04</span>
-          <span class="index__title">Waste Bin Dehydrator</span>
-          <span class="index__year">2022–2023</span>
-          <span class="index__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="#p4">
-          <span class="index__num">05</span>
-          <span class="index__title">UniBudget</span>
-          <span class="index__year">2026</span>
-          <span class="index__arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ol>
-
-    <p class="page-jump">
-      <a href="#p2">Projects ↓</a>
-      <a href="#skills">Skills ↓</a>
-      <a href="#recognition">Recognition ↓</a>
-    </p>
+    <p class="lede">What each project was for, what I did, how I tested it, and what went wrong.</p>
+    <nav class="jump" aria-label="Projects on this page">
+      <a href="#p2">Neurosole</a><a href="#p4">UniBudget</a><a href="#p5">RBR-1 Agricultural Rover</a><a href="#p1">Drowsy Driver Alert System</a><a href="#p3">Waste Bin Dehydrator</a>
+    </nav>
   </section>
 
-  <!-- ───────────────────────── PROJECT 01 ───────────────────────── -->
-  <section class="project-section" id="p2" aria-labelledby="p2-title">
-    <header class="project-band">
-      <p class="project-band__num">01</p>
-      <h3 class="project-band__title" id="p2-title">Neurosole</h3>
-      <p class="project-band__meta">2025 · Embedded sensing</p>
+  <section class="case" id="p2" aria-labelledby="p2-title">
+    <header class="case__head">
+      <p class="case__meta">01 · Embedded sensing · 2025</p>
+      <h2 class="case__title" id="p2-title">Neurosole</h2>
+      <p class="case__tag">A shoe that streams foot pressure, temperature and movement to a live dashboard.</p>
+      <p class="case__award">US$4,000 Emergent Ventures grant</p>
     </header>
-
-<article class="project">
-      <div class="project__aside">
-        <p class="project__brief">Smart footwear that measures pressure</p>
-
-        <div class="award">
-          <span class="award__label">Recognition</span>
-          <p>US$4,000 Emergent Ventures grant.</p>
-        </div>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">An ESP32 reads pressure, temperature and motion, then sends the data to a Node-RED dashboard.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Channels</dt>
-            <dd>14</dd>
-          </div>
-          <div>
-            <dt>Volunteers</dt>
-            <dd>06</dd>
-          </div>
-          <div>
-            <dt>Points</dt>
-            <dd>04</dd>
-          </div>
-          <div>
-            <dt>Battery</dt>
-            <dd>2h30</dd>
-          </div>
-        </dl>
-
-        <p class="fact-line"><span class="fact-line__label">Who it's for</span> patients showing early signs of diabetic neuropathy</p>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: sensors feed an ESP32, which sends readings over Wi-Fi to Node-RED and a dashboard.">
-              <defs>
-                <marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="40" y="4" width="220" height="34" rx="2"/>
-                <text x="150" y="25" text-anchor="middle" class="d-t1">Sensors</text>
-
-                <rect x="40" y="60" width="220" height="34" rx="2"/>
-                <text x="150" y="81" text-anchor="middle" class="d-t1">ESP32</text>
-
-                <rect x="40" y="116" width="220" height="34" rx="2"/>
-                <text x="150" y="137" text-anchor="middle" class="d-t1">Node-RED</text>
-
-                <rect x="40" y="172" width="220" height="24" rx="2"/>
-                <text x="150" y="188" text-anchor="middle" class="d-t1">Dashboard</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 60" marker-end="url(#ar2)"/>
-                <path d="M150 94 L150 116" marker-end="url(#ar2)"/>
-                <path d="M150 150 L150 172" marker-end="url(#ar2)"/>
-              </g>
-            </svg>
-          </div>
+    <div class="case__grid">
+      <div class="case__media">
+        <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: Side view: the ESP32 and the charging module.">
+            <img src="images/projects/neurosole-side.webp" width="1600" height="648" loading="lazy" decoding="async" alt="Side view of the Neurosole prototype shoe, with labels pointing to the ESP32 and the TP4056 charging module.">
+          </button>
+          <figcaption>Side view: the ESP32 and the charging module.</figcaption>
+        </figure> <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: Top view: pressure, temperature, movement and power.">
+            <img src="images/projects/neurosole-top.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Top view of the Neurosole prototype on a foot, with labels pointing to the pressure sensor, the temperature and humidity sensor, the MPU6050 gyro sensor and the Li-ion battery.">
+          </button>
+          <figcaption>Top view: pressure, temperature, movement and power.</figcaption>
         </figure>
-
-        <div class="shots shots--one reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: top view of the Neurosole sensors">
-              <img src="images/projects/neurosole-top.webp" width="1280" height="720" loading="lazy" decoding="async"
-                   alt="Top view of the Neurosole prototype on a foot, with labels pointing to the pressure sensor positions, the temperature and humidity sensor, the MPU6050 gyro sensor and the Li-ion battery.">
-            </button>
-          </figure>
-        </div>
-
-        <p class="body">Six volunteers tested it.</p>
+        <dl class="case__facts"><div><dt>Volunteers</dt><dd>6</dd></div><div><dt>Live channels</dt><dd>14</dd></div><div><dt>Monitoring per charge</dt><dd>2h 30m</dd></div><div><dt>Recharge</dt><dd>1h 15m</dd></div></dl>
       </div>
-    </article>
-  </section>
-
-  <!-- ───────────────────────── PROJECT 02 ───────────────────────── -->
-  <section class="project-section" id="p5" aria-labelledby="p5-title">
-    <header class="project-band">
-      <p class="project-band__num">02</p>
-      <h3 class="project-band__title" id="p5-title">RBR-1 Agricultural Rover</h3>
-      <p class="project-band__meta">2024–2025 · Robotics</p>
-    </header>
-
-<article class="project">
-      <div class="project__aside">
-        <p class="project__brief">A six-wheel rover that maps a field, built by a team of four</p>
-
-        <div class="award">
-          <span class="award__label">Recognition</span>
-          <p>IJAR 13(10), October 2025, pages 187–196. Four authors; I am fourth.</p>
-        </div>
+      <div class="case__text">
+        <h3>The problem</h3><p>A friend described her grandfather’s numbness and painful foot sores. A doctor told me that foot temperature, humidity, pressure and gait all help detect diabetic neuropathy, so I set out to measure all four in one affordable shoe.</p><h3>What I did</h3><p>I built it on my own: sensor choice and placement, wiring, power, the ESP32 firmware and the Node-RED dashboard. Bringing every sensor up at once was overwhelming, so I tested each one alone, then added them one at a time.</p><h3>How I tested it</h3><p>Six volunteers aged 16 to 72 each wore the shoe, with repeated checks.</p><h3>Result</h3><p>The average foot-pressure pattern was consistent across all six, and gait displayed as designed for each of them.</p><h3>What it doesn’t show yet</h3><p>None of the volunteers was diabetic, and I had no reference instrument to compare against. The shoe gives stable readings; it is not a diagnostic device.</p>
+        <h3>How it fits together</h3>
+        <ol class="flow" aria-label="How the system fits together"><li><span>Sensors</span></li><li><span>ESP32</span></li><li><span>Wi-Fi</span></li><li><span>Node-RED dashboard</span></li></ol>
+        <p class="case__stack">ESP32 · FSR402 · DHT11 · MPU6050 · Node-RED</p>
       </div>
-
-      <div class="project__body">
-        <p class="lede">A rover that maps with LiDAR, follows a GPS path and carries an arm, for about US$2,200.</p>
-
-        <dl class="figures figures--wide">
-          <div>
-            <dt>Payload</dt>
-            <dd>26 kg</dd>
-          </div>
-          <div>
-            <dt>Runtime</dt>
-            <dd>5.2h</dd>
-          </div>
-          <div>
-            <dt>Arm load</dt>
-            <dd>2.5 kg</dd>
-          </div>
-          <div>
-            <dt>Cost</dt>
-            <dd>~US$2,200</dd>
-          </div>
-        </dl>
-
-        <p class="fact-line"><span class="fact-line__label">Who it's for</span> agricultural field work</p>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a LiDAR scanner and an RTK-GPS receiver feed a Raspberry Pi 5 running ROS2, which drives the motors and the arm.">
-              <defs>
-                <marker id="ar5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="40" y="4" width="220" height="34" rx="2"/>
-                <text x="150" y="25" text-anchor="middle" class="d-t1">Sensors</text>
-
-                <rect x="40" y="60" width="220" height="34" rx="2"/>
-                <text x="150" y="81" text-anchor="middle" class="d-t1">ROS2</text>
-
-                <rect x="40" y="116" width="220" height="34" rx="2"/>
-                <text x="150" y="137" text-anchor="middle" class="d-t1">Motors</text>
-
-                <rect x="40" y="172" width="220" height="24" rx="2"/>
-                <text x="150" y="188" text-anchor="middle" class="d-t1">Arm</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 60" marker-end="url(#ar5)"/>
-                <path d="M150 94 L150 116" marker-end="url(#ar5)"/>
-                <path d="M150 150 L150 172" marker-end="url(#ar5)"/>
-              </g>
-            </svg>
-          </div>
-        </figure>
-
-        <div class="shots shots--one reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: RBR-1 rover build">
-              <img src="images/projects/rover-build.webp" width="988" height="740" loading="lazy" decoding="async"
-                   alt="The RBR-1 rover indoors on a tiled floor: an aluminium frame with the arm mounted on the top deck, a battery pack and wiring under it, and six black wheels with orange hubs on rocker-bogie arms.">
-            </button>
-          </figure>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- ───────────────────────── PROJECT 03 ───────────────────────── -->
-  <section class="project-section" id="p1" aria-labelledby="p1-title">
-    <header class="project-band">
-      <p class="project-band__num">03</p>
-      <h3 class="project-band__title" id="p1-title">Drowsy Driver Alert System</h3>
-      <p class="project-band__meta">2023–2025 · Computer vision</p>
-    </header>
-
-<article class="project">
-      <div class="project__aside">
-        <p class="project__brief">A camera-and-speaker rig that watches for driver fatigue</p>
-
-        <div class="award">
-          <span class="award__label">Recognition</span>
-          <p>INSPIRE–MANAK award, ₹10,000 (2023); exhibited in Chandigarh, 2025.</p>
-        </div>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">A USB camera feeds a YOLOv5s model on a Raspberry Pi, which sounds a warning.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Training images</dt>
-            <dd>100</dd>
-          </div>
-          <div>
-            <dt>Accuracy</dt>
-            <dd>~78%</dd>
-          </div>
-          <div>
-            <dt>Paths</dt>
-            <dd>02</dd>
-          </div>
-          <div>
-            <dt>Latency</dt>
-            <dd>~2–3s</dd>
-          </div>
-        </dl>
-
-        <p class="fact-line"><span class="fact-line__label">Who it's for</span> drivers at risk of fatigue</p>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a USB camera feeds a Raspberry Pi 4 running YOLOv5s or Dlib eye state, which triggers a speaker.">
-              <defs>
-                <marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="40" y="4" width="220" height="34" rx="2"/>
-                <text x="150" y="25" text-anchor="middle" class="d-t1">Camera</text>
-
-                <rect x="40" y="60" width="220" height="34" rx="2"/>
-                <text x="150" y="81" text-anchor="middle" class="d-t1">Raspberry Pi</text>
-
-                <rect x="40" y="116" width="220" height="34" rx="2"/>
-                <text x="150" y="137" text-anchor="middle" class="d-t1">Alert logic</text>
-
-                <rect x="40" y="172" width="220" height="24" rx="2"/>
-                <text x="150" y="188" text-anchor="middle" class="d-t1">Speaker</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 60" marker-end="url(#ar1)"/>
-                <path d="M150 94 L150 116" marker-end="url(#ar1)"/>
-                <path d="M150 150 L150 172" marker-end="url(#ar1)"/>
-              </g>
-            </svg>
-          </div>
-        </figure>
-
-        <div class="shots shots--one reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: the drowsy-driver rig">
-              <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async"
-                   alt="The drowsy-driver prototype: a Raspberry Pi, a USB camera and an external speaker on a desk.">
-            </button>
-          </figure>
-        </div>
-
-        <p class="body">Accuracy was measured at about 78%, and latency at about 2–3 seconds. Frame rate is still unmeasured.</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- ───────────────────────── PROJECT 04 ───────────────────────── -->
-  <section class="project-section" id="p3" aria-labelledby="p3-title">
-    <header class="project-band">
-      <p class="project-band__num">04</p>
-      <h3 class="project-band__title" id="p3-title">Waste Bin Dehydrator</h3>
-      <p class="project-band__meta">2022–2023 · Control systems</p>
-    </header>
-
-<article class="project">
-      <div class="project__aside">
-        <p class="project__brief">An Arduino-controlled dryer for wet kitchen waste</p>
-
-        <div class="award">
-          <span class="award__label">Recognition</span>
-          <p>ATL Marathon 2022–23 entry, Atal Innovation Mission.</p>
-        </div>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">An insulated chamber with a heater, a fan and a DHT22 sensor, switched by relays.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Drying trial</dt>
-            <dd>~6h</dd>
-          </div>
-          <div>
-            <dt>Mass loss</dt>
-            <dd>~60%</dd>
-          </div>
-          <div>
-            <dt>Temperature</dt>
-            <dd>75°C</dd>
-          </div>
-          <div>
-            <dt>Loads</dt>
-            <dd>02</dd>
-          </div>
-        </dl>
-
-        <p class="fact-line"><span class="fact-line__label">Who it's for</span> households with wet kitchen waste</p>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a DHT22 sensor feeds an Arduino Uno, which drives a display, a heater relay and a fan relay.">
-              <defs>
-                <marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="40" y="4" width="220" height="34" rx="2"/>
-                <text x="150" y="25" text-anchor="middle" class="d-t1">DHT22</text>
-
-                <rect x="40" y="60" width="220" height="34" rx="2"/>
-                <text x="150" y="81" text-anchor="middle" class="d-t1">Arduino</text>
-
-                <rect x="40" y="116" width="220" height="34" rx="2"/>
-                <text x="150" y="137" text-anchor="middle" class="d-t1">Heater</text>
-
-                <rect x="40" y="172" width="220" height="24" rx="2"/>
-                <text x="150" y="188" text-anchor="middle" class="d-t1">Fan</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 60" marker-end="url(#ar3)"/>
-                <path d="M150 94 L150 116" marker-end="url(#ar3)"/>
-                <path d="M150 150 L150 172" marker-end="url(#ar3)"/>
-              </g>
-            </svg>
-          </div>
-        </figure>
-
-        <div class="shots shots--one reveal">
-          <figure class="shot">
-            <button class="shot__open" type="button" aria-label="Enlarge: waste bin dehydrator prototype">
-              <img src="images/projects/dehydrator-build.webp" width="1400" height="1050" loading="lazy" decoding="async"
-                   alt="The built prototype on a wooden desk: a steel bin labelled Waste Bin Dehydrator, with a breadboard, an Arduino, a 16 by 2 LCD and bundles of wiring beside it.">
-            </button>
-          </figure>
-        </div>
-
-        <p class="body">A six-hour trial dried the waste and lost about 60% of its mass.</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- ───────────────────────── PROJECT 05 ───────────────────────── -->
-  <section class="project-section" id="p4" aria-labelledby="p4-title">
-    <header class="project-band">
-      <p class="project-band__num">05</p>
-      <h3 class="project-band__title" id="p4-title">UniBudget</h3>
-      <p class="project-band__meta">2026 · Full-stack</p>
-    </header>
-
-<article class="project">
-      <div class="project__aside">
-        <p class="project__brief">A student budgeting app: log spending and see what is left</p>
-
-        <div class="award">
-          <span class="award__label">Recognition</span>
-          <p>No award; a University of Limerick CS4421 course build.</p>
-        </div>
-      </div>
-
-      <div class="project__body">
-        <p class="lede">A server-rendered app with per-user accounts, PostgreSQL data and a gated AWS release.</p>
-
-        <dl class="figures">
-          <div>
-            <dt>Tests</dt>
-            <dd>306</dd>
-          </div>
-          <div>
-            <dt>Rollback drill</dt>
-            <dd>3m10s</dd>
-          </div>
-          <div>
-            <dt>Records</dt>
-            <dd>11</dd>
-          </div>
-          <div>
-            <dt>Files</dt>
-            <dd>33</dd>
-          </div>
-        </dl>
-
-        <p class="fact-line"><span class="fact-line__label">Who it's for</span> students tracking their spending</p>
-
-        <figure class="diagram">
-          <div class="diagram__frame">
-            <svg viewBox="0 0 300 200" role="img" aria-label="Diagram: a browser reaches CloudFront, which forwards to a load balancer and ECS tasks, which read PostgreSQL.">
-              <defs>
-                <marker id="ar4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
-                </marker>
-              </defs>
-              <g class="d-box">
-                <rect x="40" y="4" width="220" height="34" rx="2"/>
-                <text x="150" y="25" text-anchor="middle" class="d-t1">Browser</text>
-
-                <rect x="40" y="60" width="220" height="34" rx="2"/>
-                <text x="150" y="81" text-anchor="middle" class="d-t1">CloudFront</text>
-
-                <rect x="40" y="116" width="220" height="34" rx="2"/>
-                <text x="150" y="137" text-anchor="middle" class="d-t1">ECS</text>
-
-                <rect x="40" y="172" width="220" height="24" rx="2"/>
-                <text x="150" y="188" text-anchor="middle" class="d-t1">PostgreSQL</text>
-              </g>
-              <g class="d-line">
-                <path d="M150 38 L150 60" marker-end="url(#ar4)"/>
-                <path d="M150 94 L150 116" marker-end="url(#ar4)"/>
-                <path d="M150 150 L150 172" marker-end="url(#ar4)"/>
-              </g>
-            </svg>
-          </div>
-        </figure>
-
-        <p class="body">The deployment is retired.</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- ───────────────────────── SKILLS ───────────────────────── -->
-  <section id="skills" class="section section--alt">
-    <div class="section-head">
-      <span class="section-head__num">Skills</span>
-      <h2>Skills matrix</h2>
     </div>
-
-    <div class="table-wrap">
-      <table class="matrix">
-        <caption class="sr-only">Skills demonstrated across four of the five projects</caption>
-        <thead>
-          <tr>
-            <th scope="col">Skill</th>
-            <th scope="col">Drowsy Driver</th>
-            <th scope="col">Neurosole</th>
-            <th scope="col">Dehydrator</th>
-            <th scope="col">UniBudget</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Integration</th>
-            <td>Camera to speaker</td>
-            <td>Sensors to dashboard</td>
-            <td>Chamber and relays</td>
-            <td class="matrix__none">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Embedded</th>
-            <td>Raspberry Pi</td>
-            <td>ESP32</td>
-            <td>Arduino</td>
-            <td class="matrix__none">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Code</th>
-            <td>YOLOv5s</td>
-            <td>Node-RED</td>
-            <td>Threshold logic</td>
-            <td>TypeScript, SQL</td>
-          </tr>
-          <tr>
-            <th scope="row">Delivery</th>
-            <td class="matrix__none">—</td>
-            <td class="matrix__none">—</td>
-            <td class="matrix__none">—</td>
-            <td class="matrix__last">AWS CDK, CI</td>
-          </tr>
-        </tbody>
-      </table>
+  </section>
+  <section class="case" id="p4" aria-labelledby="p4-title">
+    <header class="case__head">
+      <p class="case__meta">02 · Backend and cloud · 2026</p>
+      <h2 class="case__title" id="p4-title">UniBudget</h2>
+      <p class="case__tag">A student budgeting app with a release process that can undo itself.</p>
+      <p class="case__award">CS4421 course build, University of Limerick</p>
+    </header>
+    <div class="case__grid">
+      <div class="case__media">
+        <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: CloudWatch after the drill on 26 October 2026: all four alarms at OK, and no unhealthy hosts during the broken deployment.">
+            <img src="images/evidence/unibudget-cloudwatch.webp" width="962" height="783" loading="lazy" decoding="async" alt="Terminal output headed CloudWatch alarms after the drill: four UniBudget alarms at OK on 26 October 2026, and an unhealthy host count of 0.0 for every minute from 19:11 to 19:25.">
+          </button>
+          <figcaption>CloudWatch after the drill on 26 October 2026: all four alarms at OK, and no unhealthy hosts during the broken deployment.</figcaption>
+        </figure>
+        <dl class="case__facts"><div><dt>Automated tests</dt><dd>306</dd></div><div><dt>Rollback drill</dt><dd>3m 10s</dd></div><div><dt>Decision records</dt><dd>11</dd></div><div><dt>Unhealthy hosts in drill</dt><dd>0</dd></div></dl>
+      </div>
+      <div class="case__text">
+        <h3>The problem</h3><p>Students need to log what they spend and see what is left. A system is only reliable if you can prove it, so I tested the release process as well as the app.</p><h3>What I did</h3><p>I built a server-rendered app with per-user accounts and PostgreSQL data, and a gated release to AWS. I wrote down each design choice after I kept undoing decisions because I’d forgotten why I made them.</p><h3>How I tested it</h3><p>306 automated tests, then a rollback drill: I pushed a broken deployment on purpose and let the ECS circuit breaker roll it back.</p><h3>Result</h3><p>The drill finished in 3m 10s, and CloudWatch recorded no unhealthy hosts during it.</p><h3>What went wrong</h3><p>An always-on rollback environment cost too much, so I retired the deployment. The deploy role also had more permissions than it needed. The code is in a private course repository.</p>
+        <h3>How it fits together</h3>
+        <ol class="flow" aria-label="How the system fits together"><li><span>Browser</span></li><li><span>CloudFront</span></li><li><span>Load balancer</span></li><li><span>ECS Fargate</span></li><li><span>PostgreSQL</span></li></ol>
+        <p class="case__stack">TypeScript · Astro · PostgreSQL · AWS CDK · ECS Fargate</p>
+      </div>
+    </div>
+  </section>
+  <section class="case" id="p5" aria-labelledby="p5-title">
+    <header class="case__head">
+      <p class="case__meta">03 · Robotics · 2024–2025</p>
+      <h2 class="case__title" id="p5-title">RBR-1 Agricultural Rover</h2>
+      <p class="case__tag">A six-wheel rover that maps a field, follows a GPS path and carries an arm.</p>
+      <p class="case__award">Co-authored paper, IJAR, October 2025</p>
+    </header>
+    <div class="case__grid">
+      <div class="case__media">
+        <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: The rover during the build.">
+            <img src="images/projects/rover-build.webp" width="988" height="740" loading="lazy" decoding="async" alt="The RBR-1 rover indoors on a tiled floor: an aluminium frame with the arm mounted on the top deck, a battery pack and wiring under it, and black wheels with orange hubs.">
+          </button>
+          <figcaption>The rover during the build.</figcaption>
+        </figure>
+        <dl class="case__facts"><div><dt>Payload</dt><dd>20 kg</dd></div><div><dt>Runtime</dt><dd>5.2 h</dd></div><div><dt>Arm load</dt><dd>2.5 kg</dd></div><div><dt>Cost</dt><dd>~US$2,200</dd></div></dl>
+      </div>
+      <div class="case__text">
+        <h3>The problem</h3><p>Map a field, follow a route across it and carry a working arm, for about US$2,200.</p><h3>What I did</h3><p>I was one of a team of four. I wrote the arm software and contributed to integration.</p><h3>How we tested it</h3><p>Field trials in controlled and agricultural settings, checking navigation, payload and runtime.</p><h3>Result</h3><p>We took the rover to the World Robot Olympiad and published the design. <a href="https://doi.org/10.21474/IJAR01/21903">Read the paper ↗</a> There are four authors; I am the fourth.</p><h3>What went wrong</h3><p>At the Olympiad, a teammate told the judges our arm could do anything. It could do three things. Now we only claim what we can repeat.</p>
+        <h3>How it fits together</h3>
+        <ol class="flow" aria-label="How the system fits together"><li><span>LiDAR and GPS</span></li><li><span>Raspberry Pi 5, ROS2</span></li><li><span>Motors</span></li><li><span>Arm</span></li></ol>
+        <p class="case__stack">Raspberry Pi 5 · ROS2 · LiDAR · RTK-GPS</p>
+      </div>
+    </div>
+  </section>
+  <section class="case case--small-photo" id="p1" aria-labelledby="p1-title">
+    <header class="case__head">
+      <p class="case__meta">04 · Computer vision · 2023–2025</p>
+      <h2 class="case__title" id="p1-title">Drowsy Driver Alert System</h2>
+      <p class="case__tag">A camera and speaker that warn a driver who is falling asleep.</p>
+      <p class="case__award">INSPIRE–MANAK award, ₹10,000 (2023)</p>
+    </header>
+    <div class="case__grid">
+      <div class="case__media">
+        <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: The prototype: Raspberry Pi, camera and speakers.">
+            <img src="images/projects/drowsy-rig.webp" width="360" height="270" loading="lazy" decoding="async" alt="The drowsy-driver prototype: a Raspberry Pi, a USB camera and external speakers on a desk.">
+          </button>
+          <figcaption>The prototype: Raspberry Pi, camera and speakers.</figcaption>
+        </figure>
+        <dl class="case__facts"><div><dt>Images I labelled</dt><dd>100</dd></div><div><dt>Detection methods</dt><dd>2</dd></div></dl>
+      </div>
+      <div class="case__text">
+        <h3>The problem</h3><p>Warn a tired driver using a small computer in the car, with no cloud connection.</p><h3>What I did</h3><p>With guidance from a mentor, I labelled 100 webcam images, fine-tuned a YOLOv5s model on them and moved it to a Raspberry Pi. I also built a second detector that measures how open the eyes are.</p><h3>How I made it steadier</h3><p>A single frame is unreliable, so the eye detector changes state only after more than six qualifying observations in a row.</p><h3>Result</h3><p>A working camera-to-speaker prototype, shown at the INSPIRE–MANAK state exhibition in Chandigarh in August 2025.</p><h3>What went wrong</h3><p>It worked at home but did much worse in a real car. A hundred images cover too few faces and conditions, so this is a proof of concept.</p>
+        <h3>How it fits together</h3>
+        <ol class="flow" aria-label="How the system fits together"><li><span>USB camera</span></li><li><span>Raspberry Pi 4</span></li><li><span>Alert logic</span></li><li><span>Speaker</span></li></ol>
+        <p class="case__stack">Raspberry Pi 4 · Python · YOLOv5s · OpenCV · Dlib</p>
+      </div>
+    </div>
+  </section>
+  <section class="case" id="p3" aria-labelledby="p3-title">
+    <header class="case__head">
+      <p class="case__meta">05 · Control systems · 2022–2023</p>
+      <h2 class="case__title" id="p3-title">Waste Bin Dehydrator</h2>
+      <p class="case__tag">A kitchen-sized chamber that dries wet waste before it can rot.</p>
+      <p class="case__award">ATL Marathon 2022–23 entry</p>
+    </header>
+    <div class="case__grid">
+      <div class="case__media">
+        <figure class="shot case__shot">
+          <button class="shot__open" type="button" aria-label="Enlarge: The finished prototype, with its controller and display.">
+            <img src="images/projects/dehydrator-build.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="The built prototype on a wooden desk: a steel bin labelled Waste Bin Dehydrator, with a breadboard, an Arduino, a 16 by 2 LCD and bundles of wiring beside it.">
+          </button>
+          <figcaption>The finished prototype, with its controller and display.</figcaption>
+        </figure>
+        <dl class="case__facts"><div><dt>Drying trial</dt><dd>6 h</dd></div><div><dt>Sensor reading</dt><dd>every ~20 s</dd></div></dl>
+      </div>
+      <div class="case__text">
+        <h3>The problem</h3><p>Wet kitchen waste rots quickly, and that is what makes street dumps and landfills smell. Drying it at home stops the rot at the start.</p><h3>What I did</h3><p>The competition accepted only teams, so I entered as Team Earth Warriors. The engineering was mine: the chamber, the wiring, the Arduino code and the trials.</p><h3>How I tested it</h3><p>A six-hour trial with orange peel and fenugreek leaves on 25 March 2023.</p><h3>Result</h3><p>The waste came out visibly dry and brittle.</p><h3>What I’d do next</h3><p>The heater cut-off is in software, so a home version needs an independent thermal cut-off and enclosed wiring.</p>
+        <h3>How it fits together</h3>
+        <ol class="flow" aria-label="How the system fits together"><li><span>DHT22 sensor</span></li><li><span>Arduino Uno</span></li><li><span>Relays</span></li><li><span>Heater and fan</span></li></ol>
+        <p class="case__stack">Arduino Uno · DHT22 · relays · 16×2 LCD</p>
+      </div>
     </div>
   </section>
 
-  <!-- ───────────────────────── RECOGNITION ───────────────────────── -->
-  <section id="recognition" class="section section--recognition">
-    <div class="section-head">
-      <span class="section-head__num">Recognition</span>
-      <h2>Recognition</h2>
-    </div>
-
-    <ul class="recognition">
-      <li class="recognition__item reveal">
-        <span class="recognition__year">2025</span>
-        <h3>IJAR publication</h3>
-      </li>
-      <li class="recognition__item reveal">
-        <span class="recognition__year">2023</span>
-        <h3>INSPIRE–MANAK</h3>
-      </li>
-      <li class="recognition__item reveal">
-        <span class="recognition__year">2025</span>
-        <h3>Emergent Ventures</h3>
-      </li>
-      <li class="recognition__item reveal">
-        <span class="recognition__year">2022–23</span>
-        <h3>ATL Marathon</h3>
-      </li>
-    </ul>
+  <section id="skills" class="section">
+    <div class="section-head"><span class="section-head__num">Skills</span><h2>Skills by project</h2></div>
+    <div class="table-wrap"><table class="skills-table"><caption class="sr-only">Skills shown in each of the five projects</caption><thead><tr><th scope="col">Skill</th><th scope="col">Neurosole</th><th scope="col">UniBudget</th><th scope="col">RBR-1 rover</th><th scope="col">Drowsy Driver</th><th scope="col">Dehydrator</th></tr></thead><tbody><tr><th scope="row">Hardware</th><td data-label="Neurosole">ESP32, sensors</td><td data-label="UniBudget">—</td><td data-label="RBR-1 rover">Integration</td><td data-label="Drowsy Driver">Raspberry Pi</td><td data-label="Dehydrator">Arduino, relays</td></tr><tr><th scope="row">Code</th><td data-label="Neurosole">Arduino C/C++</td><td data-label="UniBudget">TypeScript, SQL</td><td data-label="RBR-1 rover">Arm software</td><td data-label="Drowsy Driver">Python</td><td data-label="Dehydrator">Arduino C/C++</td></tr><tr><th scope="row">Data</th><td data-label="Neurosole">Node-RED dashboard</td><td data-label="UniBudget">PostgreSQL</td><td data-label="RBR-1 rover">—</td><td data-label="Drowsy Driver">YOLOv5s, Dlib</td><td data-label="Dehydrator">Live LCD readout</td></tr><tr><th scope="row">Testing</th><td data-label="Neurosole">Six volunteers</td><td data-label="UniBudget">306 tests, rollback drill</td><td data-label="RBR-1 rover">Field trials</td><td data-label="Drowsy Driver">Home and in-car</td><td data-label="Dehydrator">Six-hour trial</td></tr><tr><th scope="row">Delivery</th><td data-label="Neurosole">Funded prototype</td><td data-label="UniBudget">AWS CDK, ECS Fargate</td><td data-label="RBR-1 rover">Published paper</td><td data-label="Drowsy Driver">State exhibition</td><td data-label="Dehydrator">Competition entry</td></tr></tbody></table></div>
   </section>
-
-  <!-- ───────────────────────── CLOSING ───────────────────────── -->
-  <section class="closing">
-    <p class="closing__text closing__label reveal">End of the record</p>
-    <p class="closing__sign reveal">Shaurya Karmakar <span>·</span> Immersive Software Engineering, University of Limerick</p>
-  </section>
-
 
   <nav class="pager" aria-label="Portfolio pages">
-    <a href="next.html">← Where am I going next?</a>
-    <span class="pager__label">Evidence</span>
-    <a href="index.html">Back to the start →</a>
+    <a href="index.html">← Home</a>
+    <span class="pager__label">Work</span>
+    <a href="about.html">About me →</a>
   </nav>
 
 </main>
@@ -625,12 +201,12 @@
 <footer class="footer">
   <div class="footer__left">
     <p class="eyebrow">Shaurya Karmakar · Professional portfolio</p>
-    <p class="footer__note">Schematics on this page are drawn from the written system descriptions. The photographs are of the prototypes as built.</p>
+    <p class="footer__note">The photographs show the prototypes as built.</p>
   </div>
   <div class="footer__links">
     <a href="https://www.linkedin.com/in/shaurya-karmakar/" rel="me">LinkedIn ↗</a>
     <a href="https://github.com/ShauryaKarmakar" rel="me">GitHub ↗</a>
-    <a href="declarations.html">Declarations</a>
+    <a href="declarations.html">AI use</a>
   </div>
   <a class="footer__top" href="#main">Back to top ↑</a>
 </footer>
